@@ -622,6 +622,7 @@ function snapUV(uv,free){
  if(SK.tool==='line'&&SK.draft){const l=SK.draft.pts.at(-1);if(Math.abs(uv[0]-l[0])<tol)r[0]=l[0];if(Math.abs(uv[1]-l[1])<tol)r[1]=l[1]}
  return[r2(r[0]),r2(r[1])]}
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('contextmenu',e=>{const t=e.target;if(t&&t.closest&&t.closest('input,textarea,[contenteditable="true"]'))return;e.preventDefault()},true);
 canvas.addEventListener('dblclick',e=>{if(mode!=='select')return;setMouse(e);const h=pickPart();if(!h)return;const f=featAt(h);if(f)beginEdit(f.pid,f.idx)});
 canvas.addEventListener('pointerdown',e=>{hideNum(false);if(mode==='sketch'&&SK.tool==='sel'&&e.button===0){setMouse(e);if(skDragStart(e)){down=null;return}}down={x:e.clientX,y:e.clientY,b:e.button}});
 canvas.addEventListener('pointerup',e=>{if(SK.drag){skDragEnd();return}if(!down)return;const mv=Math.hypot(e.clientX-down.x,e.clientY-down.y)>4;const b=down.b;down=null;if(mv)return;setMouse(e);if(b===0)onClick(e);else if(b===2)onRight(e)});
