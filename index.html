@@ -2,8 +2,15 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Profil-Skizze 3D</title>
+<meta name="theme-color" content="#1d232b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Profil-Skizze">
 <meta name="claude:search" content="Ein schnelles 3D-Skizzenprogramm im Browser für Baugruppen aus Profilen und Einzelteilen. Man zeichnet einen Querschnitt auf einer Ebene oder einer Bauteilfläche, gibt eine Wandstärke an und zieht ihn zum Körper. Normprofile wie Rohre, Winkel, U- und IPE-Träger kommen aus einer Liste, Verbindungen werden stumpf, auf Gehrung oder per Durchdringung getrimmt. Teile lassen sich mit Fang verschieben, kopieren und drehen, Bohrungen, Gewinde, Senkungen und Ausschnitte setzen. Export als STL, Stückliste und bemaßte Zeichnungen als PDF oder DXF, ähnlich einem einfachen CAD-Modellierer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2591,5 +2598,6 @@ body.touch #annBar button,body.touch #annBar select{padding:8px 12px;font-size:1
 .bom td:last-child,.bom th:last-child{text-align:right}
 @media(max-width:1000px){#app{grid-template-columns:220px minmax(0,1fr);grid-template-rows:auto 1fr auto 28px}aside.r{grid-column:1/-1;max-height:30vh;border-left:0;border-top:1px solid var(--line)}}
 </style>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>
 </html>

@@ -1,0 +1,16 @@
+{
+  "name": "Profil-Skizze 3D",
+  "short_name": "Profil-Skizze",
+  "description": "Schnelle 3D-Skizzen für Profile, Rohre und Baugruppen – mit Zeichnungen, STL und Stückliste.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1d232b",
+  "theme_color": "#1d232b",
+  "lang": "de",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
