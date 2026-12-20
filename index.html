@@ -2228,6 +2228,7 @@ function pzHover(){const t=document.elementFromPoint(PZ.x,PZ.y);if(PZ.hov&&PZ.ho
 function pzHoverRaf(){if(PZ.raf)return;PZ.raf=requestAnimationFrame(()=>{PZ.raf=0;pzHover()})}
 function pzPlace(){if(!PZ.el)return;PZ.el.style.transform='translate('+PZ.x+'px,'+PZ.y+'px)';PZ.g.setAttribute('transform','rotate('+PZ.ang+')')}
 function pzBuild(){const el=document.createElement('div');el.id='pz';el.innerHTML=PZ_SVG;document.body.appendChild(el);PZ.el=el;PZ.g=el.querySelector('g');
+ const svgEl=el.querySelector('svg');svgEl.style.touchAction='none';const stopT=e=>{if(e.target.closest&&e.target.closest('.ppM,.ppD,.ppR'))e.preventDefault()};svgEl.addEventListener('touchstart',stopT,{passive:false});svgEl.addEventListener('touchmove',stopT,{passive:false});
  const drag=(t,start,move,end)=>t.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();try{t.setPointerCapture(e.pointerId)}catch(_){}
   const d={fx:e.clientX,fy:e.clientY,x:PZ.x,y:PZ.y,id:e.pointerId};start&&start(e,d);
   const mv=ev=>{if(ev.pointerId===d.id){ev.preventDefault();move(ev,d)}},up=ev=>{if(ev.pointerId!==d.id)return;t.removeEventListener('pointermove',mv);t.removeEventListener('pointerup',up);t.removeEventListener('pointercancel',up);end&&end(ev,d)};
@@ -2588,7 +2589,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 .ck{gap:8px;color:var(--ink);font-size:13px;margin:4px 0;justify-content:flex-start}.ck>*{flex:none}.dot{width:10px;height:10px;border-radius:3px;display:inline-block}
 #annBar{display:flex;gap:6px;align-items:center;padding:6px 14px;background:#2a313a;color:#cfd6de;font-size:13px;flex-wrap:wrap}#annBar button,#annBar select{background:#39424d;color:#fff;border:1px solid #4a5561;border-radius:6px;padding:4px 9px;font:inherit;min-height:0}#annBar button.on{background:#e8590c;border-color:#e8590c}#annBar .al{color:#8d99a6;font-size:12px}#annHint{margin-left:10px;color:#e9c46a;font-size:12px}#dlgBody.annOn svg{cursor:crosshair}#aeIn{position:fixed;z-index:60;width:240px;padding:6px 8px;border:2px solid #e8590c;border-radius:6px;font:14px Manrope,sans-serif}
 #dlg select{width:auto;flex:none}#dlg .dh{flex-wrap:nowrap}
-#pz{position:fixed;left:0;top:0;width:0;height:0;z-index:55;pointer-events:none}
+#pz{position:fixed;left:0;top:0;width:0;height:0;z-index:55;pointer-events:none}#pz,#pz svg,#pz path,#pz rect,#pz circle{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .lpRing{position:fixed;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #e8590c;z-index:70;pointer-events:none;animation:lpr .45s ease-out forwards}@keyframes lpr{from{transform:scale(.4);opacity:1}to{transform:scale(1.3);opacity:0}}
 header .hb{border:1px solid var(--line);background:var(--bg);border-radius:7px;padding:5px 10px;font:inherit;cursor:pointer}header .hb.on,#annBar .pzBtn.on{background:#2563eb;color:#fff;border-color:#2563eb}
 #dzPct{min-width:46px;text-align:center;color:#fff}#view{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
