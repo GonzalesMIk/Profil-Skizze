@@ -616,17 +616,17 @@ function snapUV(uv,free){
  if(!uv)return null;const tol=10*wpp();let best=null,bd=tol;
  for(const p of snapPts()){const d=Math.hypot(p[0]-uv[0],p[1]-uv[1]);if(d<bd){bd=d;best=p}}
  if(best){const r=[best[0],best[1]];r.snap=true;return r}
- if(!free&&SK.fedges){let bf=null,bdd=tol;for(const f of SK.fedges){const d=segDist(uv,f.a,f.b);if(d<bdd){bdd=d;bf=f}}if(bf){const{e}=lineN(bf),t=(uv[0]-bf.a[0])*e[0]+(uv[1]-bf.a[1])*e[1],st=SK.step,tt=Math.round(t/st)*st;const r=[r2(bf.a[0]+e[0]*tt),r2(bf.a[1]+e[1]*tt)];r.snap=true;return r}}
+ if(!free&&SK.fedges){let bf=null,bdd=tol;for(const f of SK.fedges){const d=segDist(uv,f.a,f.b);if(d<bdd){bdd=d;bf=f}}if(bf){const{e}=lineN(bf),t=(uv[0]-bf.a[0])*e[0]+(uv[1]-bf.a[1])*e[1],st=SK.step;let tt=Math.round(t/st)*st;if(PZ.syn&&Math.abs(tt-t)>Math.min(2.5*wpp(),st*.25))tt=Math.round(t/(st/10))*(st/10);const r=[r2(bf.a[0]+e[0]*tt),r2(bf.a[1]+e[1]*tt)];r.snap=true;return r}}
  if(free)return[r2(uv[0]),r2(uv[1])];
- const st=SK.step;let r=[Math.round(uv[0]/st)*st,Math.round(uv[1]/st)*st];
- if(SK.tool==='line'&&SK.draft){const l=SK.draft.pts.at(-1);if(Math.abs(uv[0]-l[0])<tol)r[0]=l[0];if(Math.abs(uv[1]-l[1])<tol)r[1]=l[1]}
+ const st=SK.step;let r=[Math.round(uv[0]/st)*st,Math.round(uv[1]/st)*st];if(PZ.syn){const w=Math.min(2.5*wpp(),st*.25),fs=st/10;for(const i of[0,1])if(Math.abs(r[i]-uv[i])>w)r[i]=Math.round(uv[i]/fs)*fs}
+ if(SK.tool==='line'&&SK.draft){const l=SK.draft.pts.at(-1),ta=PZ.syn?4*wpp():tol;if(Math.abs(uv[0]-l[0])<ta)r[0]=l[0];if(Math.abs(uv[1]-l[1])<ta)r[1]=l[1]}
  return[r2(r[0]),r2(r[1])]}
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('contextmenu',e=>{const t=e.target;if(t&&t.closest&&t.closest('input,textarea,[contenteditable="true"]'))return;e.preventDefault()},true);
 canvas.addEventListener('dblclick',e=>{if(mode!=='select')return;setMouse(e);const h=pickPart();if(!h)return;const f=featAt(h);if(f)beginEdit(f.pid,f.idx)});
 canvas.addEventListener('pointerdown',e=>{hideNum(false);if(mode==='sketch'&&SK.tool==='sel'&&e.button===0){setMouse(e);if(skDragStart(e)){down=null;return}}down={x:e.clientX,y:e.clientY,b:e.button}});
 canvas.addEventListener('pointerup',e=>{if(SK.drag){skDragEnd();return}if(!down)return;const mv=Math.hypot(e.clientX-down.x,e.clientY-down.y)>4;const b=down.b;down=null;if(mv)return;setMouse(e);if(b===0)onClick(e);else if(b===2)onRight(e)});
-canvas.addEventListener('pointermove',e=>{lastEv=e;setMouse(e);if(SK.drag){skDragMove(e);return}onMove(e)});
+canvas.addEventListener('pointermove',e=>{lastEv=e;PZ.syn=e.pointerId===77;setMouse(e);if(SK.drag){skDragMove(e);return}onMove(e)});
 canvas.addEventListener('pointerleave',()=>{if(mode==='sketch'){SK.cur=null;drawSketch();showDim(null)}});
 function pickPart(){const ms=partsGroup.children.filter(c=>c.isMesh&&c.visible);const h=ray.intersectObjects(ms,false);return h[0]||null}
 function onMove(e){
@@ -2212,7 +2212,7 @@ const lpEnd=e=>{if(e.pointerType!=='touch')return;LP.n=Math.max(0,LP.n-1);clearT
 canvas.addEventListener('pointerup',lpEnd,true);canvas.addEventListener('pointercancel',lpEnd,true);
 $('ctxBtn').onclick=()=>{const r=canvas.getBoundingClientRect();ctxAt(r.left+r.width/2,r.top+r.height/2)};
 /* ---------- Präzisions-Zeiger ---------- */
-const PZ={on:false,x:0,y:0,ang:(()=>{try{const v=+localStorage.getItem('profilskizze3d.ppang');return isFinite(v)&&localStorage.getItem('profilskizze3d.ppang')!==null?v:45}catch(_){return 45}})(),el:null,g:null,hov:null};
+const PZ={on:false,x:0,y:0,ang:(()=>{try{const v=+localStorage.getItem('profilskizze3d.ppang');return isFinite(v)&&localStorage.getItem('profilskizze3d.ppang')!==null?v:45}catch(_){return 45}})(),el:null,g:null,hov:null,syn:false,fine:false,raf:0,tap:0};
 const PZ_SVG='<svg width="1" height="1" style="overflow:visible;position:absolute;left:0;top:0;pointer-events:none"><g>'+
  '<line x1="8" y1="0" x2="46" y2="0" stroke="#1d4ed8" stroke-width="2"/>'+
  '<circle cx="0" cy="0" r="7" fill="none" stroke="#1d4ed8" stroke-width="1.5"/><path d="M-12 0H-3M3 0H12M0 -12V-3M0 3V12" stroke="#1d4ed8" stroke-width="1.5"/>'+
@@ -2225,6 +2225,7 @@ const PZ_SVG='<svg width="1" height="1" style="overflow:visible;position:absolut
 function pzFire(type,target,btns){const x=PZ.x,y=PZ.y,t=target||document.elementFromPoint(x,y);if(!t)return null;const o={bubbles:true,cancelable:true,composed:true,clientX:x,clientY:y,screenX:x,screenY:y,button:0,buttons:btns,view:window};
  if(type.startsWith('pointer'))t.dispatchEvent(new PointerEvent(type,{...o,pointerId:77,pointerType:'mouse',isPrimary:true,pressure:btns?0.5:0}));else t.dispatchEvent(new MouseEvent(type,o));return t}
 function pzHover(){const t=document.elementFromPoint(PZ.x,PZ.y);if(PZ.hov&&PZ.hov!==t){pzFire('pointerleave',PZ.hov,0);pzFire('mouseleave',PZ.hov,0)}PZ.hov=t;if(t){pzFire('pointermove',t,0);pzFire('mousemove',t,0)}}
+function pzHoverRaf(){if(PZ.raf)return;PZ.raf=requestAnimationFrame(()=>{PZ.raf=0;pzHover()})}
 function pzPlace(){if(!PZ.el)return;PZ.el.style.transform='translate('+PZ.x+'px,'+PZ.y+'px)';PZ.g.setAttribute('transform','rotate('+PZ.ang+')')}
 function pzBuild(){const el=document.createElement('div');el.id='pz';el.innerHTML=PZ_SVG;document.body.appendChild(el);PZ.el=el;PZ.g=el.querySelector('g');
  const drag=(t,start,move,end)=>t.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();try{t.setPointerCapture(e.pointerId)}catch(_){}
@@ -2232,19 +2233,22 @@ function pzBuild(){const el=document.createElement('div');el.id='pz';el.innerHTM
   const mv=ev=>{if(ev.pointerId===d.id){ev.preventDefault();move(ev,d)}},up=ev=>{if(ev.pointerId!==d.id)return;t.removeEventListener('pointermove',mv);t.removeEventListener('pointerup',up);t.removeEventListener('pointercancel',up);end&&end(ev,d)};
   t.addEventListener('pointermove',mv);t.addEventListener('pointerup',up);t.addEventListener('pointercancel',up)});
  const clampP=()=>{PZ.x=Math.max(0,Math.min(innerWidth,PZ.x));PZ.y=Math.max(0,Math.min(innerHeight,PZ.y))};
- drag(el.querySelector('.ppM'),null,(ev,d)=>{PZ.x=d.x+ev.clientX-d.fx;PZ.y=d.y+ev.clientY-d.fy;clampP();pzPlace();pzHover()});
+ const fk=()=>PZ.fine?1/3:1,ppM=el.querySelector('.ppM');
+ const setFine=v=>{PZ.fine=v;ppM.setAttribute('fill',v?'rgba(234,88,12,.25)':'rgba(37,99,235,.13)');ppM.setAttribute('stroke',v?'#ea580c':'#2563eb');toast(v?'Zeiger: Feinmodus an (1/3 Bewegung) · Doppeltipp aufs Dreieck = aus':'Zeiger: Feinmodus aus')};
+ drag(ppM,(e,d)=>{d.mv=0},(ev,d)=>{d.mv=Math.max(d.mv,Math.hypot(ev.clientX-d.fx,ev.clientY-d.fy));PZ.x=d.x+(ev.clientX-d.fx)*fk();PZ.y=d.y+(ev.clientY-d.fy)*fk();clampP();pzPlace();pzHoverRaf()},
+  (ev,d)=>{if(PZ.raf){cancelAnimationFrame(PZ.raf);PZ.raf=0}pzHover();if(d.mv<6){const n=performance.now();if(n-PZ.tap<380){PZ.tap=0;setFine(!PZ.fine)}else PZ.tap=n}else PZ.tap=0});
  const dr=el.querySelector('.ppD');
  drag(dr,(e,d)=>{dr.setAttribute('fill','rgba(37,99,235,.5)');d.tgt=document.elementFromPoint(PZ.x,PZ.y);d.down=false;d.lp=setTimeout(()=>{d.lp=0;if(d.down)return;d.ctx=true;lpRing(PZ.x,PZ.y);
     if(d.tgt===canvas)ctxAt(PZ.x,PZ.y);else pzFire('contextmenu',d.tgt,0)},600)},
-  (ev,d)=>{const nx=d.x+ev.clientX-d.fx,ny=d.y+ev.clientY-d.fy;if(d.ctx)return;
+  (ev,d)=>{const nx=d.x+(ev.clientX-d.fx)*fk(),ny=d.y+(ev.clientY-d.fy)*fk();if(d.ctx)return;
    if(!d.down){if(Math.hypot(nx-d.x,ny-d.y)<4)return;clearTimeout(d.lp);d.lp=0;d.down=true;pzFire('pointerdown',d.tgt,1);pzFire('mousedown',d.tgt,1)}
-   PZ.x=nx;PZ.y=ny;clampP();pzPlace();pzFire('pointermove',d.tgt,1);pzFire('mousemove',d.tgt,1)},
-  (ev,d)=>{dr.setAttribute('fill','rgba(37,99,235,.26)');clearTimeout(d.lp);if(d.ctx)return;
+   PZ.x=nx;PZ.y=ny;clampP();pzPlace();if(!d.rf)d.rf=requestAnimationFrame(()=>{d.rf=0;pzFire('pointermove',d.tgt,1);pzFire('mousemove',d.tgt,1)})},
+  (ev,d)=>{dr.setAttribute('fill','rgba(37,99,235,.26)');clearTimeout(d.lp);if(d.rf){cancelAnimationFrame(d.rf);d.rf=0;if(d.down){pzFire('pointermove',d.tgt,1);pzFire('mousemove',d.tgt,1)}}if(d.ctx)return;
    if(!d.down){pzFire('pointerdown',d.tgt,1);pzFire('mousedown',d.tgt,1);pzFire('pointerup',d.tgt,0);pzFire('mouseup',d.tgt,0);pzFire('click',d.tgt,0)}
    else{pzFire('pointerup',d.tgt,0);pzFire('mouseup',d.tgt,0)}pzHover()});
  drag(el.querySelector('.ppR'),null,ev=>{PZ.ang=Math.round(Math.atan2(ev.clientY-PZ.y,ev.clientX-PZ.x)*180/Math.PI);pzPlace()},()=>{try{localStorage.setItem('profilskizze3d.ppang',String(PZ.ang))}catch(_){}})}
 function pzToggle(){PZ.on=!PZ.on;if(PZ.on){if(!PZ.el)pzBuild();const dl=!$('dlg').hidden,r=(dl?$('dlgBody'):canvas).getBoundingClientRect();PZ.x=r.left+r.width*0.4;PZ.y=r.top+r.height*0.4;PZ.el.style.display='';pzPlace();pzHover();
-  toast('Zeiger: Dreieck = bewegen · Rechteck = klicken/ziehen, lange drücken = Menü · Kreis = drehen')}else if(PZ.el)PZ.el.style.display='none';
+  toast('Zeiger: Dreieck = bewegen (Doppeltipp = Feinmodus) · Rechteck = klicken/ziehen, lange drücken = Menü · Kreis = drehen')}else if(PZ.el)PZ.el.style.display='none';
  document.querySelectorAll('.pzBtn').forEach(b=>b.classList.toggle('on',PZ.on))}
 document.querySelectorAll('.pzBtn').forEach(b=>b.onclick=pzToggle);
 /* ---------- Zoom in den Zeichnungen ---------- */
