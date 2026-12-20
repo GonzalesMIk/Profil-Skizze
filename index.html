@@ -68,7 +68,7 @@ aside.r{border-right:0;border-left:1px solid var(--line)}
 #view{position:relative;background:var(--view);overflow:hidden}
 #view canvas{display:block;width:100%;height:100%;touch-action:none}
 footer{grid-column:1/-1;display:flex;gap:16px;align-items:center;padding:0 12px;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
-footer #hint{flex:1;color:var(--ink);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+header{flex-wrap:wrap}header h1{white-space:nowrap}#stat{flex:1 1 300px;min-width:0;display:flex;align-items:center;gap:8px;margin-left:4px}#modeTag{flex:none;font-weight:700;font-size:13px;padding:4px 11px;border-radius:999px;color:#fff;background:#6b7280;white-space:nowrap;box-shadow:0 1px 2px #0002}#hint{min-width:0;font-size:13px;color:var(--ink);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.hgrp{display:flex;gap:4px;flex:none}header .hbi{font-size:17px;line-height:1;padding:4px 10px}header .hb:disabled{opacity:.35;cursor:default}#escBtn{font-weight:600}
 .row{display:flex;gap:6px;align-items:center}
 .row>*{flex:1}
 .sec{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
@@ -102,12 +102,13 @@ footer #hint{flex:1;color:var(--ink);overflow:hidden;white-space:nowrap;text-ove
     <button data-mv="move" title=""><span>Verschieben</span><kbd>M</kbd></button><button data-mv="copy" title=""><span>Kopieren</span><kbd>K</kbd></button><button data-mv="rot" title=""><span>Drehen</span><kbd>D</kbd></button><hr><button data-act="hole" title=""><span>Bohrung</span><kbd>B</kbd></button><button data-act="tubecut" title=""><span>Ausschnitt</span><kbd>U</kbd></button><button data-act="pattern" title=""><span>Bemustern …</span><kbd></kbd></button>
   </div></div>
   <div class="m"><button class="mt">Datei</button><div class="mp">
-    <button data-act="undo" title=""><span>Rückgängig</span><kbd>Strg+Z</kbd></button><button data-act="redo" title=""><span>Wiederholen</span><kbd>Strg+Y</kbd></button><hr><button data-act="new" title=""><span>Neu</span><kbd></kbd></button><button data-act="open" title=""><span>Öffnen …</span><kbd></kbd></button><button data-act="save" title=""><span>Speichern</span><kbd></kbd></button><hr><button data-act="stl" title=""><span>STL alle</span><kbd></kbd></button><button data-act="csv" title=""><span>Stückliste (CSV)</span><kbd></kbd></button><button data-act="draw" title=""><span>Zeichnungen (PDF, DXF)</span><kbd></kbd></button><hr><button id="tabBtn" title=""><span>Tablet-Modus: aus</span><kbd></kbd></button>
+    <button data-act="undo" title=""><span>Rückgängig</span><kbd>Strg+Z</kbd></button><button data-act="redo" title=""><span>Wiederholen</span><kbd>Strg+Y</kbd></button><hr><button data-act="new" title=""><span>Neu</span><kbd></kbd></button><button data-act="open" title=""><span>Öffnen …</span><kbd></kbd></button><button data-act="save" title=""><span>Speichern</span><kbd></kbd></button><hr><button data-act="stl" title=""><span>STL alle</span><kbd></kbd></button><button data-act="csv" title=""><span>Stückliste (CSV)</span><kbd></kbd></button><button data-act="draw" title=""><span>Zeichnungen (PDF, DXF)</span><kbd></kbd></button><hr><button id="tabBtn" title=""><span>Tablet-Modus: aus</span><kbd></kbd></button><hr><button id="verBtn" title="Programmversion" disabled style="opacity:.7;cursor:default"><span>Version 1.30 · 20.12.2026</span><kbd></kbd></button>
   </div></div>
   </nav>
   <button data-act="extrude" class="pri" title="Querschnitt ziehen (Enter)">Ziehen</button>
   <button class="pzBtn hb" title="Präzisions-Zeiger – mit dem Finger arbeiten, ohne die Stelle zu verdecken">⊕ Zeiger</button><button id="ctxBtn" class="hb" title="Menü für die aktuelle Stelle (wie Rechtsklick)">⋮</button>
-  <span id="curTool"></span>
+  <span class="hgrp"><button data-act="undo" class="hb hbi" title="Rückgängig (Strg+Z)">↶</button><button data-act="redo" class="hb hbi" title="Wiederholen (Strg+Y)">↷</button><button id="escBtn" class="hb" title="Aktuellen Befehl abbrechen (Esc)">Esc</button></span>
+  <div id="stat"><span id="modeTag">Auswahl</span><span id="hint">Bereit.</span></div><span id="curTool" hidden></span>
 </header>
 <aside id="left"></aside>
 <div id="view">
@@ -120,7 +121,7 @@ footer #hint{flex:1;color:var(--ink);overflow:hidden;white-space:nowrap;text-ove
   <div id="cube"><canvas id="cubeC" width="240" height="240" title="Fläche, Kante oder Ecke anklicken – oder ziehen zum Drehen"></canvas><div class="cb"><button id="cbHome" title="Iso-Ansicht">⌂ Iso</button><button id="cbFit" title="Alles zeigen (Z)">Alles</button></div></div>
 </div>
 <aside class="r" id="right"></aside>
-<footer><span id="hint">Bereit.</span><span id="coord"></span></footer>
+<footer><span id="coord"></span><span id="ver" title="Programmversion" style="margin-left:auto;opacity:.75;white-space:nowrap">Version 1.30 · 20.12.2026</span></footer>
 </div>
 <div id="dlg" hidden><div class="dh"><b>Zeichnungen</b><span id="dlgInfo"></span><span style="flex:1"></span><select id="dMode" title="Bemaßung der Ausschnitte"><option value="skizze">Maße wie Skizze</option><option value="auto">Maße automatisch</option><option value="beide">Beides</option></select><button id="dPdf" class="pri">PDF speichern</button><button id="dDxf">DXF als ZIP</button><button id="dClose">Schließen</button></div><div id="annBar"><span class="al">Eigene Maße</span><button data-at="h" title="Waagerechtes Maß">↔ Waagerecht</button><button data-at="v" title="Senkrechtes Maß">↕ Senkrecht</button><button data-at="a" title="Paralleles Maß – in der Iso-Ansicht echte Länge">⤢ Parallel</button><button data-at="ang" title="Winkel zwischen zwei Kanten">∠ Winkel</button><button data-at="dia" title="Durchmesser einer Bohrung">Ø</button><button data-at="note" title="Hinweistext mit Bezugslinie">Hinweis</button><button data-at="del" title="Eigenes Maß löschen">Löschen</button><button class="pzBtn" title="Präzisions-Zeiger">⊕ Zeiger</button><span class="al" style="margin-left:14px">Ansicht</span><button id="dzOut" title="Verkleinern (−)">−</button><span id="dzPct">100 %</span><button id="dzIn" title="Vergrößern (+)">+</button><button id="dzFit" title="Blatt einpassen">Einpassen</button><button id="dzPrev" title="Vorheriges Blatt (Bild↑)">◀</button><button id="dzNext" title="Nächstes Blatt (Bild↓)">▶</button><span class="al" style="margin-left:14px">Baugruppe</span><select id="asmV"><option value="iso">Iso</option><option value="vorne">Vorne</option><option value="oben">Oben</option><option value="rechts">Rechts</option></select><span id="annHint"></span></div><div id="dlgBody"></div></div>
 <div id="ctx" hidden></div>
@@ -2278,7 +2279,25 @@ function dzGo(d){const figs=$('dlgBody').querySelectorAll('figure');if(!figs.len
 
 $('tabBtn').onclick=toggleTablet;
 /* ---------- Panels ---------- */
-function hint(s){$('hint').textContent=s}
+function hint(s){$('hint').textContent=s;$('hint').title=s;updStat()}
+function updStat(){try{updStat0()}catch(_){}}
+function updStat0(){const T=$('modeTag');if(!T)return;let t='Auswahl',c='#6b7280';const dl=!$('dlg').hidden;
+ const on=document.querySelector('#drawTools .mp button.on span');
+ if(dl){t='Zeichnungen';c='#15803d'}
+ else if(mode==='sketch'){t='Skizze'+(on?' · '+on.textContent:'');c='#2563eb'}
+ else{const M={extrude:'Ziehen',hole:'Bohrung',wcut:'Ausschnitt radial',fcut:'Ausschnitt',trim:'Trimmen',tubepick:'Ausschnitt: Teil wählen',face:'Fläche wählen',pat:'Bemustern',refpl:'Neue Ebene'};
+  if(mode==='move'||mode==='rot'){t={move:'Verschieben',copy:'Kopieren',rot:'Drehen'}[MV.kind]||'Verschieben';c='#ea580c'}
+  else if(M[mode]){t=M[mode];c='#ea580c'}
+  else if(mode!=='select'){t=mode;c='#ea580c'}}
+ if(EDIT&&!dl)t+=' · bearbeiten';
+ if(PZ.on&&PZ.fine)t+=' · fein';
+ if(T.textContent!==t)T.textContent=t;T.style.background=c;
+ const sk=mode==='sketch'&&(skUndoSt.length||SK.items.length||SK.draft);
+ document.querySelectorAll('header > .hgrp [data-act=undo]').forEach(b=>b.disabled=!(sk||(mode!=='sketch'&&undoSt.length)));
+ document.querySelectorAll('header > .hgrp [data-act=redo]').forEach(b=>b.disabled=!redoSt.length)}
+setInterval(updStat,300);
+$('escBtn').addEventListener('click',e=>{e.stopPropagation();const t=document.activeElement&&document.activeElement!==document.body&&document.activeElement.closest&&!document.activeElement.closest('header')?document.activeElement:document.body;
+ t.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',code:'Escape',keyCode:27,bubbles:true,cancelable:true}));setTimeout(updStat,0)});
 let toastT=0,quiet=false;function toast(s){if(quiet)return;const t=$('toast');t.textContent=s;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',2600)}
 const toolHint=()=>({line:'Linie: Punkte klicken, auf Startpunkt klicken schließt. Doppelklick oder Enter beendet. Zahl tippen = Länge (Länge;Winkel).',rect:SK.rmode==='p3'?'Rechteck 3 Punkte: erste Kante mit 2 Punkten (Länge;Winkel tippbar), dann Breite klicken oder tippen. Tab wechselt die Art.':'Rechteck: '+(SK.center?'Mitte':'erste Ecke')+' klicken, dann Ecke. Tippen: Breite;Höhe.',circle:'Kreis: Mittelpunkt klicken, dann Radius. Tippen: Durchmesser.',arc:'Bogen: Startpunkt, Endpunkt, dann Punkt auf dem Bogen klicken.',prof:'Normprofil: Mittelpunkt klicken zum Platzieren. Tippen: x;y.',chamfer:'Fase: Ecke zwischen zwei Linien anklicken. Maß links: 2 = 2×45°, 2;30 = 2 mm unter 30°. Fase löschen stellt die Ecke wieder her.',cl:'Mittellinie: zwei Punkte klicken. Sie gehört nicht zur Kontur und dient als Drehachse.',fillet:'Verrunden: Ecke zwischen zwei Linien anklicken. Radius tippen oder links einstellen. Rundung löschen stellt die Ecke wieder her.',dim:'Maß ändern: Linie oder Kreis anklicken, neues Maß tippen, Enter.',mirror:'Spiegeln: Linie anklicken, an der alles gespiegelt wird.',eref:'Lage von Kante: grüne Flächenkante anklicken, Abstand zur Kontur tippen, Enter.',sel:'Auswählen: Punkt, Linie oder Kreisrand ziehen. Klick wählt, Strg+Klick mehrere – Beziehungen links oder per Rechtsklick. Entf löscht.',trim:'Stutzen: Linienstück anklicken – es wird bis zu den nächsten Schnittpunkten entfernt.',dimt:'Bemaßen: Linie (Länge), zwei Linien (Winkel), Kreis, Bogen, zwei Punkte oder Punkt und Linie. Zahl tippen ändert das Maß.'}[SK.tool]+'  ·  Raster '+SK.step+' mm, Shift = frei');
 function updateButtons(){
