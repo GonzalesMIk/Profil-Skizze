@@ -52,6 +52,8 @@ h2{font-size:13px;font-weight:700;margin:0 0 6px}
 @media(max-width:760px){#help .hmain{grid-template-columns:1fr;grid-template-rows:42% 58%}#hlist{border-right:0;border-bottom:1px solid var(--line)}}
 body.touch #hlist button{padding:10px 12px;font-size:15px}
 #msBtn{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:2px 8px;font-size:12px;cursor:pointer;margin-top:4px}body.touch #msBtn{padding:6px 12px;font-size:14px}#pbBtn{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:2px 8px;font-size:12px;cursor:pointer;margin-top:4px}body.touch #pbBtn{padding:6px 12px;font-size:14px}#pbBar{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:58;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 24px #0004;padding:8px 10px;display:flex;align-items:center;gap:6px;max-width:calc(100vw - 20px);flex-wrap:wrap}#pbBar button{border:1px solid var(--line);background:var(--bg);border-radius:8px;min-width:36px;height:34px;font-size:15px;cursor:pointer}#pbBar button.pri{background:#15803d;color:#fff;border-color:#15803d}#pbRange{width:220px}#pbTxt{font-size:13px;min-width:200px;max-width:380px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pbBar select{width:auto;flex:none;height:34px}#pbBar input[type=range]{flex:none}
+.hlist{display:flex;flex-direction:column;gap:3px;max-height:220px;overflow:auto;margin:4px 0}.hlist button{text-align:left;font-size:12.5px;padding:5px 8px;border-radius:6px}.hlist button.cand{border-color:#2f9e44;color:#1b6b2e}.hlist button:hover{background:#f76b1522;border-color:#f76b15}
+.dupw{background:#fff4d6;border:1px solid #f0c24b;color:#6b4e00;border-radius:8px;padding:8px 10px;font-size:12.5px;margin:4px 0 8px}
 </style>
 </head>
 <body>
@@ -123,7 +125,7 @@ header{flex-wrap:wrap}header h1{white-space:nowrap}#stat{flex:1 1 300px;min-widt
     <button data-mv="move" title=""><span>Verschieben</span><kbd>M</kbd></button><button data-mv="copy" title=""><span>Kopieren</span><kbd>K</kbd></button><button data-mv="rot" title=""><span>Drehen</span><kbd>D</kbd></button><hr><button data-act="hole" title=""><span>Bohrung</span><kbd>B</kbd></button><button data-act="tubecut" title=""><span>Ausschnitt</span><kbd>U</kbd></button><button data-act="pattern" title=""><span>Bemustern …</span><kbd></kbd></button><button data-act="measure" title=""><span>Messen</span><kbd>N</kbd></button><button data-act="mirror" title=""><span>Spiegeln …</span><kbd></kbd></button>
   </div></div>
   <div class="m"><button class="mt">Datei</button><div class="mp">
-    <button data-act="undo" title=""><span>Rückgängig</span><kbd>Strg+Z</kbd></button><button data-act="redo" title=""><span>Wiederholen</span><kbd>Strg+Y</kbd></button><hr><button data-act="new" title=""><span>Neu</span><kbd></kbd></button><button data-act="open" title=""><span>Öffnen …</span><kbd></kbd></button><button data-act="save" title=""><span>Speichern</span><kbd></kbd></button><hr><button data-act="stl" title=""><span>STL alle</span><kbd></kbd></button><button data-act="csv" title=""><span>Stückliste (CSV)</span><kbd></kbd></button><button data-act="play" title=""><span>▶ Aufbau abspielen</span><kbd></kbd></button><button data-act="draw" title=""><span>Zeichnungen (PDF, DXF)</span><kbd></kbd></button><hr><button id="tabBtn" title=""><span>Tablet-Modus: aus</span><kbd></kbd></button><hr><button id="verBtn" title="Programmversion" disabled style="opacity:.7;cursor:default"><span>Version 1.42 · 21.12.2026</span><kbd></kbd></button>
+    <button data-act="undo" title=""><span>Rückgängig</span><kbd>Strg+Z</kbd></button><button data-act="redo" title=""><span>Wiederholen</span><kbd>Strg+Y</kbd></button><hr><button data-act="new" title=""><span>Neu</span><kbd></kbd></button><button data-act="open" title=""><span>Öffnen …</span><kbd></kbd></button><button data-act="save" title=""><span>Speichern</span><kbd></kbd></button><hr><button data-act="stl" title=""><span>STL alle</span><kbd></kbd></button><button data-act="csv" title=""><span>Stückliste (CSV)</span><kbd></kbd></button><button data-act="play" title=""><span>▶ Aufbau abspielen</span><kbd></kbd></button><button data-act="draw" title=""><span>Zeichnungen (PDF, DXF)</span><kbd></kbd></button><hr><button id="tabBtn" title=""><span>Tablet-Modus: aus</span><kbd></kbd></button><hr><button id="verBtn" title="Programmversion" disabled style="opacity:.7;cursor:default"><span>Version 1.45 · 21.12.2026</span><kbd></kbd></button>
   </div></div>
   </nav>
   <button data-act="extrude" class="pri" title="Querschnitt ziehen (Enter)">Ziehen</button>
@@ -142,9 +144,9 @@ header{flex-wrap:wrap}header h1{white-space:nowrap}#stat{flex:1 1 300px;min-widt
   <div id="cube"><canvas id="cubeC" width="240" height="240" title="Fläche, Kante oder Ecke anklicken – oder ziehen zum Drehen"></canvas><div class="cb"><button id="cbHome" title="Iso-Ansicht">⌂ Iso</button><button id="cbFit" title="Alles zeigen (Z)">Alles</button></div><button id="dispBtn" title="Anzeige: Farben, Abblenden, Raster">Anzeige ▾</button><button id="pbBtn" title="Aufbau der Baugruppe Schritt für Schritt abspielen">▶ Aufbau</button><button id="msBtn" title="Messen (N)">📏 Messen</button><div id="dispPan" hidden></div></div>
 </div>
 <aside class="r" id="right"></aside>
-<footer><span id="coord"></span><span id="ver" title="Programmversion" style="margin-left:auto;opacity:.75;white-space:nowrap">Version 1.42 · 21.12.2026</span></footer>
+<footer><span id="coord"></span><span id="ver" title="Programmversion" style="margin-left:auto;opacity:.75;white-space:nowrap">Version 1.45 · 21.12.2026</span></footer>
 </div>
-<div id="dlg" hidden><div class="dh"><b>Zeichnungen</b><span id="dlgInfo"></span><span style="flex:1"></span><select id="dMode" title="Bemaßung der Ausschnitte"><option value="skizze">Maße wie Skizze</option><option value="auto">Maße automatisch</option><option value="beide">Beides</option></select><button id="dPdf" class="pri">PDF speichern</button><button id="dDxf">DXF als ZIP</button><button id="dClose">Schließen</button></div><div id="annBar"><span class="al">Eigene Maße</span><button data-at="h" title="Waagerechtes Maß">↔ Waagerecht</button><button data-at="v" title="Senkrechtes Maß">↕ Senkrecht</button><button data-at="a" title="Paralleles Maß – in der Iso-Ansicht echte Länge">⤢ Parallel</button><button data-at="ang" title="Winkel zwischen zwei Kanten">∠ Winkel</button><button data-at="dia" title="Durchmesser einer Bohrung">Ø</button><button data-at="note" title="Hinweistext mit Bezugslinie">Hinweis</button><button data-at="del" title="Eigenes Maß löschen">Löschen</button><button class="pzBtn" title="Präzisions-Zeiger">⊕ Zeiger</button><span class="al" style="margin-left:14px">Ansicht</span><button id="dzOut" title="Verkleinern (−)">−</button><span id="dzPct">100 %</span><button id="dzIn" title="Vergrößern (+)">+</button><button id="dzFit" title="Blatt einpassen">Einpassen</button><button id="dzPrev" title="Vorheriges Blatt (Bild↑)">◀</button><button id="dzNext" title="Nächstes Blatt (Bild↓)">▶</button><span class="al" style="margin-left:14px">Baugruppe</span><select id="asmV"><option value="iso">Iso</option><option value="vorne">Vorne</option><option value="oben">Oben</option><option value="rechts">Rechts</option></select><span id="annHint"></span></div><div id="dlgBody"></div></div>
+<div id="dlg" hidden><div class="dh"><b>Zeichnungen</b><span id="dlgInfo"></span><span style="flex:1"></span><select id="dMode" title="Bemaßung der Ausschnitte"><option value="skizze">Maße wie Skizze</option><option value="auto">Maße automatisch</option><option value="beide">Beides</option></select><button id="dPdf" class="pri">PDF speichern</button><button id="dDxf">DXF als ZIP</button><button id="dClose">Schließen</button></div><div id="annBar"><span class="al">Eigene Maße</span><button data-at="h" title="Waagerechtes Maß">↔ Waagerecht</button><button data-at="v" title="Senkrechtes Maß">↕ Senkrecht</button><button data-at="a" title="Paralleles Maß – in der Iso-Ansicht echte Länge">⤢ Parallel</button><button data-at="ang" title="Winkel zwischen zwei Kanten">∠ Winkel</button><button data-at="dia" title="Durchmesser einer Bohrung">Ø</button><button data-at="note" title="Hinweistext mit Bezugslinie">Hinweis</button><button data-at="del" title="Eigenes Maß löschen">Löschen</button><button class="pzBtn" title="Präzisions-Zeiger">⊕ Zeiger</button><span class="al" style="margin-left:14px">Ansicht</span><button id="dzOut" title="Verkleinern (−)">−</button><span id="dzPct">100 %</span><button id="dzIn" title="Vergrößern (+)">+</button><button id="dzFit" title="Blatt einpassen">Einpassen</button><button id="dzPrev" title="Vorheriges Blatt (Bild↑)">◀</button><button id="dzNext" title="Nächstes Blatt (Bild↓)">▶</button><span class="al" style="margin-left:14px">Baugruppe</span><select id="asmV"><option value="iso">Iso</option><option value="vorne">Vorne</option><option value="oben">Oben</option><option value="rechts">Rechts</option></select><button id="lyShow" title="Ausgeblendete Maße wieder zeigen">Ausgeblendete zeigen</button><button id="lyReset" title="Verschobene Ansichten und Maße zurücksetzen">Layout zurücksetzen</button><span id="annHint"></span></div><div id="dlgBody"></div></div>
 <div id="ctx" hidden></div>
 <input type="file" id="fileIn" accept=".json,application/json" hidden>
 
@@ -970,7 +972,7 @@ function remapCopies(ids,n,xf){
  for(let i=1;i<=n;i++){const map={};const qs=ids.map(id=>{const q=JSON.parse(JSON.stringify(partById(id)));delete q._len;map[id]=q.id=S.nextId++;q.name=q.name+' Kopie'+(n>1?' '+i:'');return q});
   for(const q of qs){for(const o of q.ops||[])if(o.k==='sub'&&map[o.id])o.id=map[o.id];xf(q,i);S.parts.push(q);made.push(q.id)}}
  return made}
-function mvApplyMove(d){
+function mvApplyMove(d){if(MV.kind==='copy'&&d.length()<0.01&&!confirm('Kopie ohne Versatz – die Kopie läge genau auf dem Original. Trotzdem kopieren?'))return;
  if(d.length()<1e-6)return toast('Kein Versatz');
  pushUndo();const ids=MV.ids.slice();
  if(MV.kind==='copy'){const n=Math.max(1,Math.min(100,MV.count|0));const made=remapCopies(ids,n,(q,i)=>movePart(q,A(d.clone().multiplyScalar(i))));selId=made.at(-1);selX=made.slice(0,-1);toast(made.length+' Teil'+(made.length>1?'e':'')+' kopiert')}
@@ -1088,7 +1090,19 @@ function pickHoleAt(e,skip){const r=canvas.getBoundingClientRect(),mx=e.clientX-
  for(const p of S.parts){if(p.visible===false)continue;for(const o of p.ops||[]){if(o.k!=='hole'||o===skip||o._edit)continue;o.pts.forEach((q,i)=>{t.copy(toW(o.plane,q[0],q[1],0)).project(camera);const d=Math.hypot((t.x+1)/2*r.width-mx,(1-t.y)/2*r.height-my);if(d<bd){bd=d;best={p,o,i}}})}}
  if(!best)return null;ensureUid(best.o);return{pid:best.p.id,uid:best.o.uid,i:best.i,n:best.p.name+' · '+best.o.label}}
 const relTxt=R=>{if(!R)return'';const a=[];if(R.c)a.push('koaxial zu Bohrung');if(R.u)a.push(R.u.k==='mid'?'mittig in Länge':R.u.k==='end'?'Abstand vom Ende '+fmt(R.u.d||0):'längs wie Bohrung');if(R.v)a.push(R.v.k==='mid'?'mittig in Breite':'quer wie Bohrung');return a.join(', ')};
-function holeOp(p,pl,u,v,refs){const sp=holeSpec();const pts=holePts(u,v,refs);return{k:'hole',t:HO.t,label:sp.label,d:sp.d,sink:sp.sink,slot:sp.slot,slotDir:HO.slotDir,depth:holeDepth(p,pl,u,v),dmode:HO.depthMode,kind:pl.kind,cfg:(({t,size,reihe,d,gew,sform,ssize,depthMode,depthVal,slot,slotDir,count,pitch,rowDir})=>({t,size,reihe,d,gew,sform,ssize,depthMode,depthVal,slot,slotDir,count,pitch,rowDir}))(HO),plane:{o:pl.o,x:pl.x,y:pl.y,n:pl.n},pts,refs:(refs||[]).filter(Boolean).length?refs.map(r=>r==='mid'?'mid':r?{a:r.a,b:r.b,d:r.d,s:r.s}:null):undefined,...(HO.pend&&HO.pend.uid?{uid:HO.pend.uid}:{}),...(HO.pend&&HO.pend.rel&&Object.keys(HO.pend.rel).length?{rel:JSON.parse(JSON.stringify(HO.pend.rel))}:{})}}
+function holeList(skip){const L=[],P=HO.pend,fn=P?V(P.pl.n).normalize():null;for(const q of S.parts){if(q.visible===false)continue;for(const o of q.ops||[]){if(o.k!=='hole'||o===skip||o._edit||o.off)continue;ensureUid(o);const N=V(o.plane.n).normalize();o.pts.forEach((pt,i)=>{L.push({pid:q.id,uid:o.uid,i,n:q.name+' · '+o.label,w:toW(o.plane,pt[0],pt[1],0),N,d:o.d,cand:fn?Math.abs(N.dot(fn))>0.99:false})})}}L.sort((a,b)=>(b.cand?1:0)-(a.cand?1:0));return L}
+function relFromPick(k,r){const R=JSON.parse(JSON.stringify(HO.pend.rel||{})),ref={pid:r.pid,uid:r.uid,i:r.i,n:r.n};if(k==='c'){R.c=ref;delete R.u;delete R.v}else{R[k]={k:'hole',r:ref};delete R.c}return R}
+function holeRefSet(r){const P=HO.pend,k=HO.pickRel;if(!P||!k||!r)return;HO.pickRel=null;P.relPrev=null;P.rel=relFromPick(k,r);HO.refHov=null;if(P.step==='edge1'||P.step==='edge2')P.step='done';renderLeft();holePreview();hint(holeHint());toast('Bezug: '+r.n)}
+function holeRefPreview(r){const P=HO.pend;if(!P)return;HO.refHov=r||null;P.relPrev=r?relFromPick(HO.pickRel,r):null;holePreview()}
+function holeRefHover(e){const ed=EDIT?partById(EDIT.pid)?.ops[EDIT.idx]:null,r=pickHoleAt(e,ed);const cur=HO.refHov;if((r&&cur&&r.uid===cur.uid&&r.i===cur.i)||(!r&&!cur)){holeRefTip(e);return}holeRefPreview(r);holeRefTip(e)}
+function holeRefTip(e){const P=HO.pend,r=HO.refHov;if(!r){showDim('Bezugsbohrung anklicken (Ringe) – oder links aus der Liste',e.clientX,e.clientY);return}const p=partById(P.partId);const op=p&&holeOpR(p,P.pl,P.u,P.v,P.refs);const q=op&&op.pts[0];showDim(r.n+(q?` → ${P.pl.kind==='side'?'ab Anfang':'u'} ${fmt(q[0])} · quer ${fmt(q[1])}`:''),e.clientX,e.clientY)}
+const ringMat={c:new THREE.LineBasicMaterial({color:0x2f9e44,depthTest:false,transparent:true}),o:new THREE.LineBasicMaterial({color:0x9aa4ae,depthTest:false,transparent:true}),h:new THREE.LineBasicMaterial({color:0xf76b15,depthTest:false,transparent:true}),ax:new THREE.LineDashedMaterial({color:0xf76b15,dashSize:6,gapSize:4,depthTest:false,transparent:true})};
+function drawRefRings(add){const P=HO.pend;if(!P)return;const ed=EDIT?partById(EDIT.pid)?.ops[EDIT.idx]:null,w=wpp();
+ if(HO.pickRel){for(const h of holeList(ed)){const hv=HO.refHov&&HO.refHov.uid===h.uid&&HO.refHov.i===h.i,r=Math.max(h.d/2+2,(hv?11:7)*w),u=new THREE.Vector3(0,0,1).cross(h.N);if(u.length()<1e-3)u.set(1,0,0);u.normalize();const v=h.N.clone().cross(u),pts=[];for(let k=0;k<=32;k++){const a=k/32*Math.PI*2;pts.push(h.w.clone().addScaledVector(u,Math.cos(a)*r).addScaledVector(v,Math.sin(a)*r))}
+   const m=hv?ringMat.h:h.cand?ringMat.c:ringMat.o;add(pts,m);add([h.w.clone().addScaledVector(u,-r*1.4),h.w.clone().addScaledVector(u,r*1.4)],m);add([h.w.clone().addScaledVector(v,-r*1.4),h.w.clone().addScaledVector(v,r*1.4)],m);if(hv||h.cand)LBL.push({p:h.w.clone().addScaledVector(v,r*1.8),t:h.n})}}
+ const R=P.relPrev||P.rel||{},refs=[R.c,R.u&&R.u.r,R.v&&R.v.r].filter(Boolean);if(refs.length){const p=partById(P.partId),op=p&&holeOpR(p,P.pl,P.u,P.v,P.refs);if(op){const c=toW(op.plane,op.pts[0][0],op.pts[0][1],0);for(const r of refs){const W=holeRefW(r);if(W){const l=add([W,c],ringMat.ax);if(l&&l.computeLineDistances)l.computeLineDistances()}}}}}
+function partsFade(on){for(const m of partsGroup.children){if(!m.isMesh||!m.material)continue;if(on){if(!m.material.__fd){m.material.__fd=1;m.material.transparent=true;m.material.opacity=.35;m.material.depthWrite=false;m.material.needsUpdate=true}}else if(m.material.__fd){m.material.__fd=0;m.material.transparent=false;m.material.opacity=1;m.material.depthWrite=true;m.material.needsUpdate=true}}}
+function holeOp(p,pl,u,v,refs){const sp=holeSpec();const pts=holePts(u,v,refs);return{k:'hole',t:HO.t,label:sp.label,d:sp.d,sink:sp.sink,slot:sp.slot,slotDir:HO.slotDir,depth:holeDepth(p,pl,u,v),dmode:HO.depthMode,kind:pl.kind,cfg:(({t,size,reihe,d,gew,sform,ssize,depthMode,depthVal,slot,slotDir,count,pitch,rowDir})=>({t,size,reihe,d,gew,sform,ssize,depthMode,depthVal,slot,slotDir,count,pitch,rowDir}))(HO),plane:{o:pl.o,x:pl.x,y:pl.y,n:pl.n},pts,refs:(refs||[]).filter(Boolean).length?refs.map(r=>r==='mid'?'mid':r?{a:r.a,b:r.b,d:r.d,s:r.s}:null):undefined,...(HO.pend&&HO.pend.uid?{uid:HO.pend.uid}:{}),...(HO.pend&&(HO.pend.relPrev||HO.pend.rel)&&Object.keys(HO.pend.relPrev||HO.pend.rel).length?{rel:JSON.parse(JSON.stringify(HO.pend.relPrev||HO.pend.rel))}:{})}}
 function holeOpR(p,pl,u,v,refs){const op=holeOp(p,pl,u,v,refs);if(op.rel)resolveHoleRel(p,op,[u,v]);return op}
 const holeMat=new THREE.MeshBasicMaterial({color:0xe5484d,transparent:true,opacity:.55,depthTest:false});
 function holePreview(){clearGroup(prevGroup);const s=HO.pend||HO.hov;if(mode!=='hole'||!s){drawRefs();need();return}const p=partById(s.partId);if(!p){need();return}
@@ -1096,6 +1110,7 @@ function holePreview(){clearGroup(prevGroup);const s=HO.pend||HO.hov;if(mode!=='
 function startHole(){if(mode==='sketch'||mode==='extrude')return toast('Erst die Skizze abschließen');if(!S.parts.length)return toast('Noch keine Teile');mode='hole';HO.pend=null;HO.hov=null;selId=null;selX=[];TR.a=null;setControls();rebuild();hint(holeHint());updateButtons()}
 const holeHint=()=>HO.pickRel?'Bohrung: die Bezugsbohrung anklicken – auch in einem Nachbarteil.  ·  Esc bricht ab':HO.pend?({edge1:'Bohrung: erste Bezugskante anklicken, dann Abstand tippen. Enter setzt ohne Kanten.',edge2:'Bohrung: zweite Bezugskante anklicken und Abstand tippen – oder links „Mitte“. Enter setzt.',done:'Bohrung: Maße links prüfen, Enter setzt.',free:'Bohrung: Position links eintragen, Enter setzt.'}[HO.pend.step]||'')+'  ·  Esc verwirft':'Bohrung: Fläche anklicken – Fang an Kantenmitte, Profilachse oder Ecke.  ·  Esc beendet';
 function holeHover(e){
+ if(HO.pend&&HO.pickRel){holeRefHover(e);return}
  if(HO.pend){if(HO.pend.step==='edge1'||HO.pend.step==='edge2')edgeHover(e);return}
  const h=pickPart();if(!h){HO.hov=null;showMarker(null);showDim(null);if(!HO.pend)holePreview();return}
  const p=partById(h.object.userData.id),pl=faceFrame(p,h),o=V(pl.o),x=V(pl.x),y=V(pl.y),n=V(pl.n),sn=partSnaps(p);
@@ -1105,16 +1120,17 @@ function holeHover(e){
  HO.hov={partId:p.id,pl,u,v};showMarker({p:toW(pl,u,v,0),k});
  showDim(`${p.name} · ${SNAP_TXT[k]} · ${pl.kind==='side'?'ab Anfang':'u'} ${fmt(u)} · v ${fmt(v)} mm`,e.clientX,e.clientY);
  if(!HO.pend)holePreview()}
-function holeClick(){const P=HO.pend;if(P&&HO.pickRel){const k=HO.pickRel;const ed=EDIT?partById(EDIT.pid)?.ops[EDIT.idx]:null;const r=pickHoleAt(lastEv,ed);if(!r)return toast('Eine vorhandene Bohrung anklicken (auch im Nachbarteil)');HO.pickRel=null;if(k==='c'){P.rel.c={pid:r.pid,uid:r.uid,i:r.i,n:r.n};delete P.rel.u;delete P.rel.v}else{P.rel[k]={k:'hole',r:{pid:r.pid,uid:r.uid,i:r.i,n:r.n}};delete P.rel.c}if(P.step==='edge1'||P.step==='edge2')P.step='done';renderLeft();holePreview();hint(holeHint());toast('Bezug: '+r.n);return}
+function holeClick(){const P=HO.pend;if(P&&HO.pickRel){const ed=EDIT?partById(EDIT.pid)?.ops[EDIT.idx]:null;const r=HO.refHov||pickHoleAt(lastEv,ed);if(!r)return toast('Einen der Ringe anklicken – oder links aus der Liste wählen');return holeRefSet(r);const k=HO.pickRel;HO.pickRel=null;if(k==='c'){P.rel.c={pid:r.pid,uid:r.uid,i:r.i,n:r.n};delete P.rel.u;delete P.rel.v}else{P.rel[k]={k:'hole',r:{pid:r.pid,uid:r.uid,i:r.i,n:r.n}};delete P.rel.c}if(P.step==='edge1'||P.step==='edge2')P.step='done';renderLeft();holePreview();hint(holeHint());toast('Bezug: '+r.n);return}
  if(P){if((P.step==='edge1'||P.step==='edge2')&&!pickEdge())toast('Eine Kante der Fläche anklicken – oder links „Ohne Kanten“');return}
  if(!HO.hov)return;HO.pend={...HO.hov,refs:[],step:'edge1',c0:[HO.hov.u,HO.hov.v],await:0,rel:{}};showMarker(null);showDim(null);renderLeft();holePreview();hint(holeHint())}
-function holeCommit(){const s=HO.pend;if(!s)return toast('Erst eine Fläche anklicken');const p=partById(s.partId);if(!p)return;if(EDIT){const eo=p.ops[EDIT.idx];if(eo)delete eo._edit}pushUndo();if(s.refs[0]&&s.refs[0]!=='mid')solveRefs();const op=holeOpR(p,s.pl,s.u,s.v,s.refs);const wasEdit=!!EDIT;replaceOrPush(p,op);let nf=0;if(!wasEdit&&HO.all&&HO.depthMode!=='wall'){try{nf=holeFollow(p,op)}catch(err){console.warn(err)}}EXP.add(p.id);HO.pend=null;
- if(wasEdit){holeEnd();selId=p.id;rebuildLight();renderLeft();drawFeatHL();toast('Bohrung geändert');return}rebuild();holePreview();toast((op.pts.length>1?op.pts.length+'× ':'')+op.label+' in '+p.name+(nf?' + '+nf+(nf>1?' weitere Teile':' weiteres Teil'):''));hint(holeHint())}
-function holeFollow(p,op){const N=V(op.plane.n).normalize();ensureUid(op);const base=HO.t==='gewinde'?HO.gew.split('x')[0]:HO.t==='senkung'?HO.ssize:null,dd=base&&DURCH[base]?DURCH[base][1]:op.d;let n=0;
- for(const q of S.parts){if(q===p||q.visible===false)continue;const g=partGeom(q);if(!g)continue;const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));let hit=false,far=0;
+function holeCommit(){const s=HO.pend;if(!s)return toast('Erst eine Fläche anklicken');const p=partById(s.partId);if(!p)return;if(EDIT){const eo=p.ops[EDIT.idx];if(eo)delete eo._edit}pushUndo();if(s.refs[0]&&s.refs[0]!=='mid')solveRefs();const op=holeOpR(p,s.pl,s.u,s.v,s.refs);const wasEdit=!!EDIT;replaceOrPush(p,op);let nf=0;if(HO.all&&HO.depthMode!=='wall'){try{nf=holeFollow(p,op)}catch(err){console.warn(err)}}EXP.add(p.id);HO.pend=null;
+ if(wasEdit){holeEnd();selId=p.id;rebuildLight();renderLeft();drawFeatHL();toast('Bohrung geändert'+(nf?' + in '+nf+' weitere Teile gebohrt':''));return}rebuild();holePreview();toast((op.pts.length>1?op.pts.length+'× ':'')+op.label+' in '+p.name+(nf?' + '+nf+(nf>1?' weitere Teile':' weiteres Teil'):''));hint(holeHint())}
+function holeFollow(p,op){const N=V(op.plane.n).normalize();ensureUid(op);const c0=op.cfg||{},base=op.t==='gewinde'?String(c0.gew||'').split('x')[0]:op.t==='senkung'?c0.ssize:null,dd=base&&DURCH[base]?DURCH[base][1]:op.d;let n=0;
+ for(const q of S.parts){if(q===p||q.visible===false)continue;if((q.ops||[]).some(o=>o.k==='hole'&&o.rel&&o.rel.c&&o.rel.c.uid===op.uid))continue;const g=partGeom(q);if(!g)continue;const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));let hit=false,far=0;
   for(const[u,v]of op.pts){const c=toW(op.plane,u,v,1);const hs=new THREE.Raycaster(c,N.clone().negate()).intersectObject(m);const lim=op.dmode==='val'?op.depth+1:1e9;const ok=hs.filter(h=>h.distance<=lim);if(ok.length){hit=true;far=Math.max(far,...ok.map(h=>h.distance))}}
-  if(!hit)continue;const f={k:'hole',t:'bohrung',label:'Ø'+fz(dd)+' (zu '+p.name+')',d:dd,sink:null,slot:op.slot,slotDir:op.slotDir,depth:op.dmode==='val'?op.depth:r2(far+1),dmode:op.dmode,kind:'other',cfg:{...op.cfg,t:'bohrung',size:'frei',d:dd},plane:{...op.plane},pts:op.pts.map(q=>q.slice()),rel:{c:{pid:p.id,uid:op.uid,i:0,n:p.name+' · '+op.label}}};q.ops=q.ops||[];q.ops.push(f);EXP.add(q.id);n++}
+  if(!hit)continue;const f={k:'hole',t:'bohrung',label:'Ø'+fz(dd)+' (zu '+p.name+')',d:dd,sink:null,slot:op.slot,slotDir:op.slotDir,depth:op.dmode==='val'?op.depth:r2(far+1),dmode:op.dmode,kind:'other',cfg:{...(op.cfg||{}),t:'bohrung',size:'frei',d:dd},plane:{...op.plane},pts:op.pts.map(q=>q.slice()),rel:{c:{pid:p.id,uid:op.uid,i:0,n:p.name+' · '+op.label}}};q.ops=q.ops||[];q.ops.push(f);EXP.add(q.id);n++}
  return n}
+function holeContinue(pid,idx){const p=partById(pid),o=p&&p.ops[idx];if(!o||o.k!=='hole')return;pushUndo();const n=holeFollow(p,o);rebuild();renderRight();toast(n?`Bohrung in ${n} weitere${n>1?'':'s'} Teil${n>1?'e':''} fortgesetzt`:'Kein weiteres Teil auf der Bohrachse (oder schon gebohrt)')}
 function holeEnd(){cancelEdit();HO.pickRel=null;HO.pend=null;HO.hov=null;clearGroup(prevGroup);showMarker(null);showDim(null);mode='select';drawRefs();setControls();rebuild();hint('Bereit.');updateButtons()}
 function holePanel(){
  const opt=(arr,cur)=>arr.map(([v,t])=>`<option value="${esc(v)}" ${String(v)===String(cur)?'selected':''}>${esc(t)}</option>`).join('');
@@ -1136,14 +1152,14 @@ function holePanel(){
   {const R=P.rel||{},kind=P.pl.kind||'other',sel=(id,cur,arr)=>`<select id="${id}">${arr.map(([v,t])=>`<option value="${v}" ${v===cur?'selected':''}>${t}</option>`).join('')}</select>`;
    const uCur=R.c?'c':R.u?R.u.k:'',vCur=R.c?'c':R.v?R.v.k:'';
    h+=`<div class="sec"><h2>Lage per Beziehung</h2><p class="note">Bleibt erhalten, wenn sich das Teil ändert. Ersetzt in dieser Richtung das Kantenmaß.</p>`;
-   if(R.c)h+=`<p class="note">⛓ <b>Koaxial / gegenüber</b>: ${esc(R.c.n||'Bohrung')}</p><div class="btns"><button id="hoRelCX">Koaxial lösen</button></div>`;
+   if(R.c)h+=`<p class="note">⛓ <b>Koaxial / gegenüber</b>: ${esc(R.c.n||'Bohrung')}</p><div class="btns"><button id="hoRelC">Bezug ändern</button><button id="hoRelCX">Koaxial lösen</button></div>`;
    else{h+=`<label for="hoRelU">${kind==='side'?'Längs (entlang Teil)':'Richtung u'}</label>${sel('hoRelU',uCur,[['','Maß / Kanten (wie oben)'],...(kind!=='other'?[['mid',kind==='side'?'Mittig in Länge':'Mittig']]:[]),...(kind==='side'?[['end','Abstand vom Ende']]:[]),['hole','Wie andere Bohrung …']])}`;
     if(R.u&&R.u.k==='end')h+=`<label for="hoRelUd">Abstand vom Ende mm</label><input id="hoRelUd" type="number" step="0.5" min="0" value="${R.u.d||0}">`;
     if(R.u&&R.u.k==='hole')h+=`<p class="note">längs wie: ${esc(R.u.r.n||'Bohrung')}</p>`;
     h+=`<label for="hoRelV">${kind==='side'?'Quer (über die Breite)':'Richtung v'}</label>${sel('hoRelV',vCur,[['','Maß / Kanten (wie oben)'],...(kind!=='other'?[['mid',kind==='side'?'Mittig in Breite':'Mittig']]:[]),['hole','Wie andere Bohrung …']])}`;
     if(R.v&&R.v.k==='hole')h+=`<p class="note">quer wie: ${esc(R.v.r.n||'Bohrung')}</p>`;
     h+=`<div class="btns"><button id="hoRelC" title="Bohrung genau gegenüber/auf einer Achse mit einer anderen Bohrung – auch im Nachbarteil">⛓ Koaxial / gegenüber Bohrung …</button></div>`}
-   if(HO.pickRel)h+=`<p class="note"><b>Jetzt die Bezugsbohrung anklicken …</b></p>`;
+   if(HO.pickRel){const L=holeList(EDIT?partById(EDIT.pid)?.ops[EDIT.idx]:null);h+=`<p class="note"><b>Bezugsbohrung wählen:</b> Ring im Bild anklicken oder hier. <span style="color:#2f9e44">Grün</span> = Achse trifft diese Fläche.</p><div class="hlist">${L.map(x=>`<button data-hpk="${x.pid}|${x.uid}|${x.i}" class="${x.cand?'cand':''}">${x.cand?'● ':'○ '}${esc(x.n)}${x.i?` (${x.i+1})`:''}</button>`).join('')||'<p class="note">Keine anderen Bohrungen vorhanden.</p>'}</div><div class="btns"><button id="hoPickX">Abbrechen</button></div>`}
    h+='</div>'}
   h+=`<div class="btns"><button id="hoOk" class="pri">Setzen</button><button id="hoDrop">Verwerfen</button></div></div>`}
  else h+=`<p class="note">Fläche anklicken. Danach lässt sich die Position hier genau eintragen.</p>`;
@@ -1158,12 +1174,13 @@ function bindHole(){
  on('hoDepth','change',e=>{HO.depthMode=e.target.value;upd()});on('hoDV','change',e=>{HO.depthVal=Number(e.target.value)||1;upd()});
  on('hoCnt','change',e=>{HO.count=Math.max(1,Math.min(200,Number(e.target.value)||1));upd()});on('hoPitch','change',e=>{HO.pitch=Number(e.target.value)||0;upd()});on('hoRowDir','change',e=>{HO.rowDir=e.target.value;upd()});
  on('hoU','change',e=>{HO.pend.u=Number(e.target.value)||0;holePreview()});on('hoV','change',e=>{HO.pend.v=Number(e.target.value)||0;holePreview()});
- on('hoOk','click',holeCommit);on('hoAll','change',e=>{HO.all=e.target.checked});
+ on('hoOk','click',holeCommit);on('hoAll','change',e=>{HO.all=e.target.checked;updStat()});
  const relUpd=()=>{renderLeft();holePreview();hint(holeHint())};
- on('hoRelU','change',e=>{const P=HO.pend,v=e.target.value;if(v==='hole'){HO.pickRel='u';return relUpd()}if(!v)delete P.rel.u;else P.rel.u=v==='end'?{k:'end',d:r2(Math.max(0,(partSpan(partById(P.partId))?.L||0)-P.u))}:{k:v};relUpd()});
- on('hoRelV','change',e=>{const P=HO.pend,v=e.target.value;if(v==='hole'){HO.pickRel='v';return relUpd()}if(!v)delete P.rel.v;else P.rel.v={k:v};relUpd()});
+ on('hoRelU','change',e=>{const P=HO.pend,v=e.target.value;if(v==='hole'){HO.pickRel='u';HO.refHov=null;relUpd();return holePreview()}if(!v)delete P.rel.u;else P.rel.u=v==='end'?{k:'end',d:r2(Math.max(0,(partSpan(partById(P.partId))?.L||0)-P.u))}:{k:v};relUpd()});
+ on('hoRelV','change',e=>{const P=HO.pend,v=e.target.value;if(v==='hole'){HO.pickRel='v';HO.refHov=null;relUpd();return holePreview()}if(!v)delete P.rel.v;else P.rel.v={k:v};relUpd()});
  on('hoRelUd','change',e=>{HO.pend.rel.u.d=Math.max(0,Number(e.target.value)||0);holePreview()});
- on('hoRelC','click',()=>{HO.pickRel='c';relUpd()});on('hoRelCX','click',()=>{delete HO.pend.rel.c;relUpd()});
+ on('hoRelC','click',()=>{HO.pickRel='c';HO.refHov=null;relUpd();holePreview()});on('hoPickX','click',()=>{HO.pickRel=null;HO.refHov=null;HO.pend.relPrev=null;relUpd();holePreview()});
+ document.querySelectorAll('[data-hpk]').forEach(b=>{const[pid,uid,i]=b.dataset.hpk.split('|'),r=()=>{const x=holeList().find(z=>z.pid===+pid&&z.uid===uid&&z.i===+i);return x&&{pid:x.pid,uid:x.uid,i:x.i,n:x.n}};b.onmouseenter=()=>holeRefPreview(r());b.onmouseleave=()=>holeRefPreview(null);b.onclick=()=>holeRefSet(r())});on('hoRelCX','click',()=>{delete HO.pend.rel.c;relUpd()});
  for(const i of[0,1])on('hoR'+i,'change',e=>setRefD(i,Number(e.target.value)||0));
  document.querySelectorAll('[data-reref]').forEach(b=>b.onclick=()=>{const P=HO.pend,i=Number(b.dataset.reref);P.refs[i]=undefined;if(i===0)P.refs[1]=undefined;P.step=i===0?'edge1':'edge2';renderLeft();holePreview();hint(holeHint())});
  on('hoMid','click',()=>{const P=HO.pend;P.refs[1]='mid';P.await=0;solveRefs();P.step='done';renderLeft();holePreview();hint(holeHint())});
@@ -1194,10 +1211,11 @@ function solveRefs(){
  P.u=r2(u);P.v=r2(v)}
 const edgeHLMat=new THREE.MeshBasicMaterial({color:0xf76b15,depthTest:false,transparent:true});
 function drawRefs(){
- clearGroup(refGroup);LBL.length=0;const P=HO.pend;if(mode!=='hole'||!P){updLabels();need();return}
+ clearGroup(refGroup);LBL.length=0;const P=HO.pend;if(mode!=='hole'||!P){partsFade(false);updLabels();need();return}
  const pl=P.pl,W_=(q)=>toW(pl,q[0],q[1],0.05),c=[P.u,P.v];
  const seg=(a,b,m)=>{const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([W_(a),W_(b)]),m);l.renderOrder=995;refGroup.add(l)};
  P.refs.forEach((r,i)=>{if(!r||r==='mid')return;seg(r.a,r.b,refMatS);const d=distTo(r,c),{nm}=lineN(r),f=[c[0]-nm[0]*d,c[1]-nm[1]*d];seg(c,f,refMatD);LBL.push({p:W_([(c[0]+f[0])/2,(c[1]+f[1])/2]),t:fmt(Math.abs(d))})});
+ partsFade(!!HO.pickRel);drawRefRings((arr,m)=>{const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(arr),m);l.renderOrder=996;l.raycast=()=>{};refGroup.add(l);return l});
  if(P.hovEdge){seg(P.hovEdge.a,P.hovEdge.b,refMatH);const A_=W_(P.hovEdge.a),B_=W_(P.hovEdge.b),L_=A_.distanceTo(B_);if(L_>1e-6){const cg=new THREE.CylinderGeometry(2.2*wpp(),2.2*wpp(),L_,8);cg.translate(0,L_/2,0);cg.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),B_.clone().sub(A_).normalize()));cg.translate(A_.x,A_.y,A_.z);const cm=new THREE.Mesh(cg,edgeHLMat);cm.renderOrder=996;cm.raycast=()=>{};refGroup.add(cm)}}
  updLabels();need()}
 function updLabels(){const box=$('lbls');if(!box)return;const r=view.getBoundingClientRect();let h='';const t=new THREE.Vector3();
@@ -1378,7 +1396,7 @@ function featAt(h){const p=partById(h.object.userData.id);if(!p)return null;let 
  return best==null?null:{pid:p.id,idx:best}}
 function treeHTML(p){
  const ops=p.ops||[];let h=`<div class="ft"><span class="fl">Profil &amp; Länge</span><small>${fmt(p._len||0)} mm</small><button data-fed="${p.id}:-1" title="Querschnitt bearbeiten">✎</button></div>`;
- ops.forEach((o,i)=>{const on=FEAT.pid===p.id&&FEAT.idx===i;h+=`<div class="ft${on?' on':''}${o.off?' off':''}" data-fsel="${p.id}:${i}"><input type="checkbox" data-foff="${p.id}:${i}" ${o.off?'':'checked'} title="Aktiv / unterdrückt"><span class="fl">${esc(opLabel(o))}</span>${opEditable(o)?`<button data-fed="${p.id}:${i}" title="Bearbeiten">✎</button>`:''}<button data-fdel="${p.id}:${i}" title="Löschen">×</button></div>`});
+ ops.forEach((o,i)=>{const on=FEAT.pid===p.id&&FEAT.idx===i;h+=`<div class="ft${on?' on':''}${o.off?' off':''}" data-fsel="${p.id}:${i}"><input type="checkbox" data-foff="${p.id}:${i}" ${o.off?'':'checked'} title="Aktiv / unterdrückt"><span class="fl">${esc(opLabel(o))}</span>${o.k==='hole'&&!(o.rel&&o.rel.c)?`<button data-fcont="${p.id}:${i}" title="In Nachbarteile weiterbohren">⇶</button>`:''}${opEditable(o)?`<button data-fed="${p.id}:${i}" title="Bearbeiten">✎</button>`:''}<button data-fdel="${p.id}:${i}" title="Löschen">×</button></div>`});
  if(!ops.length)h+=`<p class="note" style="margin:2px 0 6px 30px">Keine Bearbeitungen.</p>`;return h}
 function bindTree(R){
  const sp=s=>s.split(':').map(Number);
@@ -1386,6 +1404,7 @@ function bindTree(R){
  R.querySelectorAll('[data-fsel]').forEach(el=>el.addEventListener('click',e=>{if(e.target.closest('button,input'))return;const[pid,i]=sp(el.dataset.fsel);if(FEAT.pid===pid&&FEAT.idx===i){FEAT.pid=null;FEAT.idx=null}else{FEAT.pid=pid;FEAT.idx=i;if(mode==='select'){selId=pid;selX=[];rebuildLight();renderLeft()}}renderRight();drawFeatHL()}));
  R.querySelectorAll('[data-fsel]').forEach(el=>el.addEventListener('dblclick',e=>{if(e.target.closest('button,input'))return;const[pid,i]=sp(el.dataset.fsel);beginEdit(pid,i)}));
  R.querySelectorAll('[data-foff]').forEach(c=>c.onchange=()=>{const[pid,i]=sp(c.dataset.foff);const o=partById(pid).ops[i];pushUndo();if(c.checked)delete o.off;else o.off=true;rebuild();drawFeatHL()});
+ R.querySelectorAll('[data-fcont]').forEach(b=>b.onclick=()=>{const[pid,i]=sp(b.dataset.fcont);holeContinue(pid,i)});
  R.querySelectorAll('[data-fed]').forEach(b=>b.onclick=()=>{const[pid,i]=sp(b.dataset.fed);if(i<0){profEdit(pid);return}beginEdit(pid,i)});
  R.querySelectorAll('[data-fdel]').forEach(b=>b.onclick=()=>{const[pid,i]=sp(b.dataset.fdel);const p=partById(pid);pushUndo();p.ops.splice(i,1);if(FEAT.pid===pid){FEAT.pid=null;FEAT.idx=null}rebuild();drawFeatHL();toast('Bearbeitung gelöscht')})}
 
@@ -1558,13 +1577,13 @@ $('dlbls').addEventListener('pointerout',e=>{if(!e.target.closest('[data-dl]'))r
 $('dimDel').addEventListener('pointerover',()=>clearTimeout(DX.t));
 $('dimDel').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation()});
 $('dimDel').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const i=Number($('dimDel').dataset.i);if(!SK.dims||!SK.dims[i])return;pushSkUndo();SK.dims.splice(i,1);SK.selDim=null;SK.dimEdit=null;DX.hov=null;SK.lastLen=null;hideNum&&hideNum();solveSketch();drawSketch();renderLeft();toast('Maß gelöscht – ↶ holt es zurück')});
-$('dlbls').addEventListener('pointerdown',e=>{const sp=e.target.closest('[data-dl]');if(!sp||mode!=='sketch')return;e.preventDefault();e.stopPropagation();DD.i=Number(sp.dataset.dl);DD.x=e.clientX;DD.y=e.clientY;DD.mv=false;DD.id=e.pointerId;try{$('dlbls').setPointerCapture(e.pointerId)}catch(_){}});
-const ddMove=e=>{if(DD.i<0||e.pointerId!==DD.id)return;const d=SK.dims[DD.i];if(!d){DD.i=-1;return}if(!DD.mv){if(Math.hypot(e.clientX-DD.x,e.clientY-DD.y)<5)return;DD.mv=true;pushSkUndo();SK.selDim=DD.i;SK.selCon=null;SK.sel=[]}
+$('dlbls').addEventListener('pointerdown',e=>{const sp=e.target.closest('[data-dl]');if(!sp||mode!=='sketch')return;e.preventDefault();e.stopPropagation();DD.i=Number(sp.dataset.dl);DD.last=DD.i;DD.x=e.clientX;DD.y=e.clientY;DD.mv=false;DD.id=e.pointerId});
+const ddMove=e=>{if(DD.i<0||e.pointerId!==DD.id)return;const d=SK.dims[DD.i];if(!d){DD.i=-1;return}if(!DD.mv){if(Math.hypot(e.clientX-DD.x,e.clientY-DD.y)<5)return;DD.mv=true;try{$('dlbls').setPointerCapture(e.pointerId)}catch(_){}pushSkUndo();SK.selDim=DD.i;SK.selCon=null;SK.sel=[]}
  setMouse(e);const raw=planeUV();if(raw)dimDragTo(SK.dims[DD.i],raw);if(!DD.rf)DD.rf=requestAnimationFrame(()=>{DD.rf=0;drawSketch()})};
 const ddUp=e=>{if(DD.i<0||e.pointerId!==DD.id)return;if(DD.mv){DD.sup=performance.now();if(DD.rf){cancelAnimationFrame(DD.rf);DD.rf=0}drawSketch();renderLeft()}DD.i=-1};
 addEventListener('pointermove',ddMove,true);addEventListener('pointerup',ddUp,true);addEventListener('pointercancel',ddUp,true);
 $('dlbls').addEventListener('click',e=>{if(performance.now()-DD.sup<350)return;const cs=e.target.closest('[data-cl]');if(cs){SK.selCon=Number(cs.dataset.cl);SK.selDim=null;SK.sel=[];drawSketch();renderLeft();return}
- const s=e.target.closest('[data-dl]');if(!s)return;const i=Number(s.dataset.dl),now=performance.now(),dbl=lastDl.i===i&&now-lastDl.t<450;lastDl={i,t:now};SK.selDim=i;SK.selCon=null;SK.sel=[];
+ const s=e.target.closest('[data-dl]');const i=s?Number(s.dataset.dl):DD.last;if(i==null||!SK.dims||!SK.dims[i])return;const now=performance.now(),dbl=(lastDl.i===i&&now-lastDl.t<450)||SK.selDim===i;lastDl={i,t:now};SK.selDim=i;SK.selCon=null;SK.sel=[];
  if(dbl){SK.dimEdit=i;drawSketch();renderLeft();lastEv=e;showNum(String(r2(dimVal(SK.dims[i]))).replace('.',','));$('numIn').select()}else{drawSketch();renderLeft()}});
 /* Ziehen */
 function skHandleAt(raw){const pt=nearSkPoint(raw);if(pt){const am=SK.items.find(t=>t.t==='arc'&&same(t.m,pt));if(am)return{k:'arcsel',it:am};const owners=SK.items.filter(t=>t.t==='loops'&&t.loops.some(l=>l.some(q=>same(q,pt))));const other=SK.items.some(t=>t.t!=='loops'&&allPtsOf(t).some(q=>same(q,pt)));if(owners.length&&!other)return{k:'item',it:owners[0],last:raw};return{k:'pt',cur:pt}}
@@ -1905,7 +1924,7 @@ function openCtx(e){
    if(selAll().length>1){add('Teile vereinen','',()=>uniteParts(selAll()));sep()}else if(grpOwner(p)){add('Körper herauslösen','',()=>releasePart(p.id));add('Vereinigung auflösen','',()=>dissolveGroup(grpOwner(p).id));sep()}
    if(f){const o=p.ops[f.idx];add(opLabel(o)+' bearbeiten','Doppelklick',()=>beginEdit(f.pid,f.idx));if(o.k!=='edge'&&o.k!=='pat')add('Bemustern …','',()=>startPattern({mode:'feat',pid:f.pid,idx:f.idx}));add(o.off?'Bearbeitung aktivieren':'Bearbeitung unterdrücken','',()=>{pushUndo();if(o.off)delete o.off;else o.off=true;rebuild()});add('Bearbeitung löschen','',()=>{pushUndo();p.ops.splice(f.idx,1);rebuild()});sep()}
    {const fn=h.face&&h.face.normal.clone().normalize(),pn=V(p.plane.n).normalize();if(fn&&!p.rev&&Math.abs(fn.dot(pn))>0.95){const end=fn.dot(pn)>0?'max':'min';add('Stirnkante fasen …','',()=>edgeAsk(p,end,'fase'));add('Stirnkante verrunden …','',()=>edgeAsk(p,end,'rund'));sep()}}
-   add('Skizze auf dieser Fläche','F',()=>startFaceSketch(h));add('Bohrung hier','B',()=>{startHole();holeHover(e);holeClick()});add('Spiegeln an dieser Fläche','',()=>{startMirror();const n=h.face.normal.clone().transformDirection(h.object.matrixWorld).normalize();mrSetPlane(h.point,n,'Fläche von '+(partById(h.object.userData.id)?.name||''))});add('Messen','N',()=>startMeasure());add('Ausschnitt hier','U',()=>{startCutPick();cutPickClick(h)});sep();
+   add('Skizze auf dieser Fläche','F',()=>startFaceSketch(h));{const hh=pickHoleAt(e);if(hh){const q=partById(hh.pid),ix=q?q.ops.findIndex(o=>o.uid===hh.uid):-1;if(ix>=0&&!(q.ops[ix].rel&&q.ops[ix].rel.c))add('In Nachbarteile weiterbohren','',()=>holeContinue(hh.pid,ix))}}add('Bohrung hier','B',()=>{startHole();holeHover(e);holeClick()});add('Spiegeln an dieser Fläche','',()=>{startMirror();const n=h.face.normal.clone().transformDirection(h.object.matrixWorld).normalize();mrSetPlane(h.point,n,'Fläche von '+(partById(h.object.userData.id)?.name||''))});add('Messen','N',()=>startMeasure());add('Ausschnitt hier','U',()=>{startCutPick();cutPickClick(h)});sep();
    add('Teil bemustern …','',()=>startPattern({mode:'part',ids:selAll()}));add('Verschieben','M',()=>startMove('move'));add('Kopieren','K',()=>startMove('copy'));add('Drehen','D',()=>startMove('rot'));sep();
    add('Querschnitt bearbeiten','',()=>profEdit(p.id));add('Trimmen: Gehrung','',()=>startTrim('gehrung'));add('Ausblenden','H',()=>setVis(selAll(),false));add('Andere Teile ausblenden','',()=>isolate(selAll()));if(S.parts.some(q=>q.visible===false))add('Alle einblenden','',()=>setVis(S.parts.map(q=>q.id),true));add('STL dieses Teils','',()=>exportStl(selAll().map(partById)));add('Löschen','Entf',()=>delParts(selAll()))}
   else{head('Neu');add('Skizze auf XY (Boden)','',()=>newSketch('XY'));add('Skizze auf XZ (Vorne)','',()=>newSketch('XZ'));add('Skizze auf YZ (Seite)','',()=>newSketch('YZ'));sep();
@@ -2036,11 +2055,11 @@ function viewLines(edges,meshes,H,Vv,onlyVis){
  return out.filter(l=>{const kk=(l.h?'h':'v')+k(l);if(seen.has(kk)||(l.h&&vis.has(k(l))))return false;seen.add(kk);return true})}
 /* ---------- Zeichnung: Maße aus der Ausschnitt-Skizze ---------- */
 let DIMMODE=(()=>{try{return localStorage.getItem('profilskizze3d.dm')||'skizze'}catch(e){return'skizze'}})();
-function adim(S,P1,P2,c,txt){const dx=P2[0]-P1[0],dy=P2[1]-P1[1],l=Math.hypot(dx,dy);if(l<0.3)return;const e=[dx/l,dy/l];let n=[-e[1],e[0]];const m=[(P1[0]+P2[0])/2,(P1[1]+P2[1])/2];if((m[0]-c[0])*n[0]+(m[1]-c[1])*n[1]<0)n=[-n[0],-n[1]];
+function adim0(S,P1,P2,c,txt){const dx=P2[0]-P1[0],dy=P2[1]-P1[1],l=Math.hypot(dx,dy);if(l<0.3)return;const e=[dx/l,dy/l];let n=[-e[1],e[0]];const m=[(P1[0]+P2[0])/2,(P1[1]+P2[1])/2];if((m[0]-c[0])*n[0]+(m[1]-c[1])*n[1]<0)n=[-n[0],-n[1]];
  const o=7,A=[P1[0]+n[0]*o,P1[1]+n[1]*o],B=[P2[0]+n[0]*o,P2[1]+n[1]*o];L_(S,[P1[0]+n[0],P1[1]+n[1]],[A[0]+n[0]*1.5,A[1]+n[1]*1.5],'thin');L_(S,[P2[0]+n[0],P2[1]+n[1]],[B[0]+n[0]*1.5,B[1]+n[1]*1.5],'thin');
  L_(S,A,B,'thin');if(l>9){arrow(S,A,-e[0],-e[1]);arrow(S,B,e[0],e[1])}else{arrow(S,A,e[0],e[1]);arrow(S,B,-e[0],-e[1])}
  let r=Math.atan2(e[1],e[0])*180/Math.PI;if(r>90)r-=180;if(r<=-90)r+=180;const rr=r*Math.PI/180,tn=[-Math.sin(rr),Math.cos(rr)];T_(S,[(A[0]+B[0])/2+tn[0]*.8,(A[1]+B[1])/2+tn[1]*.8],txt,3,'c',r)}
-function angDimSheet(S,X,a1,sw,txt,r=11){const N=20,pts=[];for(let j=0;j<=N;j++){const t=a1+sw*j/N;pts.push([X[0]+r*Math.cos(t),X[1]+r*Math.sin(t)])}for(let j=0;j<N;j++)L_(S,pts[j],pts[j+1],'thin');
+function angDimSheet0(S,X,a1,sw,txt,r=11){const N=20,pts=[];for(let j=0;j<=N;j++){const t=a1+sw*j/N;pts.push([X[0]+r*Math.cos(t),X[1]+r*Math.sin(t)])}for(let j=0;j<N;j++)L_(S,pts[j],pts[j+1],'thin');
  const t0=a1,t1=a1+sw,sg=sw>=0?1:-1;arrow(S,pts[0],Math.sin(t0)*sg,-Math.cos(t0)*sg);arrow(S,pts[N],-Math.sin(t1)*sg,Math.cos(t1)*sg);
  const tm=a1+sw/2;T_(S,[X[0]+(r+3.5)*Math.cos(tm),X[1]+(r+3.5)*Math.sin(tm)-1.2],txt,3,'c')}
 function leaderSheet(S,P,dir,txt){const b=[P[0]+dir[0]*7,P[1]+dir[1]*7],right=dir[0]>=0;L_(S,P,b,'thin');arrow(S,P,-dir[0],-dir[1]);const c=[b[0]+(right?6:-6),b[1]];L_(S,b,c,'thin');T_(S,[right?b[0]+0.5:c[0],b[1]+.8],txt,3,right?'l':'l')}
@@ -2127,7 +2146,7 @@ const ASMV={iso:{n:'Iso',R:[1,1,0],U:[-1,1,2]},vorne:{n:'Vorne',R:[1,0,0],U:[0,0
 function asmBasis(){const k=PRJ().asmView||'iso',b=ASMV[k]||ASMV.iso;return{k,R:new THREE.Vector3(...b.R).normalize(),U:new THREE.Vector3(...b.U).normalize()}}
 function annList(key){const P=PRJ();P.ann=P.ann||{};return P.ann[key]||(P.ann[key]=[])}
 const v3=a=>new THREE.Vector3(a[0],a[1],a[2]),a3=v=>[+v.x.toFixed(4),+v.y.toFixed(4),+v.z.toFixed(4)];
-function adimOff(S,P1,P2,off,txt){const dx=P2[0]-P1[0],dy=P2[1]-P1[1],l=Math.hypot(dx,dy);if(l<0.3)return;const e=[dx/l,dy/l],n=[-e[1],e[0]],sg=off>=0?1:-1;
+function adimOff0(S,P1,P2,off,txt){const dx=P2[0]-P1[0],dy=P2[1]-P1[1],l=Math.hypot(dx,dy);if(l<0.3)return;const e=[dx/l,dy/l],n=[-e[1],e[0]],sg=off>=0?1:-1;
  const A=[P1[0]+n[0]*off,P1[1]+n[1]*off],B=[P2[0]+n[0]*off,P2[1]+n[1]*off];L_(S,[P1[0]+n[0]*sg,P1[1]+n[1]*sg],[A[0]+n[0]*1.5*sg,A[1]+n[1]*1.5*sg],'thin');L_(S,[P2[0]+n[0]*sg,P2[1]+n[1]*sg],[B[0]+n[0]*1.5*sg,B[1]+n[1]*1.5*sg],'thin');
  L_(S,A,B,'thin');if(l>9){arrow(S,A,-e[0],-e[1]);arrow(S,B,e[0],e[1])}else{L_(S,[A[0]-e[0]*5,A[1]-e[1]*5],[B[0]+e[0]*5,B[1]+e[1]*5],'thin');arrow(S,A,e[0],e[1]);arrow(S,B,-e[0],-e[1])}
  let r=Math.atan2(e[1],e[0])*180/Math.PI;if(r>90)r-=180;if(r<=-90)r+=180;const rr=r*Math.PI/180,tn=[-Math.sin(rr),Math.cos(rr)];T_(S,[(A[0]+B[0])/2+tn[0]*.8,(A[1]+B[1])/2+tn[1]*.8],txt,3,'c',r)}
@@ -2190,7 +2209,7 @@ function itemsSVG(items,col){const y=v=>(210-v).toFixed(2);let o='';
 /* Editor */
 const AE={tool:null,st:null,fig:null,pxmm:4};const aeTol=px=>px/(AE.pxmm||4);
 const AE_HINT={h:'Waagerechtes Maß: zwei Punkte anklicken, dann Lage der Maßlinie klicken.',v:'Senkrechtes Maß: zwei Punkte anklicken, dann Lage der Maßlinie klicken.',a:'Paralleles Maß (in Iso echte Länge): zwei Punkte anklicken, dann Lage klicken.',ang:'Winkel: zwei Kanten anklicken, dann Lage des Bogens klicken.',dia:'Durchmesser: Bohrungsmitte anklicken, dann Lage des Texts klicken.',note:'Hinweis: Punkt am Teil anklicken (oder frei), dann Textlage klicken und Text eingeben.',del:'Löschen: eigenes Maß oder Hinweis anklicken.'};
-function aeSetTool(t){AE.tool=AE.tool===t?null:t;AE.st=null;document.querySelectorAll('#annBar [data-at]').forEach(b=>b.classList.toggle('on',b.dataset.at===AE.tool));$('annHint').textContent=AE.tool?AE_HINT[AE.tool]:'Doppelklick auf ein eigenes Maß: Text ändern ( <> = Wert ).';$('dlgBody').classList.toggle('annOn',!!AE.tool);aeOverlayAll()}
+function aeSetTool(t){AE.tool=AE.tool===t?null:t;AE.st=null;document.querySelectorAll('#annBar [data-at]').forEach(b=>b.classList.toggle('on',b.dataset.at===AE.tool));$('annHint').textContent=AE.tool?AE_HINT[AE.tool]:'Ziehen: Ansicht, Maß oder Hinweis verschieben · Rechtsklick: Maß ausblenden · Doppelklick: Text ändern ( <> = Wert ).';$('dlgBody').classList.toggle('annOn',!!AE.tool);aeOverlayAll()}
 function aeSheetPt(e,svg){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());return[q.x,210-q.y]}
 function aeSnap(Sh,q,view){let best=null,bd=aeTol(14);for(const s of sheetSnaps(Sh)){if(view&&s.view!==view)continue;let d=Math.hypot(s.s[0]-q[0],s.s[1]-q[1])-(s.hole?0.8:0);if(s.ctr&&s.rs&&d<s.rs*0.85)d=Math.min(d,-1+d*0.01);if(d<bd){bd=d;best=s}}return best}
 function aeSeg(Sh,q,view){let best=null,bd=aeTol(10);for(const s of sheetSegs(Sh)){if(view&&s.view!==view)continue;const d=segDist(q,s.a,s.b);if(d<bd){bd=d;best=s}}return best}
@@ -2198,7 +2217,7 @@ function aeHole(Sh,q){let best=null,bd=Math.max(aeTol(22),2);for(const s of shee
 function aeAnnAt(Sh,q){let best=null,bd=aeTol(10);for(const o of Sh.annItems||[])for(const it of o.items){let d=1e9;if(it.t==='l')d=segDist(q,it.a,it.b);else if(it.t==='x')d=Math.hypot(it.p[0]-q[0],it.p[1]-q[1])-1;else if(it.t==='f')d=Math.hypot(it.pts[0][0]-q[0],it.pts[0][1]-q[1]);if(d<bd){bd=d;best=o.a}}return best}
 function aeOverlay(fig,items){const svg=fig.querySelector('svg');let g=svg.querySelector('#aeOv');if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id='aeOv';svg.appendChild(g)}g.innerHTML=items}
 function aeOverlayAll(){document.querySelectorAll('#dlgBody figure').forEach(f=>aeOverlay(f,''))}
-function aeRender(i){const Sh=DRAW[i];applyAnn(Sh);const fig=document.querySelectorAll('#dlgBody figure')[i];if(fig)fig.querySelector('svg').outerHTML=sheetSVG(Sh)}
+function aeRender(i){const Sh=DRAW[i];relayout(Sh);const fig=document.querySelectorAll('#dlgBody figure')[i];if(fig)fig.querySelector('svg').outerHTML=sheetSVG(Sh)}
 function aePreview(Sh,q){const st=AE.st,T={items:[]},mk=[];let snap=null;const t=AE.tool;
  if(t==='h'||t==='v'||t==='a'){if(!st||!st.p2){snap=aeSnap(Sh,q,st&&st.view)}else{const a=aeBuild(Sh,q);if(a)annDraw(T,Sh,a)}if(st&&st.p1&&!st.p2){const s1=st.s1;mk.push(`<line x1="${s1[0]}" y1="${210-s1[1]}" x2="${(snap?snap.s:q)[0]}" y2="${210-(snap?snap.s:q)[1]}" stroke="#e8590c" stroke-width=".25" stroke-dasharray="1 1"/>`)}}
  else if(t==='ang'){if(!st||!st.l2){const sg=aeSeg(Sh,q,st&&st.view);if(sg)mk.push(itemsSVG([{t:'l',a:sg.a,b:sg.b,s:'vis'}],'#e8590c'))}else{const a=aeBuild(Sh,q);if(a)annDraw(T,Sh,a)}if(st&&st.l1)mk.push(itemsSVG([{t:'l',a:st.s1a,b:st.s1b,s:'vis'}],'#e8590c'))}
@@ -2227,25 +2246,41 @@ function aeClick(e,i){const Sh=DRAW[i],svg=e.currentTarget.querySelector('svg'),
 function aeEdit(e,i,a){aeInput(e,a.fmt||(a.t==='note'?'Hinweis':'<>'),v=>{a.fmt=a.t==='note'?(v.trim()||'Hinweis'):(v.trim()&&v.trim()!=='<>'?v.trim():undefined);aeRender(i)})}
 function bindAnnEditor(){const body=$('dlgBody');
  body.querySelectorAll('figure').forEach((fig,i)=>{
+  fig.addEventListener('pointerdown',e=>{if(AE.tool||!DRAW||e.button!==0)return;if(lyDown(e,i)){e.preventDefault();try{fig.setPointerCapture(e.pointerId)}catch(_){}}});
+  fig.addEventListener('pointermove',e=>{if(AE.tool||!DRAW)return;if(LY.d){lyMove(e);return}const svg=fig.querySelector('svg');AE.pxmm=svg.getBoundingClientRect().width/297;lyOverlay(DRAW[i],lyHit(DRAW[i],aeSheetPt(e,svg)),i)});
+  fig.addEventListener('pointerup',()=>lyUp());fig.addEventListener('pointercancel',()=>lyUp());
+  fig.addEventListener('contextmenu',e=>{if(AE.tool||!DRAW)return;if(lyHide(e,i))e.preventDefault()});
   fig.addEventListener('mousemove',e=>{if(!AE.tool||!DRAW)return;const svg=fig.querySelector('svg'),q=aeSheetPt(e,svg);AE.pxmm=svg.getBoundingClientRect().width/297;aeOverlay(fig,aePreview(DRAW[i],q))});
-  fig.addEventListener('mouseleave',()=>{if(AE.tool)aeOverlay(fig,'')});
+  fig.addEventListener('mouseleave',()=>{if(AE.tool||!LY.d)aeOverlay(fig,'')});
   fig.addEventListener('click',e=>{if(!AE.tool||!DRAW)return;AE.pxmm=fig.querySelector('svg').getBoundingClientRect().width/297;if(AE.st&&AE.fig!==i){AE.st=null}AE.fig=i;aeClick(e,i)});
-  fig.addEventListener('dblclick',e=>{if(AE.tool||!DRAW)return;const Sh=DRAW[i],q=aeSheetPt(e,fig.querySelector('svg')),a=aeAnnAt(Sh,q);if(a){pushUndo();aeEdit(e,i,a)}})})}
+  fig.addEventListener('dblclick',e=>{if(AE.tool||!DRAW||performance.now()-(LY.sup||0)<400)return;const Sh=DRAW[i],q=aeSheetPt(e,fig.querySelector('svg')),a=aeAnnAt(Sh,q);if(a){pushUndo();aeEdit(e,i,a)}})})}
 
 /* Blatt-Primitive (mm, Ursprung unten links) */
-const L_=(S,a,b,s)=>S.items.push({t:'l',a,b,s});
-const T_=(S,p,str,h=3,al='l',rot=0)=>S.items.push({t:'x',p,str:String(str),h,al,rot});
-const C_=(S,c,r,s)=>S.items.push({t:'c',c,r,s});
-const F_=(S,pts)=>S.items.push({t:'f',pts});
+const DT={v:null,g:null};const tg=o=>{if(DT.v)o.v=DT.v;if(DT.g)o.g=DT.g;return o};
+const L_=(S,a,b,s)=>S.items.push(tg({t:'l',a,b,s}));
+const T_=(S,p,str,h=3,al='l',rot=0)=>S.items.push(tg({t:'x',p,str:String(str),h,al,rot}));
+const C_=(S,c,r,s)=>S.items.push(tg({t:'c',c,r,s}));
+const F_=(S,pts)=>S.items.push(tg({t:'f',pts}));
 function arrow(S,tip,dx,dy){const l=2.5,w=.8,px=-dy,py=dx;F_(S,[tip,[tip[0]-dx*l+px*w,tip[1]-dy*l+py*w],[tip[0]-dx*l-px*w,tip[1]-dy*l-py*w]])}
-function hdim(S,x1,x2,y1,y2,yd,txt){if(Math.abs(x2-x1)<0.05)return;if(x2<x1){[x1,x2]=[x2,x1];[y1,y2]=[y2,y1]}
+function hdim0(S,x1,x2,y1,y2,yd,txt){if(Math.abs(x2-x1)<0.05)return;if(x2<x1){[x1,x2]=[x2,x1];[y1,y2]=[y2,y1]}
  const s1=yd>y1?1:-1,s2=yd>y2?1:-1;L_(S,[x1,y1+s1],[x1,yd+s1*1.5],'thin');L_(S,[x2,y2+s2],[x2,yd+s2*1.5],'thin');
  if(x2-x1>9){L_(S,[x1,yd],[x2,yd],'thin');arrow(S,[x1,yd],-1,0);arrow(S,[x2,yd],1,0)}else{L_(S,[x1-5,yd],[x2+5,yd],'thin');arrow(S,[x1,yd],1,0);arrow(S,[x2,yd],-1,0)}
  T_(S,[(x1+x2)/2,yd+.8],txt,3,'c')}
-function vdim(S,y1,y2,x1,x2,xd,txt){if(Math.abs(y2-y1)<0.05)return;if(y2<y1){[y1,y2]=[y2,y1];[x1,x2]=[x2,x1]}
+function vdim0(S,y1,y2,x1,x2,xd,txt){if(Math.abs(y2-y1)<0.05)return;if(y2<y1){[y1,y2]=[y2,y1];[x1,x2]=[x2,x1]}
  const s1=xd>x1?1:-1,s2=xd>x2?1:-1;L_(S,[x1+s1,y1],[xd+s1*1.5,y1],'thin');L_(S,[x2+s2,y2],[xd+s2*1.5,y2],'thin');
  if(y2-y1>9){L_(S,[xd,y1],[xd,y2],'thin');arrow(S,[xd,y1],0,-1);arrow(S,[xd,y2],0,1)}else{L_(S,[xd,y1-5],[xd,y2+5],'thin');arrow(S,[xd,y1],0,1);arrow(S,[xd,y2],0,-1)}
  T_(S,[xd-.8,(y1+y2)/2],txt,3,'c',90)}
+
+const r1=v=>Math.round(v*10)/10,k4=(...a)=>a.map(r1).join(',');
+function grpWrap(S,key,meta,fn,role){if(!S.gm)S.gm={};let k=key,i=2;while(S.gm[k])k=key+'#'+(i++);const st=S.items.length,pg=DT.g;DT.g=k;try{fn()}finally{DT.g=pg}S.gm[k]=meta;S.items.slice(st).forEach((it,j)=>{it.g=k;it.ro=role(it,j)})}
+const dimRole=(it,j)=>j<2&&it.t==='l'?'e':it.t==='x'?'t':'dl';
+function hdim(S,x1,x2,y1,y2,yd,txt){grpWrap(S,'h|'+k4(x1,x2,y1,y2)+'|'+txt,{k:'dim',n:[0,1],e:[1,0]},()=>hdim0(S,x1,x2,y1,y2,yd,txt),dimRole)}
+function vdim(S,y1,y2,x1,x2,xd,txt){grpWrap(S,'v|'+k4(y1,y2,x1,x2)+'|'+txt,{k:'dim',n:[1,0],e:[0,1]},()=>vdim0(S,y1,y2,x1,x2,xd,txt),dimRole)}
+function adimNE(P1,P2){const dx=P2[0]-P1[0],dy=P2[1]-P1[1],l=Math.hypot(dx,dy)||1;return{e:[dx/l,dy/l],n:[-dy/l,dx/l]}}
+function adim(S,P1,P2,c,txt){grpWrap(S,'a|'+k4(...P1,...P2)+'|'+txt,{k:'dim',...adimNE(P1,P2)},()=>adim0(S,P1,P2,c,txt),dimRole)}
+function adimOff(S,P1,P2,off,txt){grpWrap(S,'a|'+k4(...P1,...P2)+'|'+txt,{k:'dim',...adimNE(P1,P2)},()=>adimOff0(S,P1,P2,off,txt),dimRole)}
+function angDimSheet(S,X,a1,sw,txt,r=11){grpWrap(S,'w|'+k4(...X,a1)+'|'+txt,{k:'ang'},()=>angDimSheet0(S,X,a1,sw,txt,r),(it)=>it.t==='x'?'t':'dl')}
+function noteWrap(S,key,fn,fixFirst){grpWrap(S,key,{k:'note'},fn,(it,j)=>fixFirst?(j===0?'fix':j===1?'lead':'mv'):(j===0?'lead':'mv'))}
 const today=()=>new Date().toLocaleDateString('de-DE');
 function sheetFrame(S,info){
  L_(S,[10,10],[287,10],'frame');L_(S,[287,10],[287,200],'frame');L_(S,[287,200],[10,200],'frame');L_(S,[10,200],[10,10],'frame');
@@ -2320,7 +2355,7 @@ function partSheet(grp,pos,sheetNo,total){
  const yCb=yTop-8-rowsC*7-ch,mapC=(h,v)=>[xC0+h/kc,yCb+v/kc];
  const hw=list=>list.flatMap(h=>h.cs.map(w=>({w,d:h.op.d})));S.views=[{id:'A',lines:vA,map3:P=>mapA(P.z,P.x),H:Z,V:X,k,holes:hw(holes.A)},{id:'B',lines:vB,map3:P=>mapB(P.z,P.y),H:Z,V:Y,k,holes:hw(holes.B)},{id:'S',lines:vC,map3:P=>mapC(P.x,P.y),H:X,V:Y,k:kc,holes:hw(holes.C)}];
  const draw=(ls,map)=>{for(const l of ls)L_(S,map(...l.a),map(...l.b),l.h?'hid':'vis')};
- draw(vA,mapA);draw(vB,mapB);draw(vC,mapC);
+ DT.v='A';draw(vA,mapA);DT.v='B';draw(vB,mapB);DT.v='S';draw(vC,mapC);DT.v=null;
  const cutTxt=vw=>cuts.filter(c=>c.vw===vw).map(c=>'Gehrung '+fmt(c.ang)+'° '+(c.end==='max'?'rechts':'links')).join(', ');
  T_(S,[x0,yTop],'Ansicht A'+(cutTxt('A')?'  ·  '+cutTxt('A'):''),3);T_(S,[x0,yBt+rowsAB*7+3],'Ansicht B'+(cutTxt('B')?'  ·  '+cutTxt('B'):''),3);T_(S,[xC0,yTop],'Stirnansicht'+(kc!==k?' ('+sc(kc)+')':''),3);
  if(round){L_(S,mapA(-4*k,W/2),mapA(L+4*k,W/2),'ctr');L_(S,mapB(-4*k,Hh/2),mapB(L+4*k,Hh/2),'ctr');
@@ -2345,7 +2380,7 @@ function partSheet(grp,pos,sheetNo,total){
    for(const c of h.cs){const p0=map(c[hk],c[vk]);L_(S,[p0[0]-r,p0[1]],[p0[0]+r,p0[1]],'ctr');L_(S,[p0[0],p0[1]-r],[p0[0],p0[1]+r],'ctr')}
    const c=h.cs[0],p0=map(c[hk],c[vk]),n=h.cs.length,pt=n>1?h.cs[0].distanceTo(h.cs[1]):0;
    const txt=(n>1?n+'× ':'')+h.op.label+(h.op.dmode==='val'?' T='+fmt(h.op.depth):'')+(n>2?', Teilung '+fmt(pt):'');
-   const a=[p0[0]+r*.7,p0[1]-r*.7],b=[p0[0]+r+5,p0[1]-r-5];L_(S,a,b,'thin');L_(S,b,[b[0]+2,b[1]],'thin');T_(S,[b[0]+3,b[1]-1],txt,2.6)}};
+   const a=[p0[0]+r*.7,p0[1]-r*.7],b=[p0[0]+r+5,p0[1]-r-5];noteWrap(S,'n|'+txt+'|'+k4(...p0),()=>{L_(S,a,b,'thin');L_(S,b,[b[0]+2,b[1]],'thin');T_(S,[b[0]+3,b[1]-1],txt,2.6)})}};
  mark(holes.A,mapA,'z','x',k);mark(holes.B,mapB,'z','y',k);mark(holes.C,mapC,'x','y',kc);
  // Stirnansicht bemaßen
  const hasT=t=>SDC&&(SDC.h||[]).concat(SDC.v||[]).some(o=>o.txt===t);
@@ -2356,10 +2391,10 @@ function partSheet(grp,pos,sheetNo,total){
  if(auxH.length){const groups=[];for(const h of auxH){const n=h.nl.clone().normalize();let g=groups.find(o=>o.n.dot(n)>0.999);if(!g){g={n,list:[]};groups.push(g)}g.list.push(h)}
   const vdW2=Math.max(dA.vu.length+sum(SDA,sdCols),dB.vu.length+sum(SDB,sdCols))*7;
   const regs=[{x0:Math.max(x0+L/k+vdW2+14,120),x1:280,y0:46,y1:yCb-20},{x0:25,x1:170,y0:48,y1:yBb-16-(botB?7:0)}].filter(r=>r.x1-r.x0>30&&r.y1-r.y0>25).sort((a,b)=>(b.x1-b.x0)*(b.y1-b.y0)-(a.x1-a.x0)*(a.y1-a.y0));
-  const letters='CDEFGH';groups.slice(0,regs.length).forEach((g,i)=>{const L1=letters[i];auxView(S,g,edges,mesh,regs[i],k,L1);
+  const letters='CDEFGH';groups.slice(0,regs.length).forEach((g,i)=>{const L1=letters[i];DT.v=L1;auxView(S,g,edges,mesh,regs[i],k,L1);DT.v=null;
    const n=g.n,useA=Math.abs(n.y)<=Math.abs(n.x),c=g.list[0].cs[0];if(useA)viewArrow(S,mapA,'z','x',c,n,L1);else viewArrow(S,mapB,'z','y',c,n,L1)})}
  const hs=holeSummary(p);if(hs)T_(S,[x0,44],'Bearbeitung: '+hs,2.6);
- sheetFrame(S,{name:partTitle(p,L),pos:String(pos),n:String(grp.n),scale:sc(k),sheet:sheetNo+'/'+total});
+ DT.v='frame';sheetFrame(S,{name:partTitle(p,L),pos:String(pos),n:String(grp.n),scale:sc(k),sheet:sheetNo+'/'+total});DT.v=null;
  return S}
 function asmSheet(groups,total){
  const S={items:[]},meshes=[],edges=[];
@@ -2370,23 +2405,69 @@ function asmSheet(groups,total){
  const rowH=5,tabTop=12+(groups.length+1)*rowH,yBot=Math.max(tabTop,38)+10,yTopA=192,xL=20,xR=278;
  const k=SCALES.find(s=>(h1-h0)/s<=xR-xL-30&&(v1-v0)/s<=yTopA-yBot-20)||200;
  const cx=(xL+xR)/2,cy=(yBot+yTopA)/2,mh=(h0+h1)/2,mv=(v0+v1)/2,map=q=>[cx+(q[0]-mh)/k,cy+(q[1]-mv)/k];
- for(const l of ls)L_(S,map(l.a),map(l.b),'vis');
+ DT.v='asm-'+AB.k;for(const l of ls)L_(S,map(l.a),map(l.b),'vis');DT.v=null;
  S.views=[{id:'asm-'+AB.k,lines:ls,map3:P=>map([P.dot(R),P.dot(U)]),H:R,V:U,k,iso:AB.k==='iso',holes:S_parts().flatMap(p=>(p.ops||[]).filter(o=>o.k==='hole').flatMap(o=>o.pts.map(q=>({w:toW(o.plane,q[0],q[1],0),d:o.d}))))}];
  const dX0=cx-(h1-h0)/2/k,dX1=cx+(h1-h0)/2/k,bal={l:[],r:[]};
  groups.forEach((g,i)=>{const p=partById(g.ids[0]);const gg=partGeom(p);gg.computeBoundingBox();const c=gg.boundingBox.getCenter(new THREE.Vector3());const q=map([c.dot(R),c.dot(U)]);bal[q[0]<cx?'l':'r'].push({q,n:i+1})});
  for(const side of['l','r']){const arr=bal[side].sort((a,b)=>b.q[1]-a.q[1]);let last=1e9;const x=side==='l'?Math.max(xL+4,dX0-14):Math.min(xR-4,dX1+14);
   for(const o of arr){let y=Math.min(o.q[1],last-10);y=Math.max(yBot+4,Math.min(yTopA-4,y));last=y;const b=[x,y],dx=b[0]-o.q[0],dy=b[1]-o.q[1],dl=Math.hypot(dx,dy)||1;
-   C_(S,o.q,.6,'dot');L_(S,o.q,[b[0]-dx/dl*4,b[1]-dy/dl*4],'thin');C_(S,b,4,'vis');T_(S,[b[0],b[1]-1.3],o.n,3.6,'c')}}
+   noteWrap(S,'b|'+o.n,()=>{C_(S,o.q,.6,'dot');L_(S,o.q,[b[0]-dx/dl*4,b[1]-dy/dl*4],'thin');C_(S,b,4,'vis');T_(S,[b[0],b[1]-1.3],o.n,3.6,'c')},true)}}
  // Stückliste
  const cols=[[12,'Pos.'],[22,'Menge'],[34,'Benennung'],[110,'Länge'],[128,'Bearbeitung'],[172,'']];
  for(let r=0;r<=groups.length+1;r++)L_(S,[12,12+r*rowH],[172,12+r*rowH],r===groups.length?'vis':'thin');
  for(const[x]of cols)L_(S,[x,12],[x,tabTop],'thin');
  cols.slice(0,5).forEach(([x,t])=>T_(S,[x+1,tabTop-3.6],t,2.6));
  groups.forEach((g,i)=>{const y=tabTop-rowH*(i+2)+1.4,p=g.p,len=p._len||0;[[12,i+1],[22,g.n],[34,p.profil||'Teil'],[110,fmt(len)],[128,holeSummary(p)]].forEach(([x,t])=>T_(S,[x+1,y],String(t).slice(0,x===34?44:x===128?26:12),2.4))});
- sheetFrame(S,{name:'Baugruppe · '+S_parts().length+' Teile',pos:'–',n:'1',scale:sc(k),sheet:'1/'+total});
+ DT.v='frame';sheetFrame(S,{name:'Baugruppe · '+S_parts().length+' Teile',pos:'–',n:'1',scale:sc(k),sheet:'1/'+total});DT.v=null;
  return S}
 const S_parts=()=>S.parts.filter(p=>p.visible!==false&&partGeom(p));
-function buildSheets(){const groups=partGroups(),total=groups.length+1,sheets=[asmSheet(groups,total)];groups.forEach((g,i)=>sheets.push(partSheet(g,i+1,i+2,total)));sheets[0].key='asm';groups.forEach((g,i)=>sheets[i+1].key='p'+g.p.id);for(const Sh of sheets)applyAnn(Sh);return sheets}
+function buildSheets(){const groups=partGroups(),total=groups.length+1,sheets=[asmSheet(groups,total)];groups.forEach((g,i)=>sheets.push(partSheet(g,i+1,i+2,total)));sheets[0].key='asm';groups.forEach((g,i)=>sheets[i+1].key='p'+g.p.id);for(const Sh of sheets){tagSheet(Sh);relayout(Sh)}return sheets}
+/* ---------- Zeichnungs-Layout: Ansichten/Maße/Hinweise verschieben ---------- */
+function layOf(key){const P=PRJ();P.lay=P.lay||{};return P.lay[key]||(P.lay[key]={v:{},d:{},n:{},h:{}})}
+function tagSheet(Sh){const vb={};for(const it of Sh.items){if(!it.v||it.v==='frame')continue;const b=vb[it.v]||(vb[it.v]=[1e9,1e9,-1e9,-1e9]);for(const q of itPts(it)){b[0]=Math.min(b[0],q[0]);b[1]=Math.min(b[1],q[1]);b[2]=Math.max(b[2],q[0]);b[3]=Math.max(b[3],q[1])}}
+ const near=c=>{let best=null,bd=1e9;for(const k in vb){const b=vb[k],dx=Math.max(b[0]-c[0],0,c[0]-b[2]),dy=Math.max(b[1]-c[1],0,c[1]-b[3]),d=Math.hypot(dx,dy);if(d<bd){bd=d;best=k}}return{best,bd}};
+ const groups=new Map();for(const it of Sh.items){if(it.v)continue;if(it.t==='x'&&!it.g){const m=/^Ansicht ([A-H])\b/.exec(it.str);if(m&&vb[m[1]]){it.v=m[1];continue}if(/^Stirnansicht/.test(it.str)&&vb.S){it.v='S';continue}}if(it.g){if(!groups.has(it.g))groups.set(it.g,[]);groups.get(it.g).push(it)}else{const c=cen(itPts(it));const r=near(c);if(r.best&&r.bd<12)it.v=r.best}}
+ for(const[g,its]of groups){const c=cen(its.flatMap(itPts));const r=near(c);if(r.best&&r.bd<60)for(const it of its)it.v=r.best}
+ Sh.vb=vb;Sh.raw=Sh.items;for(const v of Sh.views||[]){v._map0=v._map0||v.map3;v._win0=v._win0||v.win}
+ function cen(P){let x=0,y=0;for(const q of P){x+=q[0];y+=q[1]}return[x/(P.length||1),y/(P.length||1)]}}
+function itPts(it){return it.t==='l'?[it.a,it.b]:it.t==='c'?[it.c]:it.t==='f'?it.pts:[it.p]}
+function relayout(Sh){const L=layOf(Sh.key),out=[];const VO=k=>L.v[k]||[0,0];
+ for(const it0 of Sh.raw){if(it0.g&&L.h[it0.g])continue;const vo=it0.v&&it0.v!=='frame'?VO(it0.v):[0,0];let it={...it0};const T=(q,d)=>[q[0]+d[0],q[1]+d[1]];
+  const gm=it0.g&&Sh.gm&&Sh.gm[it0.g];
+  if(gm&&gm.k==='dim'&&L.d[it0.g]){const[dn,dt]=L.d[it0.g],N=[gm.n[0]*dn,gm.n[1]*dn],E=[gm.e[0]*dt,gm.e[1]*dt];
+   if(it0.ro==='e')it.b=T(it.b,N);else if(it0.ro==='t')it=mvIt(it,[N[0]+E[0],N[1]+E[1]]);else it=mvIt(it,N)}
+  else if(gm&&(gm.k==='note')&&L.n[it0.g]){const d=L.n[it0.g];if(it0.ro==='lead')it.b=T(it.b,d);else if(it0.ro==='mv')it=mvIt(it,d)}
+  else if(gm&&gm.k==='ang'&&L.d[it0.g]&&it0.ro==='t'){const[dn,dt]=L.d[it0.g];it=mvIt(it,[dn,dt])}
+  if(vo[0]||vo[1])it=mvIt(it,vo);out.push(it)}
+ Sh.items=out;for(const v of Sh.views||[]){const o=VO(v.id),m0=v._map0;v.map3=P=>{const q=m0(P);return[q[0]+o[0],q[1]+o[1]]};if(v._win0)v.win=[v._win0[0]+o[0],v._win0[1]+o[1],v._win0[2]+o[0],v._win0[3]+o[1]]}
+ Sh.snaps=null;Sh.segs=null;Sh.base=null;applyAnn(Sh)}
+function mvIt(it,d){const T=q=>[q[0]+d[0],q[1]+d[1]];if(it.t==='l')return{...it,a:T(it.a),b:T(it.b)};if(it.t==='c')return{...it,c:T(it.c)};if(it.t==='f')return{...it,pts:it.pts.map(T)};return{...it,p:T(it.p)}}
+function vbox(Sh,k){const b=Sh.vb&&Sh.vb[k];if(!b)return null;const o=layOf(Sh.key).v[k]||[0,0];return[b[0]+o[0],b[1]+o[1],b[2]+o[0],b[3]+o[1]]}
+function lyHit(Sh,q){const tol=aeTol(9);let best=null,bd=tol;
+ for(const it of Sh.items){if(!it.g||it.t!=='x'&&!(it.t==='c'&&it.ro==='mv'))continue;const gm=Sh.gm&&Sh.gm[it.g];if(!gm)continue;const c=it.t==='x'?it.p:it.c;const w=it.t==='x'?Math.max(2,String(it.str).length*it.h*0.3):4;const d=Math.max(0,Math.hypot(q[0]-c[0],q[1]-(c[1]+(it.t==='x'?it.h*0.35:0)))-w);if(d<bd){bd=d;best={k:gm.k==='note'?'note':gm.k==='ang'?'ang':'dim',g:it.g}}}
+ if(best)return best;const a=aeAnnAt(Sh,q);if(a)return{k:'ann',a};
+ for(const k in Sh.vb||{}){const b=vbox(Sh,k);if(b&&q[0]>=b[0]-3&&q[0]<=b[2]+3&&q[1]>=b[1]-3&&q[1]<=b[3]+3)return{k:'view',v:k}}return null}
+function lyOverlay(Sh,hit,i){const fig=document.querySelectorAll('#dlgBody figure')[i];if(!fig)return;let o='';const Y=v=>210-v;
+ const boxes=Object.keys(Sh.vb||{}).map(k=>[k,vbox(Sh,k)]);const ov=(a,b)=>a[0]<b[2]+2&&b[0]<a[2]+2&&a[1]<b[3]+2&&b[1]<a[3]+2;
+ if(hit&&hit.k==='view'){const b=vbox(Sh,hit.v),bad=boxes.some(([k,x])=>k!==hit.v&&x&&ov(b,x)),col=bad?'#e5484d':'#2563eb';o+=`<rect x="${b[0]-2}" y="${Y(b[3]+2)}" width="${b[2]-b[0]+4}" height="${b[3]-b[1]+4}" fill="none" stroke="${col}" stroke-width="${aeTol(1.6)}" stroke-dasharray="2 1.2"/><text x="${b[0]-1}" y="${Y(b[3]+3)}" font-size="4" fill="${col}">✥</text>`}
+ if(hit&&(hit.k==='dim'||hit.k==='note'||hit.k==='ang'))o+=itemsSVG(Sh.items.filter(it=>it.g===hit.g),'#e8590c');
+ if(hit&&hit.k==='ann'){const x=(Sh.annItems||[]).find(z=>z.a===hit.a);if(x)o+=itemsSVG(x.items,'#e8590c')}
+ aeOverlay(fig,o)}
+const LY={d:null};
+function lyDown(e,i){const Sh=DRAW[i],svg=e.currentTarget.querySelector('svg'),q=aeSheetPt(e,svg);AE.pxmm=svg.getBoundingClientRect().width/297;const hit=lyHit(Sh,q);if(!hit)return false;
+ const L=layOf(Sh.key);LY.d={i,hit,q0:q,shift:e.shiftKey,moved:false,start:hit.k==='view'?(L.v[hit.v]||[0,0]).slice():hit.k==='dim'||hit.k==='ang'?(L.d[hit.g]||[0,0]).slice():hit.k==='note'?(L.n[hit.g]||[0,0]).slice():hit.a.t==='note'||hit.a.t==='dia'||hit.a.t==='ang'?hit.a.at.slice():[hit.a.off]};return true}
+function lyMove(e){const D=LY.d;if(!D)return;const Sh=DRAW[D.i],fig=document.querySelectorAll('#dlgBody figure')[D.i],svg=fig.querySelector('svg'),q=aeSheetPt(e,svg),dx=q[0]-D.q0[0],dy=q[1]-D.q0[1];
+ if(!D.moved){if(Math.hypot(dx,dy)*AE.pxmm<4)return;D.moved=true;pushUndo()}const L=layOf(Sh.key),h=D.hit;
+ if(h.k==='view'){let nx=D.start[0]+dx,ny=D.start[1]+dy;if(!e.shiftKey&&(h.v==='A'||h.v==='B'))nx=D.start[0];L.v[h.v]=[r1(nx),r1(ny)]}
+ else if(h.k==='dim'){const gm=Sh.gm[h.g];L.d[h.g]=[r1(D.start[0]+dx*gm.n[0]+dy*gm.n[1]),r1(D.start[1]+dx*gm.e[0]+dy*gm.e[1])]}
+ else if(h.k==='ang'){L.d[h.g]=[r1(D.start[0]+dx),r1(D.start[1]+dy)]}
+ else if(h.k==='note'){L.n[h.g]=[r1(D.start[0]+dx),r1(D.start[1]+dy)]}
+ else if(h.k==='ann'){const a=h.a;if(a.t==='h')a.off=r1(D.start[0]+dy);else if(a.t==='v')a.off=r1(D.start[0]+dx);else if(a.t==='a'){const g=annGeo(Sh,a);if(g){const ex=g.s2[0]-g.s1[0],ey=g.s2[1]-g.s1[1],l=Math.hypot(ex,ey)||1;a.off=r1(D.start[0]+dx*(-ey/l)+dy*(ex/l))}}else a.at=[r1(D.start[0]+dx),r1(D.start[1]+dy)]}
+ if(!LY.raf)LY.raf=requestAnimationFrame(()=>{LY.raf=0;relayout(Sh);const f=document.querySelectorAll('#dlgBody figure')[D.i];if(f)f.querySelector('svg').outerHTML=sheetSVG(Sh);lyOverlay(Sh,D.hit,D.i)})}
+function lyUp(){const D=LY.d;LY.d=null;if(D&&D.moved){LY.sup=performance.now()}}
+function lyHide(e,i){const Sh=DRAW[i],q=aeSheetPt(e,e.currentTarget.querySelector('svg')),h=lyHit(Sh,q);if(!h||!(h.k==='dim'||h.k==='ang'||h.k==='note'))return false;pushUndo();layOf(Sh.key).h[h.g]=1;relayout(Sh);e.currentTarget.querySelector('svg').outerHTML=sheetSVG(Sh);toast('Maß ausgeblendet – „Ausgeblendete zeigen“ holt es zurück');return true}
+function lyResetAll(){if(!confirm('Layout aller Blätter zurücksetzen? Verschobene Ansichten, Maße und Hinweise gehen auf die automatische Lage zurück. Eigene Maße bleiben erhalten.'))return;pushUndo();PRJ().lay={};openDrawings()}
+function lyShowHidden(){pushUndo();for(const k in PRJ().lay||{})PRJ().lay[k].h={};openDrawings()}
 const STY={vis:{w:.5},hid:{w:.25,d:[2,1]},ctr:{w:.2,d:[6,1,1,1]},thin:{w:.18},frame:{w:.7},dot:{w:.3}};
 function sheetSVG(Sh){
  const y=v=>(210-v).toFixed(2);let o=`<svg viewBox="0 0 297 210" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif"><rect width="297" height="210" fill="#fff"/>`;
@@ -2440,11 +2521,12 @@ function makeZip(files){
  return new Blob([...parts,...cd,new Uint8Array(e.buffer)],{type:'application/zip'})}
 let DRAW=null;
 function openDrawings(){
- if(mode!=='select')endMode();$('asmV').value=S.asmView||'iso';$('annHint').textContent='Doppelklick auf ein eigenes Maß: Text ändern ( <> = Wert ).';if(!S_parts().length)return toast('Keine sichtbaren Teile');
+ if(mode!=='select')endMode();$('asmV').value=S.asmView||'iso';$('annHint').textContent='Ziehen: Ansicht, Maß oder Hinweis verschieben · Rechtsklick: Maß ausblenden · Doppelklick: Text ändern ( <> = Wert ).';if(!S_parts().length)return toast('Keine sichtbaren Teile');
  const d=$('dlg');d.hidden=false;$('dlgBody').innerHTML='<p class="dwait">Zeichnungen werden berechnet …</p>';$('dlgInfo').textContent='';
  setTimeout(()=>{try{DRAW=buildSheets();$('dlgInfo').textContent=DRAW.length+' Blätter · A4 quer';$('dlgBody').innerHTML=DRAW.map((Sh,i)=>`<figure><figcaption>Blatt ${i+1}</figcaption>${sheetSVG(Sh)}</figure>`).join('');AE.st=null;bindAnnEditor();dzApply()}catch(err){console.error(err);$('dlgBody').innerHTML='<p class="dwait">Zeichnungen ließen sich nicht berechnen.</p>'}},30)}
 const sheetName=(i)=>{if(i===0)return'00_Baugruppe';const g=partGroups()[i-1];return String(i).padStart(2,'0')+'_'+partTitle(g.p,g.p._len||0).replace(/[^\p{L}\p{N} .,_-]/gu,'').replace(/\s+/g,'_').replace(/,/g,'-')};
 $('dClose').onclick=()=>{$('dlg').hidden=true;aeSetTool(null)};
+$('lyShow').onclick=lyShowHidden;$('lyReset').onclick=lyResetAll;
 document.querySelectorAll('#annBar [data-at]').forEach(b=>b.onclick=()=>aeSetTool(b.dataset.at));
 $('asmV').onchange=e=>{pushUndo();S.asmView=e.target.value;openDrawings()};
 document.addEventListener('keydown',e=>{if($('dlg').hidden||document.activeElement&&document.activeElement.id==='aeIn')return;
@@ -2551,6 +2633,7 @@ function updStat0(){const T=$('modeTag');if(!T)return;let t='Auswahl',c='#6b7280
   else if(M[mode]){t=M[mode];c='#ea580c'}
   else if(mode!=='select'){t=mode;c='#ea580c'}}
  if(EDIT&&!dl)t+=' · bearbeiten';
+ if(mode==='hole'&&HO.all)t+=' · durch alle';
  if(mode==='sketch'&&!dl&&DISP.det&&SK.items.length){const D=DET.r;if(D)t+=D.all?' · ✓ voll bestimmt':' · '+D.dof+' FG offen'}
  if(PZ.on&&PZ.fine)t+=' · fein';
  if(T.textContent!==t)T.textContent=t;T.style.background=c;
@@ -2706,6 +2789,8 @@ function renderRight(){
  let h=`<div class="row" style="margin-bottom:6px"><h2 style="margin:0">Bauteilliste</h2><span style="flex:1"></span><button class="mini" id="visAll" ${S.parts.some(q=>q.visible===false)?'':'disabled'}>Alle zeigen</button><button class="mini" id="visIso" ${selAll().length?'':'disabled'}>Nur Auswahl</button></div>`;
  if(S.demo)h+=`<p class="note">Beispielteile – mit „Neu“ leeren.</p>`;
  if(!vis.length)h+=`<p class="note">Noch keine Teile. Starte eine Skizze oben links.</p>`;
+ {const bk=p=>JSON.stringify([p.loops,p.plane,p.z0,p.z1,p.rev||null]),mp=new Map(),dup=[];for(const p of S.parts){if(isMember(p))continue;const k=bk(p);if(mp.has(k))dup.push([p,mp.get(k)]);else mp.set(k,p)}
+  if(dup.length)h+=`<div class="dupw">⚠ ${dup.map(([a,b])=>`<b>${esc(a.name)}</b> liegt genau auf <b>${esc(b.name)}</b>`).join('<br>')}<div class="btns"><button id="dupDel">Doppelte löschen</button></div></div>`;DUPS=dup}
  const partRow=(p,i)=>`<div class="pr${isSel(p.id)?' s':''}${p.visible===false?' hid':''}" data-pid="${p.id}"><button class="cx" data-exp="${p.id}" title="Bearbeitungen zeigen">${EXP.has(p.id)?'▾':'▸'}</button><button class="eye" data-vis="${p.id}" title="Ein-/Ausblenden · Alt+Klick: nur dieses Teil" aria-label="Sichtbarkeit">${p.visible===false?EYE_OFF:EYE}</button><span class="sw" style="background:${esc(p.color)}"></span><div class="pn"><b>${isMember(p)?'↳ ':''}${i+1}. ${esc(p.name)}</b><small>${isMember(p)?'Körper von '+esc(grpOwner(p).name):esc(p.profil||'')+' · '+fmt(p._len||0)+' mm'+(isOwner(p)?' · vereint':'')+(p.patOf&&partById(p.patOf)?' · Muster von '+esc(partById(p.patOf).name):'')}</small></div><button data-stl="${p.id}" title="STL dieses Teils">STL</button><button data-del="${p.id}" title="Löschen">×</button></div>${EXP.has(p.id)?`<div class="tree">${treeHTML(p)}</div>`:''}`;const idx=new Map(S.parts.map((p,i)=>[p,i]));
  h+=`<div class="row lvw"><button data-lv="grp" class="mini ${LV.m==='grp'?'on':''}">Gruppen</button><button data-lv="gl" class="mini ${LV.m==='gl'?'on':''}" title="Gleichteile (gleiche Form) zusammenfassen">Gleichteile</button></div>`;
  const head=(key,name,sub,ids,open,ren)=>{const allHid=ids.every(id=>partById(id)?.visible===false);return`<div class="gr${ids.every(id=>isSel(id))?' s':''}" data-gkey="${esc(key)}"><button class="cx" data-gx="${esc(key)}">${open?'▾':'▸'}</button><button class="eye" data-gvis="${esc(key)}" title="Gruppe ein-/ausblenden">${allHid?EYE_OFF:EYE}</button><span class="sw gsw">▦</span><div class="pn"><b>${esc(name)}</b><small>${esc(sub)}</small></div>${ren?`<button data-gren="${esc(key)}" title="Umbenennen">✎</button><button data-gdel="${esc(key)}" title="Gruppe auflösen (Teile bleiben)">⊘</button>`:'<span></span><span></span>'}</div>`};
@@ -2721,6 +2806,7 @@ function renderRight(){
  {const a=$('visAll');if(a)a.onclick=()=>setVis(S.parts.map(q=>q.id),true);const b=$('visIso');if(b)b.onclick=()=>isolate(selAll())}
  R.querySelectorAll('[data-stl]').forEach(b=>b.onclick=()=>exportStl([partById(Number(b.dataset.stl))]));
  R.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>delPart(Number(b.dataset.del)));bindTree(R);
+ {const d=$('dupDel');if(d)d.onclick=delDups}
  R.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{LV.m=b.dataset.lv;try{localStorage.setItem('profilskizze3d.lv',LV.m)}catch(_){}renderRight()});
  const gid=k=>Number(String(k).slice(2)),ids=k=>LV.keys[k]||[];
  R.querySelectorAll('[data-gx]').forEach(b=>b.onclick=()=>{const k=b.dataset.gx;if(k.startsWith('lg')){const G=S.lgroups.find(x=>x.id===gid(k));if(G)G.open=G.open===false}else{LV.open.has(k)?LV.open.delete(k):LV.open.add(k)}renderRight()});
@@ -2728,6 +2814,9 @@ function renderRight(){
  R.querySelectorAll('[data-gren]').forEach(b=>b.onclick=()=>{const G=S.lgroups.find(x=>x.id===gid(b.dataset.gren));if(!G)return;const n=prompt('Name der Gruppe',G.name);if(n&&n.trim()){pushUndo();G.name=n.trim();renderRight()}});
  R.querySelectorAll('[data-gdel]').forEach(b=>b.onclick=()=>{const id=gid(b.dataset.gdel);pushUndo();for(const p of S.parts)if(p.lg===id)delete p.lg;S.lgroups=S.lgroups.filter(x=>x.id!==id);renderRight();toast('Gruppe aufgelöst – Teile bleiben erhalten')});
  R.querySelectorAll('[data-gkey]').forEach(el=>el.addEventListener('click',e=>{if(e.target.closest('button'))return;if(mode!=='select')return;const I=ids(el.dataset.gkey);if(!I.length)return;if(e.ctrlKey||e.shiftKey){for(const id of I)if(!isSel(id))toggleSel(id)}else{selId=I[0];selX=I.slice(1)}rebuildLight();renderLeft();renderRight()}))}
+let DUPS=[];
+function delDups(){if(!DUPS.length)return;const grp=new Map();for(const[a,b]of DUPS){const k=b.id;if(!grp.has(k))grp.set(k,[b]);grp.get(k).push(a)}const del=[];for(const arr of grp.values()){arr.sort((x,y)=>(y.ops||[]).length-(x.ops||[]).length);del.push(...arr.slice(1))}
+ const lost=del.filter(q=>(q.ops||[]).length).length;if(!confirm(`${del.length} doppelte${del.length>1?'':'s'} Teil${del.length>1?'e':''} löschen (${del.map(q=>q.name).join(', ')})?${lost?'\nAchtung: '+lost+' davon haben eigene Bearbeitungen.':''}\nBehalten wird jeweils das Teil mit den meisten Bearbeitungen.`))return;pushUndo();const ids=new Set(del.map(q=>q.id));S.parts=S.parts.filter(q=>!ids.has(q.id));selId=null;selX=[];rebuild();renderRight();toast(del.length+' doppelte Teile gelöscht')}
 const LV={m:(()=>{try{return localStorage.getItem('profilskizze3d.lv')||'grp'}catch(_){return'grp'}})(),open:new Set(),keys:{}};
 function makeGroup(ids,name){ids=ids.filter(id=>partById(id));if(!ids.length)return;S.lgroups=S.lgroups||[];S.lgid=(S.lgid||0)+1;const G={id:S.lgid,name:name||('Gruppe '+S.lgid),open:true};S.lgroups.push(G);for(const id of ids)partById(id).lg=G.id;return G}
 const SIGC=new Map();
@@ -2804,7 +2893,7 @@ addEventListener('keydown',e=>{
  if(k==='Escape'&&mode==='sketch'&&SK.tool==='rel'){if(SK.relPick&&SK.relPick.length){SK.relPick=[];drawSketch();hint(relHint())}else setTool('sel');return}
  if(k==='Escape'&&mode==='sketch'&&SK.tool==='dima'&&SK.angA){SK.angA=SK.angB=SK.angPrev=null;drawSketch();hint(toolHint());return}
  if(k==='Escape'&&mode==='sketch'&&(SK.dimP||(SK.sel&&SK.sel.length)||SK.selDim!=null||SK.selCon!=null)){SK.dimP=null;SK.sel=[];SK.selCon=null;SK.selDim=null;SK.dimEdit=null;drawSketch();renderLeft();return}
- if(k==='Escape'&&mode==='hole'&&HO.pickRel){HO.pickRel=null;renderLeft();hint(holeHint());return}
+ if(k==='Escape'&&mode==='hole'&&HO.pickRel){HO.pickRel=null;HO.refHov=null;if(HO.pend)HO.pend.relPrev=null;renderLeft();holePreview();hint(holeHint());return}
  if(k==='Escape'&&mode==='select'&&clearFeat()){renderRight();return}
  if(k==='Escape'){if(mode==='sketch'&&!SK.draft)return hint('Skizze verwerfen: Button links. Weiter: Ziehen (Enter).');endMode();return}
  if(k==='Enter'){e.preventDefault();if(mode==='sketch'){if(SK.draft&&SK.tool==='line'){finishLine();drawSketch()}else startExtrude()}else if(mode==='extrude')confirmExtrude();return}
@@ -2891,6 +2980,7 @@ const HELP=[
  {g:'Ändern',n:'Ausblenden',k:'H · Auge in der Bauteilliste',w:'verstecken sichtbar anzeigen',d:'Teile aus- und wieder einblenden.',s:['Teil wählen, Taste H.','Rechts in der Bauteilliste das Auge antippen.','„Alle zeigen“ blendet alles wieder ein.'],t:[]},
  // Ausgabe
  {g:'Ausgabe',n:'Zeichnungen (PDF, DXF)',k:'Datei-Menü',w:'zeichnung pdf dxf drucken bemaßt ansicht',d:'Bemaßte Einzelteil- und Baugruppenzeichnungen mit Stückliste.',s:['Datei → Zeichnungen.','Prüfen, eigene Maße mit der Leiste oben ergänzen.','PDF oder DXF (ZIP) herunterladen.'],t:['Zoom und Zeiger funktionieren auch dort.'],run:'#menu [data-act=draw]'},
+ {g:'Ausgabe',n:'Zeichnung anordnen (Ansichten, Maße verschieben)',k:'Zeichnungen · ohne Werkzeug ziehen',w:'zeichnung ansicht verschieben maß verschieben überlappen layout ausblenden ballon hinweis',d:'Ansichten, Maße, Bohrungshinweise und Positionsnummern in der Zeichnung per Ziehen verschieben.',s:['Datei → Zeichnungen, kein Werkzeug oben aktiv.','Über eine Ansicht fahren: blauer Rahmen – ziehen verschiebt sie samt Maßen (Ansicht A/B nur senkrecht, mit Shift frei).','Maßzahl ziehen: quer = Abstand, längs = Zahl verschieben.','Rechtsklick auf ein Maß: ausblenden.'],t:['„Ausgeblendete zeigen“ und „Layout zurücksetzen“ oben in der Leiste.','Roter Rahmen = Ansicht überlappt eine andere.','Am Tablet mit dem Zeiger ziehen.']},
  {g:'Ausgabe',n:'Eigene Maße in Zeichnungen',k:'Zeichnungen → Leiste oben',w:'maßpfeil ergänzen anmerkung hinweis',d:'Waagrecht, senkrecht, parallel, Winkel, Ø und Hinweise ergänzen.',s:['Werkzeug oben wählen.','Punkte anklicken, dann Lage der Maßlinie.','Löschen-Werkzeug entfernt eigene Maße.'],t:[]},
  {g:'Ändern',n:'Messen',k:'N · Ändern-Menü · „📏 Messen“',w:'messen abstand länge winkel distanz lineal maß baugruppe',d:'Abstände, Längen, Winkel und Bohrungs-Ø in der Baugruppe messen – ändert nichts am Modell.',s:['Taste N oder „📏 Messen“ unter dem Würfel.','Erstes Element anklicken: Punkt (Ecke, Kantenmitte, Bohrungsmitte), Kante oder Fläche.','Zweites Element anklicken.','Ergebnis links und als Maßlinie im Bild.'],t:['Eine Kante allein = Länge, eine Bohrung allein = Ø.','Esc löscht die Messung, zweites Esc beendet.'],run:'#msBtn'},
  {g:'Ändern',n:'Spiegeln',k:'Ändern-Menü · Rechtsklick auf Fläche',w:'spiegeln symmetrie spiegelbildlich verdoppeln doppelt verlängern',d:'Teile an einer Fläche oder Ebene spiegeln. Teile, die genau an der Fläche enden, werden verlängert statt kopiert.',s:['Teile wählen (oder keine = alle).','Ändern → Spiegeln … oder Rechtsklick auf eine Fläche → „Spiegeln an dieser Fläche“.','Spiegelfläche anklicken oder XY/XZ/YZ/eigene Ebene wählen.','Vorschau prüfen, „Spiegeln“ oder Enter.'],t:['Bohrungen, Ausschnitte, Gehrungen werden mitgespiegelt; Muster, Durchdringungen und Rohrausschnitte nicht.'],run:'#menu [data-act=mirror]'},
