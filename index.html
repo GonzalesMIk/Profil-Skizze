@@ -51,7 +51,7 @@ h2{font-size:13px;font-weight:700;margin:0 0 6px}
 #hdet .hrun{margin-top:8px;border:0;background:#2563eb;color:#fff;border-radius:9px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer}
 @media(max-width:760px){#help .hmain{grid-template-columns:1fr;grid-template-rows:42% 58%}#hlist{border-right:0;border-bottom:1px solid var(--line)}}
 body.touch #hlist button{padding:10px 12px;font-size:15px}
-#msBtn{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:2px 8px;font-size:12px;cursor:pointer;margin-top:4px}body.touch #msBtn{padding:6px 12px;font-size:14px}#pbBtn{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:2px 8px;font-size:12px;cursor:pointer;margin-top:4px}body.touch #pbBtn{padding:6px 12px;font-size:14px}#pbBar{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:58;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 24px #0004;padding:8px 10px;display:flex;align-items:center;gap:6px;max-width:calc(100vw - 20px);flex-wrap:wrap}#pbBar button{border:1px solid var(--line);background:var(--bg);border-radius:8px;min-width:36px;height:34px;font-size:15px;cursor:pointer}#pbBar button.pri{background:#15803d;color:#fff;border-color:#15803d}#pbRange{width:220px}#pbTxt{font-size:13px;min-width:200px;max-width:460px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pbBar select{width:auto;flex:none;height:34px}#pbBar input[type=range]{flex:none}
+#msBtn{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:2px 8px;font-size:12px;cursor:pointer;margin-top:4px}body.touch #msBtn{padding:6px 12px;font-size:14px}#secBtn{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:6px 12px;font-size:14px;cursor:pointer;margin-top:4px}#secBtn.on{background:#e8590c;color:#fff;border-color:#e8590c}#secPan{position:absolute;top:100%;right:0;margin-top:4px;width:280px;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 20px #0003;padding:10px 12px;font-size:14px;display:flex;flex-direction:column;gap:5px;text-align:left;z-index:12}#secPan[hidden]{display:none}#secPan .t{margin-top:4px;color:var(--mut);font-size:12.5px}#secPan label{display:flex;align-items:center;gap:8px}#secPan .row{gap:4px}#secPan .v{text-align:right;color:var(--mut)}#pbBtn{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:2px 8px;font-size:12px;cursor:pointer;margin-top:4px}body.touch #pbBtn{padding:6px 12px;font-size:14px}#pbBar{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:58;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 24px #0004;padding:8px 10px;display:flex;align-items:center;gap:6px;max-width:calc(100vw - 20px);flex-wrap:wrap}#pbBar button{border:1px solid var(--line);background:var(--bg);border-radius:8px;min-width:36px;height:34px;font-size:15px;cursor:pointer}#pbBar button.pri{background:#15803d;color:#fff;border-color:#15803d}#pbRange{width:220px}#pbTxt{font-size:13px;min-width:200px;max-width:460px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pbBar select{width:auto;flex:none;height:34px}#pbBar input[type=range]{flex:none}
 .hlist{display:flex;flex-direction:column;gap:3px;max-height:220px;overflow:auto;margin:4px 0}.hlist button{text-align:left;font-size:12.5px;padding:5px 8px;border-radius:6px}.hlist button.cand{border-color:#2f9e44;color:#1b6b2e}.hlist button:hover{background:#f76b1522;border-color:#f76b15}
 .dupw{background:#fff4d6;border:1px solid #f0c24b;color:#6b4e00;border-radius:8px;padding:8px 10px;font-size:12.5px;margin:4px 0 8px}
 .mcfg input{width:100%}.mat td,.mat th{font-size:11.5px;padding:3px 4px}.mrow{cursor:pointer}.mrow:hover{background:#2563eb10}.mdet{padding:4px 0}.mdet input{width:100%}
@@ -177,7 +177,7 @@ aside h2{letter-spacing:.01em}
     <button data-mv="move" title=""><span>Verschieben</span><kbd>M</kbd></button><button data-mv="copy" title=""><span>Kopieren</span><kbd>K</kbd></button><button data-mv="rot" title=""><span>Drehen</span><kbd>D</kbd></button><hr><button data-act="hole" title=""><span>Bohrung</span><kbd>B</kbd></button><button data-act="tubecut" title=""><span>Ausschnitt</span><kbd>U</kbd></button><button data-act="pattern" title=""><span>Bemustern …</span><kbd></kbd></button><button data-act="measure" title=""><span>Messen</span><kbd>N</kbd></button><button data-act="kante" title="Kanten oder Ecken anklicken, dann Fase oder Radius"><span>Fase / Radius an Kanten</span><kbd></kbd></button><button data-act="mirror" title=""><span>Spiegeln …</span><kbd></kbd></button><button data-act="mirsyncall" title="Alle Spiegelungen vom Original neu übernehmen"><span>Alle Spiegelungen aktualisieren</span><kbd></kbd></button><button data-act="mirdelall" title="Alle Spiegelungen löschen – Kopien weg, verlängerte Teile zurück"><span>Alle Spiegelungen löschen</span><kbd></kbd></button>
   </div></div>
   <div class="m"><button class="mt">Datei</button><div class="mp">
-    <button data-act="undo" title=""><span>Rückgängig</span><kbd>Strg+Z</kbd></button><button data-act="redo" title=""><span>Wiederholen</span><kbd>Strg+Y</kbd></button><hr><button data-act="new" title=""><span>Neu</span><kbd></kbd></button><button data-act="open" title=""><span>Öffnen …</span><kbd></kbd></button><button data-act="recent" title=""><span>Zuletzt geöffnet …</span><kbd></kbd></button><button data-act="impref" title="STL, STEP oder IGES zum Anschauen und Messen öffnen – oder Datei ins Fenster ziehen"><span>STL / STEP öffnen …</span><kbd></kbd></button><button data-act="save" title=""><span>Speichern</span><kbd></kbd></button><hr><button data-act="stl" title=""><span>STL alle</span><kbd></kbd></button><button data-act="csv" title=""><span>Stückliste (CSV)</span><kbd></kbd></button><button data-act="matcsv" title=""><span>Materialliste (CSV)</span><kbd></kbd></button><button data-act="play" title=""><span>▶ Aufbau abspielen</span><kbd></kbd></button><button data-act="draw" title=""><span>Zeichnungen (PDF, DXF)</span><kbd></kbd></button><hr><button id="tabBtn" title=""><span>Tablet-Modus: aus</span><kbd></kbd></button><hr><button id="verBtn" title="Programmversion" disabled style="opacity:.7;cursor:default"><span>Version 1.54 · 24.12.2026</span><kbd></kbd></button>
+    <button data-act="undo" title=""><span>Rückgängig</span><kbd>Strg+Z</kbd></button><button data-act="redo" title=""><span>Wiederholen</span><kbd>Strg+Y</kbd></button><hr><button data-act="new" title=""><span>Neu</span><kbd></kbd></button><button data-act="open" title=""><span>Öffnen …</span><kbd></kbd></button><button data-act="recent" title=""><span>Zuletzt geöffnet …</span><kbd></kbd></button><button data-act="impref" title="STL, STEP oder IGES zum Anschauen und Messen öffnen – oder Datei ins Fenster ziehen"><span>STL / STEP öffnen …</span><kbd></kbd></button><button data-act="save" title=""><span>Speichern</span><kbd></kbd></button><hr><button data-act="stl" title=""><span>STL alle</span><kbd></kbd></button><button data-act="csv" title=""><span>Stückliste (CSV)</span><kbd></kbd></button><button data-act="matcsv" title=""><span>Materialliste (CSV)</span><kbd></kbd></button><button data-act="play" title=""><span>▶ Aufbau abspielen</span><kbd></kbd></button><button data-act="draw" title=""><span>Zeichnungen (PDF, DXF)</span><kbd></kbd></button><hr><button id="tabBtn" title=""><span>Tablet-Modus: aus</span><kbd></kbd></button><hr><button id="verBtn" title="Programmversion" disabled style="opacity:.7;cursor:default"><span>Version 1.55 · 24.12.2026</span><kbd></kbd></button>
   </div></div>
   </nav>
   <button data-act="extrude" class="pri" title="Querschnitt ziehen (Enter)">Ziehen</button>
@@ -193,10 +193,10 @@ aside h2{letter-spacing:.01em}
   <div id="lbls"></div>
   <div id="dlbls"></div><button id="dimDel" title="Maß löschen" hidden>✕</button>
   <div id="toast"></div><div id="qbar" hidden></div>
-  <div id="cube"><canvas id="cubeC" width="240" height="240" title="Fläche, Kante oder Ecke anklicken – oder ziehen zum Drehen"></canvas><div class="cb"><button id="cbHome" title="Iso-Ansicht">⌂ Iso</button><button id="cbFit" title="Alles zeigen (Z)">Alles</button></div><button id="dispBtn" title="Anzeige: Farben, Abblenden, Raster">Anzeige ▾</button><button id="pbBtn" title="Aufbau der Baugruppe Schritt für Schritt abspielen">▶ Aufbau</button><button id="msBtn" title="Messen (N)">📏 Messen</button><div id="dispPan" hidden></div></div>
+  <div id="cube"><canvas id="cubeC" width="240" height="240" title="Fläche, Kante oder Ecke anklicken – oder ziehen zum Drehen"></canvas><div class="cb"><button id="cbHome" title="Iso-Ansicht">⌂ Iso</button><button id="cbFit" title="Alles zeigen (Z)">Alles</button></div><button id="dispBtn" title="Anzeige: Farben, Abblenden, Raster">Anzeige ▾</button><button id="pbBtn" title="Aufbau der Baugruppe Schritt für Schritt abspielen">▶ Aufbau</button><button id="msBtn" title="Messen (N)">📏 Messen</button><button id="secBtn" title="Schnittansicht – Modell aufschneiden zum Hineinschauen">✂ Schnitt</button><div id="secPan" hidden></div><div id="dispPan" hidden></div></div>
 </div>
 <aside class="r" id="right"></aside>
-<footer><span id="coord"></span><span id="ver" title="Programmversion" style="margin-left:auto;opacity:.75;white-space:nowrap">Version 1.54 · 24.12.2026</span></footer>
+<footer><span id="coord"></span><span id="ver" title="Programmversion" style="margin-left:auto;opacity:.75;white-space:nowrap">Version 1.55 · 24.12.2026</span></footer>
 </div>
 <div id="dlg" hidden><div class="dh"><b>Zeichnungen</b><span id="dlgInfo"></span><span style="flex:1"></span><select id="dMode" title="Bemaßung der Ausschnitte"><option value="skizze">Maße wie Skizze</option><option value="auto">Maße automatisch</option><option value="beide">Beides</option></select><button id="dPdf" class="pri">PDF speichern</button><button id="dDxf">DXF als ZIP</button><button id="dClose">Schließen</button></div><div id="annBar"><span class="al">Eigene Maße</span><button data-at="h" title="Waagerechtes Maß">↔ Waagerecht</button><button data-at="v" title="Senkrechtes Maß">↕ Senkrecht</button><button data-at="a" title="Paralleles Maß – in der Iso-Ansicht echte Länge">⤢ Parallel</button><button data-at="ang" title="Winkel zwischen zwei Kanten">∠ Winkel</button><button data-at="dia" title="Durchmesser einer Bohrung">Ø</button><button data-at="note" title="Hinweistext mit Bezugslinie">Hinweis</button><button data-at="del" title="Eigenes Maß löschen">Löschen</button><button class="pzBtn" title="Präzisions-Zeiger">⊕ Zeiger</button><span class="al" style="margin-left:14px">Ansicht</span><button id="dzOut" title="Verkleinern (−)">−</button><span id="dzPct">100 %</span><button id="dzIn" title="Vergrößern (+)">+</button><button id="dzFit" title="Blatt einpassen">Einpassen</button><button id="dzPrev" title="Vorheriges Blatt (Bild↑)">◀</button><button id="dzNext" title="Nächstes Blatt (Bild↓)">▶</button><span class="al" style="margin-left:14px">Baugruppe</span><select id="asmV"><option value="iso">Iso</option><option value="vorne">Vorne</option><option value="oben">Oben</option><option value="rechts">Rechts</option></select><button id="lyShow" title="Ausgeblendete Maße wieder zeigen">Ausgeblendete zeigen</button><button id="lyReset" title="Verschobene Ansichten und Maße zurücksetzen">Layout zurücksetzen</button><span id="annHint"></span></div><div id="dlgBody"></div></div>
 <div id="ctx" hidden></div>
@@ -305,7 +305,7 @@ function sketchLoops(items){items=items.filter(i=>!i.cl);
 
 /* ---------- Szene ---------- */
 const view=$('view');
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.localClippingEnabled=true;
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,stencil:true});renderer.localClippingEnabled=true;
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 view.prepend(renderer.domElement);$('loading').remove();
 const canvas=renderer.domElement;
@@ -321,7 +321,7 @@ const sun2=new THREE.DirectionalLight(0xffffff,.5);sun2.position.set(-2,1,-1);sc
 let needR=true;const need=()=>{needR=true};
 const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
 let ground=null;
-const DISP=(()=>{const d={mono:false,fade:45,grid:100,gridOff:false,det:true,pts:true,rib:true,qbar:true};try{Object.assign(d,JSON.parse(localStorage.getItem('profilskizze3d.disp')||'{}'))}catch(_){}return d})();
+const DISP=(()=>{const d={mono:false,fade:45,grid:100,gridOff:false,det:true,pts:true,rib:true,qbar:true,hid:false,xray:false};try{Object.assign(d,JSON.parse(localStorage.getItem('profilskizze3d.disp')||'{}'))}catch(_){}return d})();
 function saveDisp(){try{localStorage.setItem('profilskizze3d.disp',JSON.stringify(DISP))}catch(_){}}
 const dispCol=c=>DISP.mono?0xd3d8de:c;
 function applyGrid(){const g=DISP.gridOff?0:DISP.grid/100;try{if(ground){ground.visible=g>0;ground.material.opacity=.7*g}}catch(_){}
@@ -334,7 +334,7 @@ const prevGroup=new THREE.Group();scene.add(prevGroup);
 controls.addEventListener('change',need);
 function resize(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h,false);const a=w/Math.max(h,1);camera.left=-FH*a/2;camera.right=FH*a/2;camera.top=FH/2;camera.bottom=-FH/2;camera.updateProjectionMatrix();need()}
 const ro=new ResizeObserver(resize);ro.observe(view);
-(function loop(){requestAnimationFrame(loop);if(needR){try{if(mode==='sketch'&&SK._w&&Math.abs(wpp()/SK._w-1)>.08)drawSketch()}catch(_){}}if(needR){needR=false;renderer.render(scene,camera);drawAxes();try{qbarUpd()}catch(_){}updateDimPos();if(LBL.length)updLabels();updDimLabels()}})();
+(function loop(){requestAnimationFrame(loop);if(needR){try{if(mode==='sketch'&&SK._w&&Math.abs(wpp()/SK._w-1)>.08)drawSketch()}catch(_){}}if(needR){needR=false;try{if(DISP.hid){const w=wpp();hidMat.dashSize=5*w;hidMat.gapSize=4*w}}catch(_){}renderer.render(scene,camera);drawAxes();try{qbarUpd()}catch(_){}updateDimPos();if(LBL.length)updLabels();updDimLabels()}})();
 
 /* ---------- Zustand ---------- */
 let S={parts:[],nextId:1};
@@ -370,7 +370,7 @@ function applyOps(g,ops,withSub){
  for(const op of ops||[]){if(op.off||op._edit)continue;let c=null;
   try{
    if(op.k==='pat'){br=patApply(br,op,ops,withSub);continue}
-   if(op.k==='add'||op.k==='rev'){const ag=op.k==='add'?extrudeGeom(op.loops,op.plane,op.z0,op.z1):revolveGeom(op.loops,op.plane,op.axis);if(ag){const ab=new Brush(ag);ab.updateMatrixWorld();br=EV.evaluate(br,ab,ADDITION);br.updateMatrixWorld()}continue}
+   if(op.k==='add'||op.k==='rev'){const ag=op.k==='add'?extrudeGeom(op.loops,op.plane,op.z0,op.z1):revolveGeom(op.loops,op.plane,op.axis,false,op.ang,op.adir);if(ag){const ab=new Brush(ag);ab.updateMatrixWorld();br=EV.evaluate(br,ab,ADDITION);br.updateMatrixWorld()}continue}
    if(op.k==='plane')c=planeCutter(op.p,op.n);
    else if(op.k==='sub'&&withSub){const o=partById(op.id);const hg=o&&hullGeom(o);if(hg){c=new Brush(hg.clone());c.updateMatrixWorld()}}
    else if(op.k==='cut'&&withSub){const cg=extrudeGeom(op.loops,op.plane,op.z0,op.z1);if(cg){c=new Brush(cg);c.updateMatrixWorld()}}
@@ -387,18 +387,28 @@ function applyOps(g,ops,withSub){
 const KDEF=[];
 let csgErr=false;
 /* ---------- Drehkörper ---------- */
-function latheOne(pts,axis){const P=pts.map(([u,v])=>axis==='x'?[Math.abs(v),u]:[Math.abs(u),v]);
- const mk=arr=>{const v2=arr.map(([r,h])=>new THREE.Vector2(Math.max(r,0),h));v2.push(v2[0].clone());let g=new THREE.LatheGeometry(v2,72);g.deleteAttribute('uv');g=g.toNonIndexed();g.computeVertexNormals();return g};
+function latheOne(pts,axis,ang,dir){const P=pts.map(([u,v])=>axis==='x'?[Math.abs(v),u]:[Math.abs(u),v]);
+ const part=ang>0&&ang<359.999;
+ if(!part){const mk=arr=>{const v2=arr.map(([r,h])=>new THREE.Vector2(Math.max(r,0),h));v2.push(v2[0].clone());let g=new THREE.LatheGeometry(v2,72);g.deleteAttribute('uv');g=g.toNonIndexed();g.computeVertexNormals();return g};
+  let g=mk(P);const pos=g.attributes.position;let vol=0;const a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3();
+  for(let i=0;i<pos.count;i+=3){a.fromBufferAttribute(pos,i);b.fromBufferAttribute(pos,i+1);c.fromBufferAttribute(pos,i+2);vol+=a.dot(b.clone().cross(c))}
+  if(vol<0)g=mk(P.slice().reverse());return g}
+ /* Teil-Drehung: Winkel + Richtung, offene Enden werden geschlossen */
+ let sd=0;for(const[u,v]of pts)sd+=axis==='x'?v:u;const base=sd<0?-Math.PI/2:Math.PI/2,L=ang*Math.PI/180,st=dir==='minus'?base-L:dir==='sym'?base-L/2:base,segs=Math.max(2,Math.ceil(72*ang/360));
+ const W=(r,h,f)=>new THREE.Vector3(r*Math.sin(f),h,r*Math.cos(f)),tan=f=>new THREE.Vector3(Math.cos(f),0,-Math.sin(f));
+ const tris=THREE.ShapeUtils.triangulateShape(P.map(q=>new THREE.Vector2(q[0],q[1])),[]);const capArr=[];
+ for(const[f,sg]of[[st,-1],[st+L,1]]){const want=tan(f).multiplyScalar(sg);for(const t of tris){let A=W(...P[t[0]],f),B=W(...P[t[1]],f),C=W(...P[t[2]],f);if(B.clone().sub(A).cross(C.clone().sub(A)).dot(want)<0)[B,C]=[C,B];capArr.push(A.x,A.y,A.z,B.x,B.y,B.z,C.x,C.y,C.z)}}
+ const mk=arr=>{const v2=arr.map(([r,h])=>new THREE.Vector2(Math.max(r,0),h));v2.push(v2[0].clone());let g=new THREE.LatheGeometry(v2,segs,st,L);g.deleteAttribute('uv');g=g.toNonIndexed();const lp=g.attributes.position.array,all=new Float32Array(lp.length+capArr.length);all.set(lp,0);all.set(capArr,lp.length);const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(all,3));G.computeVertexNormals();return G};
  let g=mk(P);const pos=g.attributes.position;let vol=0;const a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3();
  for(let i=0;i<pos.count;i+=3){a.fromBufferAttribute(pos,i);b.fromBufferAttribute(pos,i+1);c.fromBufferAttribute(pos,i+2);vol+=a.dot(b.clone().cross(c))}
  if(vol<0)g=mk(P.slice().reverse());return g}
 function revOk(loops,axis){if(axis&&typeof axis==='object'){loops=revNorm(loops,{o:[0,0,0],x:[1,0,0],y:[0,1,0],n:[0,0,1]},axis).loops;axis='x'}let s=0;for(const l of loops)for(const[u,v]of l){const d=axis==='x'?v:u;if(Math.abs(d)<1e-6)continue;const sg=Math.sign(d);if(s&&sg!==s)return false;s=sg}return true}
-function revolveGeom(loops,pl,axis,outerOnly){if(axis&&typeof axis==='object'){const r=revNorm(loops,pl,axis);return revolveGeom(r.loops,r.pl,'x',outerOnly)}if(!revOk(loops,axis))return null;const cl=classify(loops);
+function revolveGeom(loops,pl,axis,outerOnly,ang,dir){if(axis&&typeof axis==='object'){const r=revNorm(loops,pl,axis);return revolveGeom(r.loops,r.pl,'x',outerOnly,ang,dir)}if(!revOk(loops,axis))return null;const cl=classify(loops);
  const A=axis==='x'?V(pl.x):V(pl.y),Rd=axis==='x'?V(pl.y):V(pl.x),Z=Rd.clone().cross(A);const M=new THREE.Matrix4().makeBasis(Rd,A,Z).setPosition(V(pl.o));
  let br=null;
- for(const l of cl.filter(c=>c.depth%2===0)){const g=latheOne(l.pts,axis);g.applyMatrix4(M);const b=new Brush(g);b.updateMatrixWorld();br=br?EV.evaluate(br,b,ADDITION):b;br.updateMatrixWorld()}
+ for(const l of cl.filter(c=>c.depth%2===0)){const g=latheOne(l.pts,axis,ang,dir);g.applyMatrix4(M);const b=new Brush(g);b.updateMatrixWorld();br=br?EV.evaluate(br,b,ADDITION):b;br.updateMatrixWorld()}
  if(!br)return null;
- if(!outerOnly)for(const l of cl.filter(c=>c.depth%2===1)){const g=latheOne(l.pts,axis);g.applyMatrix4(M);const b=new Brush(g);b.updateMatrixWorld();br=EV.evaluate(br,b,SUBTRACTION);br.updateMatrixWorld()}
+ if(!outerOnly)for(const l of cl.filter(c=>c.depth%2===1)){const g=latheOne(l.pts,axis,ang,dir);g.applyMatrix4(M);const b=new Brush(g);b.updateMatrixWorld();br=EV.evaluate(br,b,SUBTRACTION);br.updateMatrixWorld()}
  return br.geometry}
 /* ---------- Drehachse beliebig ---------- */
 function revNorm(loops,pl,axis){if(!axis||typeof axis!=='object')return{loops,pl,axis};const a=axis.a,b=axis.b,l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,e=[(b[0]-a[0])/l,(b[1]-a[1])/l],n=[-e[1],e[0]];
@@ -591,7 +601,7 @@ function patXforms(P,p){const out=[];let i=0;
 function patAll(P,p){const s=P.skip;P.skip=[];const r=patXforms(P,p);P.skip=s;return r}
 function opGeoms(o){if(!o)return{gs:[],add:false};if(o.k==='hole')return{gs:holeCutters(o),add:false};if(o.k==='wcut')return{gs:wrapCutters(o),add:false};
  if(o.k==='cut'){const g=extrudeGeom(o.loops,o.plane,o.z0,o.z1);return{gs:g?[g]:[],add:false}}if(o.k==='add'){const g=extrudeGeom(o.loops,o.plane,o.z0,o.z1);return{gs:g?[g]:[],add:true}}
- if(o.k==='rev'){const g=revolveGeom(o.loops,o.plane,o.axis);return{gs:g?[g]:[],add:true}}return{gs:[],add:false}}
+ if(o.k==='rev'){const g=revolveGeom(o.loops,o.plane,o.axis,false,o.ang,o.adir);return{gs:g?[g]:[],add:true}}return{gs:[],add:false}}
 function patCount(op,p){return patXforms(op,p).length}
 function patLabel(o,p){const s=(p&&(p.ops||[]).find(x=>x.uid===o.ref))||S.parts.flatMap(q=>q.ops||[]).find(x=>x.uid===o.ref);return'Muster '+((p?patCount(o,p):0)+1)+'× ('+(o.type==='circ'?'kreisförmig':'rechteckig')+')'+(s?' – '+opLabel(s):'')}
 function patApply(br,op,ops,withSub){const src=ops.find(x=>x.uid===op.ref);if(!src||src.off)return br;const G=opGeoms(src);if(!G.add&&!withSub)return br;
@@ -636,7 +646,7 @@ function pushRect3(P){if(Math.hypot(P[1][0]-P[0][0],P[1][1]-P[0][1])<1e-6||Math.
 const RMODES=[['c2','2 Punkte'],['mid','Mitte'],['p3','3 Punkte']];
 function setRMode(m){SK.rmode=m;SK.center=m==='mid';SK.draft=null;drawSketch();renderLeft();hint(toolHint())}
 
-function baseGeom(p,outerOnly){return p.rev?revolveGeom(p.loops,p.rev.pl,p.rev.axis,outerOnly):extrudeGeom(p.loops,p.plane,p.z0,p.z1,outerOnly)}
+function baseGeom(p,outerOnly){return p.rev?revolveGeom(p.loops,p.rev.pl,p.rev.axis,outerOnly,p.rev.ang,p.rev.adir):extrudeGeom(p.loops,p.plane,p.z0,p.z1,outerOnly)}
 function revFrame(pl,axis){if(axis&&typeof axis==='object'){const r=revNorm([],pl,axis);return revFrame(r.pl,'x')}const A=axis==='x'?pl.x:pl.y,R=axis==='x'?pl.y:pl.x;const n=V(A),x=V(R),y=n.clone().cross(x);return{o:pl.o.slice(),x:R.slice(),y:[y.x,y.y,y.z],n:A.slice()}}
 /* ---------- Vereinte Teile ---------- */
 const CUTK=['hole','cut','wcut'];
@@ -698,7 +708,7 @@ function rebuild(keepView){
   for(let i=0;i<pos.count;i++){t.fromBufferAttribute(pos,i);const d=t.dot(ax);mn=Math.min(mn,d);mx=Math.max(mx,d)}p._len=mx-mn;
  }
  for(const p of S.parts)if(isOwner(p))p._len=grpLen(p);
- drawPlanes();
+ drawPlanes();try{visExtras()}catch(e){console.warn(e)}
  if(csgErr)toast('Eine Trimm-Operation ließ sich nicht berechnen');
  renderRight();renderLeft();save2ls();drawFeatHL();need()}
 
@@ -824,7 +834,7 @@ function showFaceHL(h){if(!h){if(faceHLKey){faceHLKey='';clearGroup(faceHL);need
   t1.subVectors(b,a);t2.subVectors(c,a);const nn=t1.cross(t2);const l=nn.length();if(l<1e-9)continue;nn.divideScalar(l);if(nn.dot(n)<0.999||Math.abs(n.dot(a)-d)>0.05)continue;out.push(a.x,a.y,a.z,b.x,b.y,b.z,c.x,c.y,c.z)}
  if(!out.length){need();return}const fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.Float32BufferAttribute(out,3));const m=new THREE.Mesh(fg,faceHLMat);m.renderOrder=60;m.raycast=()=>{};faceHL.add(m);
  const eg=new THREE.EdgesGeometry(fg,1),ls=new THREE.LineSegments(eg,faceHLEdge);ls.renderOrder=61;ls.raycast=()=>{};faceHL.add(ls);need()}
-function pickPart(){const ms=partsGroup.children.filter(c=>c.isMesh&&c.visible);const h=ray.intersectObjects(ms,false);return h[0]||null}
+function pickPart(){const ms=partsGroup.children.filter(c=>c.isMesh&&c.visible);const h=ray.intersectObjects(ms,false).filter(x=>!(typeof SEC!=='undefined'&&secClipped(x.point)));return h[0]||null}
 function onMove(e){
  if(mode==='sketch'){const raw=planeUV();if(raw&&(SK.tool==='sel'||SK.tool==='dimt')){const pt=nearSkPoint(raw);let tip=null;if(pt){const q=pt.slice();q.snap=true;SK.cur=q;SK.hovSeg=null;tip='Punkt'}else{SK.cur=null;SK.hovSeg=findSeg(raw);if(SK.hovSeg)tip=SK.hovSeg.k==='circ'?'Kreis':SK.hovSeg.it&&SK.hovSeg.it.cl?'Mittellinie':'Linie';const ah=!SK.hovSeg&&findArcAt(raw);if(ah){SK.hovSeg={k:'arc',it:ah,a:ah.a,b:ah.b};tip='Bogen'}if(!SK.hovSeg&&!ah){const xs=xSelAt(raw);if(xs&&xs.k==='xp'){const q=xs.p.slice();q.snap=true;SK.cur=q;tip=xpName(xs.p)}else if(xs){SK.hovSeg={k:'seg',a:xs.l.a,b:xs.l.b,x:true};tip=xlName(xs.l)}}}drawSketch();showDim(tip,e.clientX,e.clientY);return}
   if(raw&&SK.tool==='dima'){angToolMove(raw,e);return}
@@ -843,7 +853,7 @@ function onMove(e){
  if(mode==='hole'){holeHover(e);return}
  if((mode==='move'||mode==='rot')&&MV.step!=='pick'){mvMove(e);return}
  const h=pickPart();const id=h?h.object.userData.id:null;if(id!==hoverId){hoverId=id;rebuildLight()}}
-function rebuildLight(){for(const m of partsGroup.children){const id=m.userData.id,sel=isSel(id)||id===TR.a;if(m.isMesh){m.material.emissive.setHex(sel?0xffffff:id===hoverId?0x555555:0);m.material.emissiveIntensity=sel?.22:.35}else m.material=sel?selEdgeMat:edgeMat}need()}
+function rebuildLight(){for(const m of partsGroup.children){const id=m.userData.id,sel=isSel(id)||id===TR.a;if(m.isMesh){m.material.emissive.setHex(sel?0xffffff:id===hoverId?0x555555:0);m.material.emissiveIntensity=sel?.22:.35}else if(!m.userData.hid)m.material=sel?selEdgeMat:edgeMat}need()}
 function onRight(e){openCtx(e)}
 function onClick(e){
  if(mode==='play')return;
@@ -932,8 +942,8 @@ function startExtrude(){if(SK.profEdit)return profApply();if(SK.wrap)return star
  EX.loops=loops;EX.manual=false;EX.step=SK.step;
  const profs=SK.items.filter(i=>i.t==='loops');
  EX.profil=(profs.length===1&&SK.items.length===1)?profs[0].name:('Skizze'+(SK.wall>0?' Wand '+String(SK.wall).replace('.',','):''));
- EX.name='Teil '+S.nextId;EX.op=SK.partId?'add':'new';EX.target=SK.partId;if(EX.dir==='sym')EX.dir='plus';EX.kind='ext';EX.axis=clItems().length===1?{a:clItems()[0].pts[0].slice(),b:clItems()[0].pts[1].slice()}:(typeof EX.axis==='string'?EX.axis:'x');if(clItems().length===1)EX.kind='rev';
- if(SK.addEdit){const a=SK.addEdit;EX.op='add';EX.target=a.pid;EX.kind=a.k==='rev'?'rev':'ext';EX.axis=a.axis;if(a.k==='add'){EX.len=Math.abs(a.z1-a.z0);EX.dir=a.z0<-1e-6&&a.z1>1e-6?'sym':a.z0<-1e-6?'minus':'plus';EX.manual=true}}
+ EX.name='Teil '+S.nextId;EX.op=SK.partId?'add':'new';EX.target=SK.partId;if(EX.dir==='sym')EX.dir='plus';EX.kind='ext';EX.axis=clItems().length===1?{a:clItems()[0].pts[0].slice(),b:clItems()[0].pts[1].slice()}:(typeof EX.axis==='string'?EX.axis:'x');if(clItems().length===1)EX.kind='rev';EX.ang=360;EX.adir='plus';
+ if(SK.addEdit){const a=SK.addEdit;EX.op='add';EX.target=a.pid;EX.kind=a.k==='rev'?'rev':'ext';EX.axis=a.axis;if(a.k==='rev'){EX.ang=a.ang||360;EX.adir=a.adir||'plus'}if(a.k==='add'){EX.len=Math.abs(a.z1-a.z0);EX.dir=a.z0<-1e-6&&a.z1>1e-6?'sym':a.z0<-1e-6?'minus':'plus';EX.manual=true}}
  mode='extrude';setControls();clearGroup(gridGroup);
  const n=V(SK.plane.n);const iso=new THREE.Vector3(1,-1,1).normalize();if(Math.abs(iso.dot(n))>0.95)iso.set(1,-1.6,.6).normalize();
  camera.up.set(0,0,1);camera.position.copy(controls.target).addScaledVector(iso,5000);camera.lookAt(controls.target);controls.update();
@@ -945,16 +955,16 @@ function syncEx(){const i=$('exLen');if(i&&document.activeElement!==i)i.value=r2
 function exZ(){const L=EX.len;return EX.dir==='plus'?[0,L]:EX.dir==='minus'?[-L,0]:[-L/2,L/2]}
 const prevMat=new THREE.MeshStandardMaterial({color:0xffd84a,transparent:true,opacity:.6,roughness:.6});
 const prevCut=new THREE.MeshStandardMaterial({color:0xe5484d,transparent:true,opacity:.45});
-function drawPreview(){clearGroup(prevGroup);if(mode!=='extrude'||(EX.kind!=='rev'&&!(EX.len>0)))return;const[z0,z1]=exZ();const g=EX.kind==='rev'?revolveGeom(EX.loops,SK.plane,EX.axis):extrudeGeom(EX.loops,SK.plane,z0,z1);if(!g&&EX.kind==='rev')hint('Die Kontur muss ganz auf einer Seite der Drehachse liegen.');if(g){prevGroup.add(new THREE.Mesh(g,EX.op==='cut'?prevCut:prevMat));prevGroup.add(new THREE.LineSegments(featureEdges(g,28),edgeMat))}need()}
+function drawPreview(){clearGroup(prevGroup);if(mode!=='extrude'||(EX.kind!=='rev'&&!(EX.len>0)))return;const[z0,z1]=exZ();const g=EX.kind==='rev'?revolveGeom(EX.loops,SK.plane,EX.axis,false,EX.ang,EX.adir):extrudeGeom(EX.loops,SK.plane,z0,z1);if(!g&&EX.kind==='rev')hint('Die Kontur muss ganz auf einer Seite der Drehachse liegen.');if(g){prevGroup.add(new THREE.Mesh(g,EX.op==='cut'?prevCut:prevMat));prevGroup.add(new THREE.LineSegments(featureEdges(g,28),edgeMat))}need()}
 function confirmExtrude(){const rev=EX.kind==='rev';
  if(!rev&&!(EX.len>0))return toast('Länge muss größer 0 sein');const[z0,z1]=exZ();
  if(rev&&!revOk(EX.loops,EX.axis))return toast('Die Kontur muss ganz auf einer Seite der Drehachse liegen');
  if(EX.op==='cut'&&rev)return toast('Drehen geht nur als neues Teil oder zum Anfügen');
  pushUndo();const sk={items:clone(SK.items),dims:clone(SK.dims||[]),cons:clone(SK.cons||[])};
  if(EX.op==='cut'){const t=partById(EX.target);if(!t)return toast('Zielteil wählen');t.ops=t.ops||[];t.ops.push({k:'cut',loops:EX.loops,plane:SK.plane,z0,z1});toast('Ausschnitt in '+t.name)}
- else if(EX.op==='add'){const t=partById(EX.target);if(!t)return toast('Zielteil wählen');const op=rev?{k:'rev',loops:EX.loops,plane:SK.plane,axis:EX.axis,sk}:{k:'add',loops:EX.loops,plane:SK.plane,z0,z1,sk};const ed=!!(EDIT&&EDIT.pid===t.id);replaceOrPush(t,op);cache.clear();selId=t.id;selX=[];toast((ed?'Geändert: ':'Angefügt an ')+t.name)}
+ else if(EX.op==='add'){const t=partById(EX.target);if(!t)return toast('Zielteil wählen');const op=rev?{k:'rev',loops:EX.loops,plane:SK.plane,axis:EX.axis,sk,...(EX.ang>0&&EX.ang<359.999?{ang:EX.ang,adir:EX.adir}:{})}:{k:'add',loops:EX.loops,plane:SK.plane,z0,z1,sk};const ed=!!(EDIT&&EDIT.pid===t.id);replaceOrPush(t,op);cache.clear();selId=t.id;selX=[];toast((ed?'Geändert: ':'Angefügt an ')+t.name)}
  else{const id=S.nextId++;const np={id,name:EX.name||('Teil '+id),color:PALETTE[(id-1)%PALETTE.length],visible:true,profil:EX.profil,loops:EX.loops,sk:{...sk,wall:SK.wall},ops:[]};
-  if(rev){np.rev={pl:SK.plane,axis:EX.axis};np.plane=revFrame(SK.plane,EX.axis);np.z0=0;np.z1=0;if(/^Skizze/.test(np.profil||''))np.profil='Drehteil'}else{np.plane=SK.plane;np.z0=z0;np.z1=z1}
+  if(rev){np.rev={pl:SK.plane,axis:EX.axis};if(EX.ang>0&&EX.ang<359.999){np.rev.ang=EX.ang;np.rev.adir=EX.adir}np.plane=revFrame(SK.plane,EX.axis);np.z0=0;np.z1=0;if(/^Skizze/.test(np.profil||''))np.profil='Drehteil'}else{np.plane=SK.plane;np.z0=z0;np.z1=z1}
   S.parts.push(np);selId=id}
  mode='select';clearGroup(prevGroup);endSketch();showDim(null)}
 function backToSketch(){mode='sketch';clearGroup(prevGroup);startSketchKeep()}
@@ -1494,7 +1504,7 @@ const hlGroup=new THREE.Group();scene.add(hlGroup);
 const hlMat=new THREE.MeshBasicMaterial({color:0xe8590c,transparent:true,opacity:.5,depthTest:false,side:THREE.DoubleSide});
 function opLabel(o){if(o.k==='plane')return o.src==='gehrung'?'Gehrung':o.src==='stumpf'?'Stumpf':'Ebenenschnitt';if(o.k==='sub')return'Durchdringung mit '+(partById(o.id)?.name||'gelöscht');if(o.k==='hole')return(o.pts.length>1?o.pts.length+'× ':'')+o.label+(o.rel&&(o.rel.u||o.rel.v||o.rel.c)?' ⛓':'');if(o.k==='wcut')return wcInfo(o).label;if(o.k==='add'||o.k==='rev')return addInfo(o);if(o.k==='edge')return edgeLabel(o);if(o.k==='kante')return keLabel(o);if(o.k==='pat')return patLabel(o,S.parts.find(q=>(q.ops||[]).includes(o)));return cutInfo(o).label}
 const opEditable=o=>o.k==='kante'||o.k==='hole'||o.k==='cut'||o.k==='wcut'||o.k==='add'||o.k==='rev'||o.k==='edge'||o.k==='pat';
-function opCutters(o){if(o.k==='pat')return patCutters(o);if(o.k==='kante'){const p=S.parts.find(q=>(q.ops||[]).includes(o));return keCutters(p,o)}if(o.k==='edge'){const p=S.parts.find(q=>(q.ops||[]).includes(o));return edgeCutters(p,o)}if(o.k==='add'){const g=extrudeGeom(o.loops,o.plane,o.z0,o.z1);return g?[g]:[]}if(o.k==='rev'){const g=revolveGeom(o.loops,o.plane,o.axis);return g?[g.clone()]:[]}if(o.k==='hole')return holeCutters(o);if(o.k==='wcut')return wrapCutters(o);if(o.k==='cut'){const g=extrudeGeom(o.loops,o.plane,o.z0,o.z1);return g?[g]:[]}
+function opCutters(o){if(o.k==='pat')return patCutters(o);if(o.k==='kante'){const p=S.parts.find(q=>(q.ops||[]).includes(o));return keCutters(p,o)}if(o.k==='edge'){const p=S.parts.find(q=>(q.ops||[]).includes(o));return edgeCutters(p,o)}if(o.k==='add'){const g=extrudeGeom(o.loops,o.plane,o.z0,o.z1);return g?[g]:[]}if(o.k==='rev'){const g=revolveGeom(o.loops,o.plane,o.axis,false,o.ang,o.adir);return g?[g.clone()]:[]}if(o.k==='hole')return holeCutters(o);if(o.k==='wcut')return wrapCutters(o);if(o.k==='cut'){const g=extrudeGeom(o.loops,o.plane,o.z0,o.z1);return g?[g]:[]}
  if(o.k==='plane'){const g=new THREE.PlaneGeometry(120,120);g.deleteAttribute('uv');g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,0,1),V(o.n).normalize()));g.translate(...o.p);return[g]}
  if(o.k==='sub'){const q=partById(o.id),g=q&&hullGeom(q);return g?[g.clone()]:[]}return[]}
 function clearFeat(){if(FEAT.idx==null&&FEAT.pid==null)return false;FEAT.pid=null;FEAT.idx=null;clearGroup(hlGroup);need();return true}
@@ -2045,8 +2055,9 @@ function renderDisp(){const P=$('dispPan');P.innerHTML=`<b>Anzeige</b>
  <div class="t">Raster sichtbar</div><label><input type="range" id="dpGrid" min="0" max="100" step="5" value="${DISP.grid}" ${DISP.gridOff?'disabled':''}><span class="v">${DISP.grid}%</span></label>
  <label><input type="checkbox" id="dpGOff" ${DISP.gridOff?'checked':''}> Raster aus (Fang bleibt)</label>
  <div class="t">Skizze</div><label title="Blau = frei, Schwarz = vollständig bestimmt, Rot = Widerspruch"><input type="checkbox" id="dpDet" ${DISP.det?'checked':''}> Bestimmtheit farbig</label><label title="Quadrat = verbunden, roter Kreis = offenes Ende"><input type="checkbox" id="dpPts" ${DISP.pts?'checked':''}> Punkte markieren</label>
+ <div class="t">Kanten</div><label title="Kanten hinter anderen Teilen grau gestrichelt zeigen"><input type="checkbox" id="dpHid" ${DISP.hid?'checked':''}> Verdeckte Kanten (gestrichelt)</label><label title="Alle Teile leicht durchsichtig"><input type="checkbox" id="dpXr" ${DISP.xray?'checked':''}> Durchsichtig</label>
  <div class="t">Oberfläche</div><label title="Befehle als feste Leiste unter den Reitern statt als Klappmenü"><input type="checkbox" id="dpRib" ${DISP.rib?'checked':''}> Befehlsleiste (statt Klappmenü)</label><label title="Kleine Leiste mit den häufigsten Befehlen direkt am gewählten Teil"><input type="checkbox" id="dpQb" ${DISP.qbar?'checked':''}> Schnellleiste am Teil</label>`;
- $('dpRib').onchange=e=>{DISP.rib=e.target.checked;saveDisp();RIB.apply()};$('dpQb').onchange=e=>{DISP.qbar=e.target.checked;saveDisp();qbarUpd()};
+ $('dpHid').onchange=e=>{DISP.hid=e.target.checked;saveDisp();rebuild();refsSync(true)};$('dpXr').onchange=e=>{DISP.xray=e.target.checked;saveDisp();rebuild()};$('dpRib').onchange=e=>{DISP.rib=e.target.checked;saveDisp();RIB.apply()};$('dpQb').onchange=e=>{DISP.qbar=e.target.checked;saveDisp();qbarUpd()};
  const upd=()=>{saveDisp();rebuild();if(mode==='sketch')drawSketch();applyGrid()};
  $('dpMono').onchange=e=>{DISP.mono=!e.target.checked;upd()};
  $('dpFade').oninput=e=>{DISP.fade=+e.target.value;e.target.nextElementSibling.textContent=DISP.fade+'%';upd()};
@@ -2844,8 +2855,8 @@ function renderLeft(){
   <div class="btns"><button id="skEx" class="pri" ${loops.length?'':'disabled'}>Ziehen ▸</button></div>`}
  else if(mode==='extrude'){
   h+=`<h2>Ziehen</h2>
-  <label>Art</label><div class="row"><button data-exk="ext" class="${EX.kind!=='rev'?'on':''}">Ziehen</button><button data-exk="rev" class="${EX.kind==='rev'?'on':''}">Drehen 360°</button></div>
-  ${EX.kind==='rev'?`<label>Drehachse</label><div class="row"><button data-exax="x" class="${EX.axis==='x'?'on':''}">X-Achse (rot)</button><button data-exax="y" class="${EX.axis==='y'?'on':''}">Y-Achse (grün)</button>${clItems().map((c,i)=>`<button data-exax="cl${i}" class="${EX.axis&&typeof EX.axis==='object'&&same(EX.axis.a,c.pts[0])&&same(EX.axis.b,c.pts[1])?'on':''}">Mittellinie${clItems().length>1?' '+(i+1):''}</button>`).join('')}</div><p class="note">Die halbe Kontur muss ganz auf einer Seite der Achse liegen. Durchmesser bemaßt du als Abstand zur Achse.</p>`:`
+  <label>Art</label><div class="row"><button data-exk="ext" class="${EX.kind!=='rev'?'on':''}">Ziehen</button><button data-exk="rev" class="${EX.kind==='rev'?'on':''}">Drehen</button></div>
+  ${EX.kind==='rev'?`<label>Drehachse</label><div class="row"><button data-exax="x" class="${EX.axis==='x'?'on':''}">X-Achse (rot)</button><button data-exax="y" class="${EX.axis==='y'?'on':''}">Y-Achse (grün)</button>${clItems().map((c,i)=>`<button data-exax="cl${i}" class="${EX.axis&&typeof EX.axis==='object'&&same(EX.axis.a,c.pts[0])&&same(EX.axis.b,c.pts[1])?'on':''}">Mittellinie${clItems().length>1?' '+(i+1):''}</button>`).join('')}</div><label for="exAng">Winkel in Grad</label><div class="row"><input id="exAng" type="number" min="1" max="360" step="5" value="${EX.ang||360}">${[90,180,270,360].map(a=>`<button class="mini ${(EX.ang||360)===a?'on':''}" data-exang="${a}">${a}°</button>`).join('')}</div>${(EX.ang||360)<360?`<label>Richtung</label><div class="row">${[['plus','Vor'],['minus','Zurück'],['sym','Beidseitig']].map(([k,t])=>`<button data-exad="${k}" class="${(EX.adir||'plus')===k?'on':''}">${t}</button>`).join('')}</div>`:''}<p class="note">Die halbe Kontur muss ganz auf einer Seite der Achse liegen. Durchmesser bemaßt du als Abstand zur Achse. Winkel tippen + Enter, Tab wechselt die Richtung.</p>`:`
   <label for="exLen">Länge mm</label><input id="exLen" type="number" min="0.1" step="1" value="${r2(EX.len)}">
   <label>Richtung</label><div class="row">${[['plus','Vor'],['minus','Zurück'],['sym','Beidseitig']].map(([k,t])=>`<button data-dir="${k}" class="${EX.dir===k?'on':''}">${t}</button>`).join('')}</div>`}
   <label>Ergebnis</label><div class="row" style="flex-wrap:wrap"><button data-op="new" class="${EX.op==='new'?'on':''}">Neues Teil</button><button data-op="add" class="${EX.op==='add'?'on':''}" ${S.parts.length?'':'disabled'}>An Teil anfügen</button><button data-op="cut" class="${EX.op==='cut'?'on':''}" ${S.parts.length&&EX.kind!=='rev'?'':'disabled'}>Ausschnitt</button></div>
@@ -2878,7 +2889,7 @@ function renderLeft(){
   else{
    h+=`<h2>Bauteil</h2><label for="pName">Name</label><input id="pName" value="${esc(p.name)}">
    <div class="row"><div><label for="pProf">Profil</label><input id="pProf" value="${esc(p.profil||'')}"></div><div style="flex:none"><label for="pCol">Farbe</label><input id="pCol" type="color" value="${p.color}"></div></div>
-   <label for="pLen">Ziehlänge mm (vor Trimmen)</label><input id="pLen" type="number" step="1" value="${r2(p.z1-p.z0)}">
+   ${p.rev?`<label for="pAng">Drehwinkel in Grad</label><div class="row"><input id="pAng" type="number" min="1" max="360" step="5" value="${p.rev.ang||360}"><select id="pAdir" ${(p.rev.ang||360)<360?'':'disabled'}><option value="plus" ${(p.rev.adir||'plus')==='plus'?'selected':''}>Vor</option><option value="minus" ${p.rev.adir==='minus'?'selected':''}>Zurück</option><option value="sym" ${p.rev.adir==='sym'?'selected':''}>Beidseitig</option></select></div>`:`<label for="pLen">Ziehlänge mm (vor Trimmen)</label><input id="pLen" type="number" step="1" value="${r2(p.z1-p.z0)}">`}
    <p class="note">Fertige Länge: ${fmt(p._len||0)} mm</p>
    <div class="sec"><h2>Bearbeitungen</h2>${treeHTML(p)}<p class="note">Doppelklick oder ✎ bearbeitet, Häkchen unterdrückt.</p></div>
    <div class="sec"><h2>Verschieben / Kopieren</h2><div class="row"><div><label for="dx">ΔX</label><input id="dx" type="number" value="0"></div><div><label for="dy">ΔY</label><input id="dy" type="number" value="0"></div><div><label for="dz">ΔZ</label><input id="dz" type="number" value="0"></div></div>
@@ -2887,6 +2898,7 @@ function renderLeft(){
    <div class="sec btns"><button id="pStl">STL dieses Teils</button><button id="pDel">Löschen</button></div>`}}
  L.innerHTML=h;bindLeft()}
 function bindLeft(){
+ {const pa=$('pAng'),pd=$('pAdir'),p=partById(selId);if(p&&p.rev&&pa){const ap=()=>{const a=Math.max(1,Math.min(360,+String(pa.value).replace(',','.')||360));pushUndo();if(a>=359.999){delete p.rev.ang;delete p.rev.adir}else{p.rev.ang=a;p.rev.adir=pd.value||'plus'}cache.clear();rebuild();toast('Drehwinkel '+fmt(a)+'°')};pa.onchange=ap;if(pd)pd.onchange=ap}}
  if(mode==='select'&&!selId&&REFSEL)try{refBind()}catch(e){console.warn(e)}
  const on=(id,ev,f)=>{const e=$(id);if(e)e.addEventListener(ev,f)};
  on('stepIn','change',e=>{SK.step=Number(e.target.value.replace(',','.'));buildGrid();drawSketch();hint(toolHint())});
@@ -2911,6 +2923,7 @@ function bindLeft(){
  on('exLen','input',e=>{const v=Number(e.target.value);if(v>0){EX.len=v;EX.manual=true;drawPreview()}});
  document.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{EX.dir=b.dataset.dir;EX.manual=true;renderLeft();drawPreview()});
  document.querySelectorAll('[data-exk]').forEach(b=>b.onclick=()=>{EX.kind=b.dataset.exk;if(EX.kind==='rev'&&EX.op==='cut')EX.op='new';renderLeft();drawPreview()});
+ {const ea=$('exAng');if(ea)ea.onchange=()=>{EX.ang=Math.max(1,Math.min(360,+String(ea.value).replace(',','.')||360));renderLeft();drawPreview()}}document.querySelectorAll('[data-exang]').forEach(b=>b.onclick=()=>{EX.ang=+b.dataset.exang;renderLeft();drawPreview()});document.querySelectorAll('[data-exad]').forEach(b=>b.onclick=()=>{EX.adir=b.dataset.exad;renderLeft();drawPreview()});
  document.querySelectorAll('[data-exax]').forEach(b=>b.onclick=()=>{const v=b.dataset.exax;if(v.startsWith('cl')){const c=clItems()[Number(v.slice(2))];if(c)EX.axis={a:c.pts[0].slice(),b:c.pts[1].slice()}}else EX.axis=v;renderLeft();drawPreview()});
  document.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{EX.op=b.dataset.op;if((EX.op==='cut'||EX.op==='add')&&!partById(EX.target))EX.target=S.parts.at(-1)?.id;if(EX.op==='cut'&&EX.dir==='plus'&&SK.partId)EX.dir='minus';renderLeft();drawPreview()});
  on('exTgt','change',e=>{EX.target=Number(e.target.value)});
@@ -3085,7 +3098,7 @@ function endMode(){if(mode==='kante'){keEnd();return}if(mode==='measure'){msEnd(
 function newSketch(k){if(mode==='extrude')return;const pl=JSON.parse(JSON.stringify(PLANES[k]));startSketch(pl,k,null,[])}
 
 /* ---------- Zahleneingabe ---------- */
-function numHelp(){if(mode==='extrude')return'Länge in mm, Enter';if(mode==='sketch'&&SK.dimEdit!=null)return'Neues Maß in mm, Enter';if(mode==='sketch'&&SK.tool==='eref')return'Abstand Kontur – Kante in mm';if(mode==='hole')return'Abstand zur Kante in mm, Enter';if(mode==='sketch'&&SK.tool==='dim')return'Neues Maß in mm, Enter';if(mode==='sketch'&&SK.tool==='fillet')return'Radius in mm';if(mode==='move')return'Abstand  oder  dx;dy;dz';if(mode==='rot')return'Winkel in Grad';const d=SK.draft;switch(SK.tool){case'line':return d?'Länge  oder  Länge;Winkel':'Startpunkt x;y';case'rect':return d?'Breite;Höhe':(SK.center?'Mitte x;y':'Ecke x;y');case'circle':return d?'Durchmesser':'Mitte x;y';case'arc':return'Punkt x;y';case'prof':return'Mitte x;y'}return''}
+function numHelp(){if(mode==='extrude')return EX.kind==='rev'?'Drehwinkel in Grad, Enter':'Länge in mm, Enter';if(mode==='sketch'&&SK.dimEdit!=null)return'Neues Maß in mm, Enter';if(mode==='sketch'&&SK.tool==='eref')return'Abstand Kontur – Kante in mm';if(mode==='hole')return'Abstand zur Kante in mm, Enter';if(mode==='sketch'&&SK.tool==='dim')return'Neues Maß in mm, Enter';if(mode==='sketch'&&SK.tool==='fillet')return'Radius in mm';if(mode==='move')return'Abstand  oder  dx;dy;dz';if(mode==='rot')return'Winkel in Grad';const d=SK.draft;switch(SK.tool){case'line':return d?'Länge  oder  Länge;Winkel':'Startpunkt x;y';case'rect':return d?'Breite;Höhe':(SK.center?'Mitte x;y':'Ecke x;y');case'circle':return d?'Durchmesser':'Mitte x;y';case'arc':return'Punkt x;y';case'prof':return'Mitte x;y'}return''}
 function showNum(ch){const n=$('num');const r=view.getBoundingClientRect();const x=lastEv?lastEv.clientX-r.left+16:40,y=lastEv?lastEv.clientY-r.top+44:40;n.style.left=Math.min(x,r.width-180)+'px';n.style.top=Math.min(y,r.height-70)+'px';n.style.display='block';$('numHelp').textContent=numHelp();const i=$('numIn');i.value=ch;i.focus()}
 function hideNum(){$('numIn').blur();$('num').style.display='none'}
 $('numIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const v=$('numIn').value;hideNum();applyNum(v)}else if(e.key==='Escape'){e.preventDefault();hideNum()}e.stopPropagation()});
@@ -3097,7 +3110,8 @@ function applyNum(s){
  if(mode==='sketch'&&SK.tool==='fillet'){SK.fr=Math.max(0.1,q[0]);renderLeft();toast('Radius '+fmt(SK.fr)+' mm – jetzt Ecke anklicken');return}
  if(mode==='move'||mode==='rot'){mvNum(q);return}
  if(mode==='hole'){if(HO.pend&&HO.pend.await)setRefD(HO.pend.await-1,q[0]);return}
- if(mode==='extrude'){EX.len=Math.abs(q[0]);if(q[0]<0&&EX.dir!=='sym')EX.dir=EX.dir==='plus'?'minus':'plus';EX.manual=true;renderLeft();drawPreview();confirmExtrude();return}
+ if(mode==='extrude'&&EX.kind==='rev'){EX.ang=Math.max(1,Math.min(360,Math.abs(q[0])));renderLeft();drawPreview();confirmExtrude();return}
+  if(mode==='extrude'){EX.len=Math.abs(q[0]);if(q[0]<0&&EX.dir!=='sym')EX.dir=EX.dir==='plus'?'minus':'plus';EX.manual=true;renderLeft();drawPreview();confirmExtrude();return}
  const d=SK.draft,c=SK.cur||[0,0];
  const pt=()=>q.length>=2?[r2(q[0]),r2(q[1])]:null;
  if(SK.tool==='line'&&d){const l=d.pts.at(-1);let ang=q.length>=2?q[1]*Math.PI/180:Math.atan2(c[1]-l[1],c[0]-l[0]);if(q.length<2&&Math.hypot(c[0]-l[0],c[1]-l[1])<1e-6)ang=0;skPoint([r2(l[0]+q[0]*Math.cos(ang)),r2(l[1]+q[0]*Math.sin(ang))]);return}
@@ -3133,6 +3147,7 @@ addEventListener('keydown',e=>{
  if(k==='Enter'){e.preventDefault();if(mode==='sketch'){if(SK.draft&&SK.tool==='line'){finishLine();drawSketch()}else startExtrude()}else if(mode==='extrude')confirmExtrude();return}
  if(k==='Delete'&&mode==='select'&&selAll().length){delParts(selAll());return}
  if(mode==='pat'&&e.key==='Enter'){e.preventDefault();patOk();return}
+ if(mode==='extrude'&&EX.kind==='rev'&&e.key==='Tab'){e.preventDefault();const L=['plus','minus','sym'];EX.adir=L[(L.indexOf(EX.adir||'plus')+1)%3];if(!(EX.ang<360))EX.ang=180;renderLeft();drawPreview();toast('Drehrichtung: '+{plus:'Vor',minus:'Zurück',sym:'Beidseitig'}[EX.adir]);return}
  if(mode==='sketch'&&SK.tool==='rect'&&e.key==='Tab'){e.preventDefault();const i=RMODES.findIndex(r=>r[0]===(SK.rmode||(SK.center?'mid':'c2')));setRMode(RMODES[(i+1)%3][0]);toast('Rechteck: '+RMODES[(i+1)%3][1]);return}
  if(mode==='sketch'){const m={l:'line',r:'rect',c:'circle',a:'arc',p:'prof',v:'fillet',e:'dim',s:'sel',d:'dimt',t:'trim',f:'chamfer',m:'cl',w:'dima'}[k.toLowerCase()];if(m){setTool(m);return}}
  if(k.toLowerCase()==='z'){fit();return}
@@ -3193,16 +3208,16 @@ function refStats(r){const D=REFD.get(r.id);if(!D)return null;const M=new THREE.
  for(const m of D){const P=m.pos,I=m.idx,n=I?I.length:P.length/3;const get=(i,v)=>v.set(P[i*3],P[i*3+1],P[i*3+2]).applyMatrix4(M);
   for(let k=0;k<n;k+=3){const i0=I?I[k]:k,i1=I?I[k+1]:k+1,i2=I?I[k+2]:k+2;get(i0,a);get(i1,b);get(i2,c);box.expandByPoint(a);box.expandByPoint(b);box.expandByPoint(c);vol+=a.dot(b.clone().cross(c))/6;area+=b.clone().sub(a).cross(c.clone().sub(a)).length()/2;tri++}}
  return{box,vol:Math.abs(vol),area,tri}}
-function refsSync(force){const sig=JSON.stringify([S.refs||[],[...REFD.keys()],S.clip||null,REFSEL]);if(!force&&sig===refSig)return;refSig=sig;clearGroup(rbGroup);
- const cl=S.clip&&S.clip.on?[CLIPP]:[];if(S.clip&&S.clip.on){const ax={x:[1,0,0],y:[0,1,0],z:[0,0,1]}[S.clip.ax||'z'],sg=S.clip.flip?1:-1;CLIPP.normal.set(ax[0]*sg,ax[1]*sg,ax[2]*sg);CLIPP.constant=-sg*(S.clip.pos||0)}
+function refsSync(force){const sig=JSON.stringify([S.refs||[],[...REFD.keys()],SEC.on,REFSEL,DISP.hid]);if(!force&&sig===refSig)return;refSig=sig;clearGroup(rbGroup);
+ const cl=SEC.on?[SECP]:[];
  for(const r of S.refs||[]){if(r.vis===false)continue;const D=REFD.get(r.id);if(!D)continue;const M=new THREE.Matrix4().fromArray(r.tf),sel=REFSEL===r.id;
   D.forEach((m,mi)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(m.pos),3));if(m.idx)g.setIndex(new THREE.BufferAttribute(new Uint32Array(m.idx),1));if(m.nrm)g.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(m.nrm),3));g.applyMatrix4(M);if(!m.nrm)g.computeVertexNormals();
    const col=r.useOwn===false&&m.color?new THREE.Color(m.color[0],m.color[1],m.color[2]):new THREE.Color(r.color||'#9aa4b2');const op=r.op??1;
    const mat=new THREE.MeshStandardMaterial({color:col,roughness:.6,metalness:.1,transparent:op<1,opacity:op,depthWrite:op>=1,side:THREE.DoubleSide,clippingPlanes:cl,emissive:sel?0x2563eb:0,emissiveIntensity:sel?.18:0,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
    const me=new THREE.Mesh(g,mat);me.userData.ref=r.id;me.userData.mi=mi;try{g.computeBoundsTree&&g.computeBoundsTree()}catch(_){}rbGroup.add(me);
-   const ntri=(m.idx?m.idx.length:m.pos.length/3)/3;if(ntri<600000){const eg=new THREE.EdgesGeometry(g,24);const le=new THREE.LineSegments(eg,new THREE.LineBasicMaterial({color:sel?0x1d4ed8:0x30363d,transparent:true,opacity:ntri>150000?.35:.7,clippingPlanes:cl}));le.userData.redge=r.id;le.raycast=()=>{};rbGroup.add(le)}})}
- need()}
-function refHit(){const ms=rbGroup.children.filter(c=>c.isMesh);if(!ms.length)return null;const h=ray.intersectObjects(ms,false).filter(x=>!(S.clip&&S.clip.on)||CLIPP.distanceToPoint(x.point)>=-1e-6);return h[0]||null}
+   const ntri=(m.idx?m.idx.length:m.pos.length/3)/3;if(ntri<600000){const eg=new THREE.EdgesGeometry(g,24);const le=new THREE.LineSegments(eg,new THREE.LineBasicMaterial({color:sel?0x1d4ed8:0x30363d,transparent:true,opacity:ntri>150000?.35:.7,clippingPlanes:cl}));le.userData.redge=r.id;le.raycast=()=>{};rbGroup.add(le);if(DISP.hid&&ntri<200000){le.computeLineDistances();const hd=new THREE.LineSegments(eg,hidMat);hd.userData.rhid=1;hd.raycast=()=>{};hd.renderOrder=-1;rbGroup.add(hd)}}})}
+ try{secCaps()}catch(_){}need()}
+function refHit(){const ms=rbGroup.children.filter(c=>c.isMesh);if(!ms.length)return null;const h=ray.intersectObjects(ms,false).filter(x=>!secClipped(x.point));return h[0]||null}
 /* Fläche eines STEP-Körpers zu einem Dreieck finden und einordnen */
 const faceCache=new WeakMap();
 function refFaceInfo(h){const r=refById(h.object.userData.ref),D=REFD.get(h.object.userData.ref);if(!r||!D)return null;const m=D[h.object.userData.mi];if(!m||!m.faces)return null;const ti=h.faceIndex;let f=null;for(const q of m.faces)if(ti>=q[0]&&ti<=q[1]){f=q;break}if(!f)return null;
@@ -3264,9 +3279,7 @@ function refPanel(){const r=refById(REFSEL);if(!r)return'';const st=refStats(r),
  <div class="sec"><h2>Lage</h2><div class="row"><div><label>ΔX</label><input id="rfdx" type="number" value="0"></div><div><label>ΔY</label><input id="rfdy" type="number" value="0"></div><div><label>ΔZ</label><input id="rfdz" type="number" value="0"></div></div>
  <div class="btns"><button id="rfMove">Um Δ verschieben</button></div><div class="btns"><button data-rfrot="x">⟳ 90° um X</button><button data-rfrot="y">⟳ 90° um Y</button><button data-rfrot="z">⟳ 90° um Z</button></div>
  <div class="btns"><button id="rfFloor">Auf den Boden legen</button><button id="rfCenter">Mitte auf Nullpunkt</button><button id="rfReset">Lage zurücksetzen</button></div></div>
- <div class="sec"><h2>Schnitt</h2><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="clOn" ${C.on?'checked':''}> Schnittansicht (nur STL/STEP)</label>
- <div class="row" style="margin-top:6px">${['x','y','z'].map(a=>`<button class="mini ${(C.ax||'z')===a?'on':''}" data-clax="${a}">${a.toUpperCase()}</button>`).join('')}<button class="mini" id="clFlip" title="Seite wechseln">⇅</button></div>
- ${(()=>{const b=refBoxW(r);if(!b)return'';const a=C.ax||'z',mn=Math.floor(b.min[a]),mx=Math.ceil(b.max[a]);return`<input id="clPos" type="range" min="${mn}" max="${mx}" step="0.5" value="${C.pos??(mn+mx)/2}" ${C.on?'':'disabled'}><p class="note">Schnitt bei ${a.toUpperCase()} = <b id="clVal">${f1(C.pos??(mn+mx)/2)}</b> mm – zum Messen innen.</p>`})()}</div>
+ <div class="sec"><p class="note">Zum Hineinschauen: <b>✂ Schnitt</b> rechts beim Würfel.</p></div>
  <div class="sec"><p class="note">Messen (N) misst an Ecken, Kanten, Flächen und Zylindern (Ø). „Auf Fläche skizzieren“ (F) geht auch auf ebenen Flächen dieses Körpers.</p><label for="rfQ">Rundungen beim nächsten STEP-Einlesen</label><select id="rfQ"><option value="grob" ${S.stepQ==='grob'?'selected':''}>grob (schnell)</option><option value="" ${!S.stepQ?'selected':''}>normal</option><option value="fein" ${S.stepQ==='fein'?'selected':''}>fein (langsamer)</option></select><div class="btns"><button id="rfStl">Als STL speichern</button><button id="rfDel">Entfernen</button></div></div>`}
 function refBind(){const r=refById(REFSEL);if(!r)return;const on=(id,ev,f)=>{const e=$(id);if(e)e.addEventListener(ev,f)},chg=(f,re=true)=>{pushUndo();f();refsSync(true);if(re)renderLeft();renderRight()};
  on('rfName','change',e=>chg(()=>{r.name=e.target.value.trim()||r.name},false));on('rfCol','input',e=>{r.color=e.target.value;refsSync(true)});on('rfCol','change',()=>{renderRight()});
@@ -3296,6 +3309,51 @@ $('refIn').addEventListener('change',async e=>{const fs=[...e.target.files];e.ta
 addEventListener('dragover',e=>{if([...(e.dataTransfer?.items||[])].some(i=>i.kind==='file')){e.preventDefault();document.body.classList.add('dropping')}});
 addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('dropping')});
 addEventListener('drop',async e=>{const fs=[...(e.dataTransfer?.files||[])];document.body.classList.remove('dropping');if(!fs.length)return;e.preventDefault();for(const f of fs){const x=f.name.split('.').pop().toLowerCase();if(['stl','step','stp','iges','igs','brep'].includes(x))await refImportFile(f);else if(x==='json'){const dt=new DataTransfer();dt.items.add(f);$('fileIn').files=dt.files;$('fileIn').dispatchEvent(new Event('change'))}else toast(f.name+': Dateityp wird nicht unterstützt')}});
+
+
+/* ---------- Verdeckte Kanten, Durchsichtig, Schnitt (1.55) ---------- */
+const hidMat=new THREE.LineDashedMaterial({color:0x7c8794,dashSize:6,gapSize:4,depthTest:false,depthWrite:false,transparent:true,opacity:.8});
+const SEC={on:false,ax:'z',n:new THREE.Vector3(0,0,1),pos:0,flip:false,cap:true,hatch:false,pick:false,name:'Z'};const SECP=new THREE.Plane(new THREE.Vector3(0,0,-1),0);
+const secGroup=new THREE.Group();scene.add(secGroup);
+function secPlaneUpd(){const n=SEC.n.clone().normalize();if(SEC.flip){SECP.normal.copy(n);SECP.constant=-SEC.pos}else{SECP.normal.copy(n).negate();SECP.constant=SEC.pos}}
+function clipFor(mat){const want=SEC.on?[SECP]:null;const had=!!(mat.clippingPlanes&&mat.clippingPlanes.length);if(had!==!!want)mat.needsUpdate=true;mat.clippingPlanes=want}
+function visExtras(){
+ for(const c of [...partsGroup.children])if(c.userData.hid)partsGroup.remove(c);
+ for(const m of partsGroup.children){if(m.isMesh){if(DISP.xray&&m.visible){m.material.transparent=true;m.material.opacity=Math.min(m.material.opacity,.32);m.material.depthWrite=false}clipFor(m.material)}}
+ if(DISP.hid)for(const e of [...partsGroup.children]){if(!e.userData.edge||e.userData.hid||!e.visible)continue;const g=e.geometry;if(!g.attributes.lineDistance){const t=new THREE.LineSegments(g);t.computeLineDistances()}const h=new THREE.LineSegments(g,hidMat);h.userData.hid=true;h.userData.id=e.userData.id;h.raycast=()=>{};h.renderOrder=-1;partsGroup.add(h)}
+ clipFor(edgeMat);clipFor(selEdgeMat);clipFor(hidMat);secCaps();need()}
+const capMatN=()=>{let mat;if(SEC.hatch){const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');x.fillStyle='#ffd8a8';x.fillRect(0,0,32,32);x.strokeStyle='#e8590c';x.lineWidth=3;for(let i=-32;i<64;i+=10){x.beginPath();x.moveTo(i,32);x.lineTo(i+32,0);x.stroke()}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(60,60);mat=new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide})}else mat=new THREE.MeshStandardMaterial({color:0xe8590c,roughness:.7,metalness:0,side:THREE.DoubleSide});
+ Object.assign(mat,{stencilWrite:true,stencilRef:0,stencilFunc:THREE.NotEqualStencilFunc,stencilFail:THREE.ReplaceStencilOp,stencilZFail:THREE.ReplaceStencilOp,stencilZPass:THREE.ReplaceStencilOp});return mat};
+function secCaps(){clearGroup(secGroup);if(!SEC.on||!SEC.cap)return;secPlaneUpd();const box=new THREE.Box3();let n=0;
+ const add=m=>{if(!m.isMesh||!m.visible)return;const g=m.geometry;box.expandByObject(m);for(const[side,op]of[[THREE.BackSide,THREE.IncrementWrapStencilOp],[THREE.FrontSide,THREE.DecrementWrapStencilOp]]){const mat=new THREE.MeshBasicMaterial({depthWrite:false,depthTest:false,colorWrite:false,stencilWrite:true,stencilFunc:THREE.AlwaysStencilFunc,side,clippingPlanes:[SECP],stencilFail:op,stencilZFail:op,stencilZPass:op});const sm=new THREE.Mesh(g,mat);sm.matrixAutoUpdate=false;sm.matrix.copy(m.matrixWorld);sm.renderOrder=50;sm.raycast=()=>{};secGroup.add(sm)}n++};
+ for(const m of partsGroup.children)add(m);for(const m of rbGroup.children)add(m);if(!n)return;
+ const d=box.getSize(new THREE.Vector3()).length()*1.5+100,c=box.getCenter(new THREE.Vector3()),pn=SEC.n.clone().normalize(),pc=c.clone().addScaledVector(pn,SEC.pos-c.dot(pn));
+ const cap=new THREE.Mesh(new THREE.PlaneGeometry(d,d),capMatN());cap.position.copy(pc);cap.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),pn);cap.renderOrder=51;cap.raycast=()=>{};cap.onAfterRender=r=>r.clearStencil();secGroup.add(cap);need()}
+function secRange(){const box=new THREE.Box3();for(const m of partsGroup.children)if(m.isMesh&&m.visible)box.expandByObject(m);for(const m of rbGroup.children)if(m.isMesh)box.expandByObject(m);if(box.isEmpty())return[-100,100];const n=SEC.n.clone().normalize();let a=1e9,b=-1e9;for(let i=0;i<8;i++){const q=new THREE.Vector3(i&1?box.max.x:box.min.x,i&2?box.max.y:box.min.y,i&4?box.max.z:box.min.z).dot(n);a=Math.min(a,q);b=Math.max(b,q)}return[Math.floor(a-1),Math.ceil(b+1)]}
+function secSet(on){SEC.on=on;if(on){const[a,b]=secRange();if(!(SEC.pos>a&&SEC.pos<b))SEC.pos=r2((a+b)/2)}secPlaneUpd();visExtras();refsSync(true);secPanel();$('secBtn').classList.toggle('on',SEC.on)}
+function secAxis(ax){SEC.ax=ax;SEC.n=new THREE.Vector3(ax==='x'?1:0,ax==='y'?1:0,ax==='z'?1:0);SEC.name=ax.toUpperCase();const[a,b]=secRange();SEC.pos=r2((a+b)/2);if(!SEC.on)SEC.on=true;secSet(true)}
+const secClipped=p=>SEC.on&&SECP.distanceToPoint(p)<-1e-6;
+function secPanel(){const P=$('secPan');if(!P||P.hidden)return;const[a,b]=secRange();
+ P.innerHTML=`<b>Schnitt</b><label><input type="checkbox" id="scOn" ${SEC.on?'checked':''}> Schnitt an</label>
+ <div class="t">Richtung</div><div class="row">${['x','y','z'].map(k=>`<button class="mini ${SEC.on&&SEC.ax===k?'on':''}" data-scax="${k}">${k.toUpperCase()}</button>`).join('')}<button class="mini ${SEC.ax==='face'?'on':''}" id="scFace" title="Fläche eines Teils anklicken – Schnitt parallel dazu">Fläche …</button></div>
+ ${(S.planes||[]).length?`<select id="scPl"><option value="">Eigene Ebene …</option>${S.planes.map(q=>`<option value="${q.id}">${esc(q.name)}</option>`).join('')}</select>`:''}
+ <div class="t">Lage${SEC.name?' ('+esc(SEC.name)+')':''}</div><label><input type="range" id="scPos" min="${a}" max="${b}" step="0.5" value="${SEC.pos}" ${SEC.on?'':'disabled'} style="flex:1"><span class="v" style="width:52px">${f1(SEC.pos)}</span></label>
+ <div class="row"><button class="mini" id="scFlip" title="Andere Seite zeigen">⇅ Seite</button><button class="mini" id="scMid">Mitte</button></div>
+ <label><input type="checkbox" id="scCap" ${SEC.cap?'checked':''}> Schnittflächen füllen</label><label><input type="checkbox" id="scHat" ${SEC.hatch?'checked':''} ${SEC.cap?'':'disabled'}> schraffiert</label>
+ <p class="note" style="margin:4px 0 0">Nur Ansicht – Teile werden nicht verändert. Messen geht im Schnitt.</p>`;
+ const on=(id,ev,f)=>{const e=$(id);if(e)e.addEventListener(ev,f)};
+ on('scOn','change',e=>secSet(e.target.checked));P.querySelectorAll('[data-scax]').forEach(b=>b.onclick=()=>secAxis(b.dataset.scax));
+ on('scFace','click',()=>{SEC.pick=true;$('secPan').hidden=true;hint('Schnitt: Fläche eines Teils oder Referenzkörpers anklicken – parallel dazu wird geschnitten.  ·  Esc bricht ab');toast('Fläche anklicken')});
+ on('scPl','change',e=>{const q=(S.planes||[]).find(x=>x.id===+e.target.value);if(!q)return;SEC.ax='plane';SEC.n=V(q.n).normalize();SEC.pos=r2(V(q.o).dot(SEC.n));SEC.name=q.name;secSet(true)});
+ on('scPos','input',e=>{SEC.pos=+e.target.value;e.target.nextElementSibling.textContent=f1(SEC.pos);secPlaneUpd();secCaps();need()});
+ on('scFlip','click',()=>{SEC.flip=!SEC.flip;secPlaneUpd();secCaps();need()});on('scMid','click',()=>{const[a2,b2]=secRange();SEC.pos=r2((a2+b2)/2);secPlaneUpd();secCaps();secPanel()});
+ on('scCap','change',e=>{SEC.cap=e.target.checked;secCaps();secPanel()});on('scHat','change',e=>{SEC.hatch=e.target.checked;secCaps()})}
+$('secBtn').onclick=e=>{e.stopPropagation();const P=$('secPan');P.hidden=!P.hidden;if(!P.hidden){$('dispPan').hidden=true;if(!SEC.on)secAxis(SEC.ax==='face'||SEC.ax==='plane'?'z':SEC.ax);secPanel()}};
+$('secPan').addEventListener('pointerdown',e=>e.stopPropagation());
+document.addEventListener('pointerdown',e=>{const P=$('secPan');if(P&&!P.hidden&&!P.contains(e.target)&&e.target!==$('secBtn'))P.hidden=true});
+canvas.addEventListener('pointerdown',e=>{if(!SEC.pick||e.button!==0)return;e.stopImmediatePropagation();e.preventDefault();setMouse(e);ray.setFromCamera(mouse,camera);const was=SEC.on;SEC.on=false;let h=pickPart();const rh=refHit();SEC.on=was;if(rh&&(!h||rh.distance<h.distance))h=rh;SEC.pick=false;if(!h){hint('Bereit.');return toast('Keine Fläche getroffen')}
+ const n=h.face.normal.clone().transformDirection(h.object.matrixWorld).normalize();SEC.ax='face';SEC.n=n;SEC.pos=r2(h.point.dot(n)-0.5);SEC.name='Fläche';SEC.flip=false;secSet(true);hint('Bereit.');$('secPan').hidden=false;secPanel()},true);
+addEventListener('keydown',e=>{if(SEC.pick&&e.key==='Escape'){SEC.pick=false;hint('Bereit.')}},true);
 
 /* ---------- Schnellleiste am Teil ---------- */
 const QB=[['hole','⊚','Bohrung','#menu [data-act=hole]'],['tubecut','⬚','Ausschnitt','#menu [data-act=tubecut]'],['gehrung','◸','Gehrung','#menu [data-trim=gehrung]'],['kante','◜','Fase/Radius','#menu [data-act=kante]'],['mirror','⇋','Spiegeln','#menu [data-act=mirror]'],['copy','⧉','Kopieren','#menu [data-mv=copy]'],['move','✥','Verschieben','#menu [data-mv=move]'],['del','🗑','Löschen','']];
@@ -3401,6 +3459,9 @@ const HELP=[
  {g:'Anzeige & Tablet',n:'Als App installieren',k:'Browser',w:'app installieren startbildschirm github',d:'Von GitHub Pages aus als App mit eigenem Symbol starten.',s:['Android/Chrome: ⋮ → App installieren.','iPad/Safari: Teilen → Zum Home-Bildschirm.','PC: Installieren-Symbol in der Adressleiste.'],t:[]}
 ];
 HELP.push(
+ {g:'Ansicht',n:'Schnittansicht',k:'✂ Schnitt rechts beim Würfel',w:'schnitt schneiden aufschneiden innen hineinschauen querschnitt schnittansicht ebene clipping wandstärke',d:'Das ganze Modell (Teile und STL/STEP) entlang einer Ebene aufschneiden – nur Ansicht.',s:['✂ Schnitt anklicken.','Richtung X, Y, Z wählen – oder „Fläche …“ und eine Fläche anklicken, oder eine eigene Ebene.','Mit dem Schieberegler durchfahren, ⇅ zeigt die andere Seite.'],t:['Schnittflächen werden orange gefüllt (auf Wunsch schraffiert).','Messen geht im Schnitt – weggeschnittene Teile werden nicht getroffen.','Teile, Zeichnungen und STL werden nicht verändert.']},
+ {g:'Ansicht',n:'Verdeckte Kanten / Durchsichtig',k:'Anzeige ▾',w:'verdeckt unsichtbar gestrichelt kanten hinten durchsichtig transparent röntgen',d:'Kanten hinter anderen Teilen grau gestrichelt zeigen oder alle Teile durchsichtig machen.',s:['Anzeige ▾ → „Verdeckte Kanten (gestrichelt)“.','Oder „Durchsichtig“.'],t:['Am besten zusammen mit „Farben an“ aus.']},
+ {g:'Skizze',n:'Drehen mit Winkel',k:'Ziehen → Drehen',w:'drehteil drehen rotation winkel 90 180 teil drehung halb viertel lathe',d:'Ein Drehteil muss nicht 360° haben – z. B. 90°, 180° oder 270°.',s:['Halbe Kontur und Mittellinie zeichnen, Enter.','„Drehen“ wählen, Winkel tippen (Enter) oder 90°/180°/270° anklicken.','Tab wechselt die Richtung: Vor, Zurück, Beidseitig.'],t:['Später ändern: Teil anklicken → links „Drehwinkel“.','Die offenen Enden werden geschlossen – Bohrungen und STL funktionieren weiter.']},
  {g:'Datei',n:'STL / STEP / IGES öffnen',k:'Datei-Menü · Datei ins Fenster ziehen',w:'stl step stp iges igs import öffnen anschauen messen referenz netz fremddatei ladebalken',d:'Fremde 3D-Dateien als Referenzkörper laden – anschauen, messen, schneiden, auf ebenen Flächen skizzieren.',s:['Datei → STL / STEP öffnen … oder die Datei ins Fenster ziehen.','Der Körper erscheint rechts unter „Referenzkörper“ und links mit Außenmaßen, Volumen und Oberfläche.','Messen (N): Ecken, Kanten, Flächen, Zylinder (Ø) – auch zusammen mit eigenen Teilen.','Links: verschieben, drehen, auf den Boden legen, Schnittansicht.'],t:['Beim ersten STEP wird einmalig ein Rechenkern (ca. 7 MB) geladen – mit Fortschritt und Restzeit; danach kommt er aus dem Zwischenspeicher.','Die Form selbst lässt sich nicht ändern (nur Dreiecke).','Wird mit „Speichern“ in der Projektdatei mitgespeichert.']},
  {g:'Grundlagen',n:'Ladebalken und Restzeit',k:'automatisch',w:'laden dauer warten fortschritt zeit restzeit',d:'Bei längeren Vorgängen (STEP, STL, PDF, DXF) zeigt ein Fenster Fortschritt und geschätzte Restzeit.',s:['Beim Laden aus dem Internet wird die Restzeit aus der echten Geschwindigkeit berechnet.','Beim Rechnen wird aus früheren Vorgängen geschätzt – die Schätzung wird mit jedem Mal genauer.'],t:['STEP-Einlesen lässt sich abbrechen.']},
  {g:'Ändern',n:'Spiegelung aktualisieren',k:'↻ an der Gruppe „Spiegelung N“ · Rechtsklick · Ändern-Menü',w:'spiegelung aktualisieren original geändert nachziehen synchron automatisch radius verschieben',d:'Gespiegelte Kopien bleiben mit dem Original verbunden. Änderst, verschiebst oder drehst du das Original, übernimmt ↻ Form, Bearbeitungen und Lage gespiegelt.',s:['Original ändern (z. B. Radius, Bohrung, Länge, Lage).','Die Gruppe „Spiegelung N“ wird orange: ⚠ Original geändert.','↻ an der Gruppe klicken – oder Ändern → Alle Spiegelungen aktualisieren.'],t:['Rechtsklick auf ein Teil der Spiegelung → „Automatisch aktualisieren“: dann sofort ohne Knopf.','Bearbeitungen, die nur an der Kopie gemacht wurden, bleiben erhalten.','Wurde eine Kopie von Hand verschoben, wird gefragt, ob ihre Lage bleiben soll.','Verlängerte Teile über die Spiegelfläche werden symmetrisch nachgezogen.']},
@@ -3525,12 +3586,12 @@ function msEnd(){MSR.a=MSR.b=MSR.hov=MSR.res=null;clearGroup(msGroup);LBL.length
 function msPick(e){const r=canvas.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,t=new THREE.Vector3(),sp=v=>{t.copy(v).project(camera);return[(t.x+1)/2*r.width,(1-t.y)/2*r.height]};
  let best=null,bd=12;
  for(const p of S.parts){if(p.visible===false)continue;for(const o of p.ops||[]){if(o.k!=='hole'||o.off)continue;for(const q of o.pts){const w=toW(o.plane,q[0],q[1],0),s=sp(w),d=Math.hypot(s[0]-mx,s[1]-my);if(d<bd+4){bd=d-4;best={k:'pt',p:w,n:'Bohrung '+o.label+' · '+p.name,hole:o}}}}}
- for(const p of S.parts){if(p.visible===false)continue;const sn=partSnaps(p);for(const[kk,arr]of[['v',sn.v],['m',sn.m],['a',sn.a]])for(const q of arr){const s=sp(q),d=Math.hypot(s[0]-mx,s[1]-my);if(d<bd){bd=d;best={k:'pt',p:q.clone(),n:SNAP_TXT[kk]+' · '+p.name}}}}
+ for(const p of S.parts){if(p.visible===false)continue;const sn=partSnaps(p);for(const[kk,arr]of[['v',sn.v],['m',sn.m],['a',sn.a]])for(const q of arr){if(secClipped(q))continue;const s=sp(q),d=Math.hypot(s[0]-mx,s[1]-my);if(d<bd){bd=d;best={k:'pt',p:q.clone(),n:SNAP_TXT[kk]+' · '+p.name}}}}
  {const rp=refPtPick(mx,my,sp,bd);if(rp){bd=rp.bd;best=rp.best}}
  if(best)return best;
  {const rh0=refPick();if(rh0&&rh0.k==='pt'){const s0=sp(rh0.p);if(Math.hypot(s0[0]-mx,s0[1]-my)<60)return rh0}}
  let be=null,bde=7;{const re=refEdgePick(mx,my,sp,bde);if(re){be=re.be;bde=re.bd}}for(const m of partsGroup.children){if(!m.isMesh||!m.visible)continue;const g=m.geometry,eg=g.userData.edges||(g.userData.edges=dispEdges(g)),pos=eg.attributes.position,A_=new THREE.Vector3(),B_=new THREE.Vector3();
-  for(let i=0;i<pos.count;i+=2){A_.fromBufferAttribute(pos,i);B_.fromBufferAttribute(pos,i+1);const d=segDist([mx,my],sp(A_),sp(B_));if(d<bde){bde=d;be={k:'edge',a:A_.clone(),b:B_.clone(),m:pos,n:'Kante · '+(partById(m.userData.id)?.name||'')}}}}
+  for(let i=0;i<pos.count;i+=2){A_.fromBufferAttribute(pos,i);B_.fromBufferAttribute(pos,i+1);if(SEC.on&&secClipped(A_)&&secClipped(B_))continue;const d=segDist([mx,my],sp(A_),sp(B_));if(d<bde){bde=d;be={k:'edge',a:A_.clone(),b:B_.clone(),m:pos,n:'Kante · '+(partById(m.userData.id)?.name||'')}}}}
  if(be){const m=be.m,d=be.b.clone().sub(be.a).normalize(),A0=be.a,tt=v=>v.clone().sub(A0).dot(d),off=v=>v.clone().sub(A0).sub(d.clone().multiplyScalar(tt(v))).length();const segs=[];
   for(let i=0;i<m.count;i+=2){const P=new THREE.Vector3().fromBufferAttribute(m,i),Q=new THREE.Vector3().fromBufferAttribute(m,i+1);if(off(P)<0.02&&off(Q)<0.02){const a=tt(P),b=tt(Q);segs.push([Math.min(a,b),Math.max(a,b)])}}
   segs.sort((x,y)=>x[0]-y[0]);let lo=0,hi=be.b.distanceTo(be.a),ch=true;while(ch){ch=false;for(const[s0,s1]of segs){if(s0<=hi+0.02&&s1>hi){hi=s1;ch=true}if(s1>=lo-0.02&&s0<lo){lo=s0;ch=true}}}
