@@ -19,7 +19,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--panel:light-dark(#f5f6f8,#161b21);--ink:light-dark(#101418,#e6eaee);--mut:light-dark(#5c6773,#98a3ae);--line:light-dark(#dde1e6,#2a313a);--acc:#ffd84a;--accInk:#101418;--view:light-dark(#e9edf1,#1c232b);--sel:#e8590c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html,body{height:100%}html{overflow:hidden;overscroll-behavior:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Manrope,system-ui,sans-serif;overflow:hidden}
 button,input,select{font:inherit;color:inherit}
 button{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:6px 10px;min-height:34px;cursor:pointer;white-space:nowrap}
@@ -196,7 +196,7 @@ aside h2{letter-spacing:.01em}
     <button data-mv="move" title=""><span>Verschieben</span><kbd>M</kbd></button><button data-mv="copy" title=""><span>Kopieren</span><kbd>K</kbd></button><button data-mv="rot" title=""><span>Drehen</span><kbd>D</kbd></button><hr><button data-act="hole" title=""><span>Bohrung</span><kbd>B</kbd></button><button data-act="tubecut" title=""><span>Ausschnitt</span><kbd>U</kbd></button><button data-act="pattern" title=""><span>Bemustern …</span><kbd></kbd></button><button data-act="measure" title=""><span>Messen</span><kbd>N</kbd></button><button data-act="kante" title="Kanten oder Ecken anklicken, dann Fase oder Radius"><span>Fase / Radius an Kanten</span><kbd></kbd></button><button data-act="mirror" title=""><span>Spiegeln …</span><kbd></kbd></button><button data-act="mirsyncall" title="Alle Spiegelungen vom Original neu übernehmen"><span>Alle Spiegelungen aktualisieren</span><kbd></kbd></button><button data-act="mirdelall" title="Alle Spiegelungen löschen – Kopien weg, verlängerte Teile zurück"><span>Alle Spiegelungen löschen</span><kbd></kbd></button>
   </div></div>
   <div class="m"><button class="mt">Datei</button><div class="mp">
-    <button data-act="undo" title=""><span>Rückgängig</span><kbd>Strg+Z</kbd></button><button data-act="redo" title=""><span>Wiederholen</span><kbd>Strg+Y</kbd></button><hr><button data-act="new" title=""><span>Neu</span><kbd></kbd></button><button data-act="open" title=""><span>Öffnen …</span><kbd></kbd></button><button data-act="recent" title=""><span>Zuletzt geöffnet …</span><kbd></kbd></button><button data-act="impref" title="STL, STEP oder IGES zum Anschauen und Messen öffnen – oder Datei ins Fenster ziehen"><span>STL / STEP / DXF öffnen …</span><kbd></kbd></button><button data-act="save" title=""><span>Speichern</span><kbd></kbd></button><hr><button data-act="stl" title=""><span>STL alle</span><kbd></kbd></button><button data-act="step" title="Exakte STEP-Datei zum Weiterarbeiten in Solid Edge, SolidWorks, Inventor …"><span>STEP alle</span><kbd></kbd></button><button data-act="csv" title=""><span>Stückliste (CSV)</span><kbd></kbd></button><button data-act="matcsv" title=""><span>Materialliste (CSV)</span><kbd></kbd></button><button data-act="play" title=""><span>▶ Aufbau abspielen</span><kbd></kbd></button><button data-act="draw" title=""><span>Zeichnungen (PDF, DXF)</span><kbd></kbd></button><hr><button id="tabBtn" title=""><span>Tablet-Modus: aus</span><kbd></kbd></button><hr><button id="verBtn" title="Programmversion" disabled style="opacity:.7;cursor:default"><span>Version 1.64 · 25.12.2026</span><kbd></kbd></button>
+    <button data-act="undo" title=""><span>Rückgängig</span><kbd>Strg+Z</kbd></button><button data-act="redo" title=""><span>Wiederholen</span><kbd>Strg+Y</kbd></button><hr><button data-act="new" title=""><span>Neu</span><kbd></kbd></button><button data-act="open" title=""><span>Öffnen …</span><kbd></kbd></button><button data-act="recent" title=""><span>Zuletzt geöffnet …</span><kbd></kbd></button><button data-act="impref" title="STL, STEP oder IGES zum Anschauen und Messen öffnen – oder Datei ins Fenster ziehen"><span>STL / STEP / DXF öffnen …</span><kbd></kbd></button><button data-act="save" title=""><span>Speichern</span><kbd></kbd></button><hr><button data-act="stl" title=""><span>STL alle</span><kbd></kbd></button><button data-act="step" title="Exakte STEP-Datei zum Weiterarbeiten in Solid Edge, SolidWorks, Inventor …"><span>STEP alle</span><kbd></kbd></button><button data-act="csv" title=""><span>Stückliste (CSV)</span><kbd></kbd></button><button data-act="matcsv" title=""><span>Materialliste (CSV)</span><kbd></kbd></button><button data-act="play" title=""><span>▶ Aufbau abspielen</span><kbd></kbd></button><button data-act="draw" title=""><span>Zeichnungen (PDF, DXF)</span><kbd></kbd></button><hr><button id="tabBtn" title=""><span>Tablet-Modus: aus</span><kbd></kbd></button><hr><button id="verBtn" title="Programmversion" disabled style="opacity:.7;cursor:default"><span>Version 1.66 · 25.12.2026</span><kbd></kbd></button>
   </div></div>
   </nav>
   <button data-act="extrude" class="pri" title="Querschnitt ziehen (Enter)">Ziehen</button>
@@ -215,7 +215,7 @@ aside h2{letter-spacing:.01em}
   <div id="cube"><canvas id="cubeC" width="240" height="240" title="Fläche, Kante oder Ecke anklicken – oder ziehen zum Drehen"></canvas><div class="cb"><button id="cbHome" title="Iso-Ansicht">⌂ Iso</button><button id="cbFit" title="Alles zeigen (Z)">Alles</button></div><button id="dispBtn" title="Anzeige: Farben, Abblenden, Raster">Anzeige ▾</button><button id="pbBtn" title="Aufbau der Baugruppe Schritt für Schritt abspielen">▶ Aufbau</button><button id="msBtn" title="Messen (N)">📏 Messen</button><button id="secBtn" title="Schnittansicht – Modell aufschneiden zum Hineinschauen">✂ Schnitt</button><div id="secPan" hidden></div><div id="dispPan" hidden></div></div>
 </div>
 <aside class="r" id="right"></aside>
-<footer><span id="coord"></span><span id="ver" title="Programmversion" style="margin-left:auto;opacity:.75;white-space:nowrap">Version 1.64 · 25.12.2026</span></footer>
+<footer><span id="coord"></span><span id="ver" title="Programmversion" style="margin-left:auto;opacity:.75;white-space:nowrap">Version 1.66 · 25.12.2026</span></footer>
 </div>
 <div id="dlg" hidden><div class="dh"><b>Zeichnungen</b><span id="dlgInfo"></span><span style="flex:1"></span><select id="dMode" title="Bemaßung der Ausschnitte"><option value="skizze">Maße wie Skizze</option><option value="auto">Maße automatisch</option><option value="beide">Beides</option></select><button id="dPdf" class="pri">PDF speichern</button><button id="dDxf">DXF als ZIP</button><button id="dClose">Schließen</button></div><div id="annBar"><span class="al">Eigene Maße</span><button data-at="h" title="Waagerechtes Maß">↔ Waagerecht</button><button data-at="v" title="Senkrechtes Maß">↕ Senkrecht</button><button data-at="a" title="Paralleles Maß – in der Iso-Ansicht echte Länge">⤢ Parallel</button><button data-at="ang" title="Winkel zwischen zwei Kanten">∠ Winkel</button><button data-at="dia" title="Durchmesser einer Bohrung">Ø</button><button data-at="note" title="Hinweistext mit Bezugslinie">Hinweis</button><button data-at="del" title="Eigenes Maß löschen">Löschen</button><button class="pzBtn" title="Präzisions-Zeiger">⊕ Zeiger</button><span class="al" style="margin-left:14px">Ansicht</span><button id="dzOut" title="Verkleinern (−)">−</button><span id="dzPct">100 %</span><button id="dzIn" title="Vergrößern (+)">+</button><button id="dzFit" title="Blatt einpassen">Einpassen</button><button id="dzPrev" title="Vorheriges Blatt (Bild↑)">◀</button><button id="dzNext" title="Nächstes Blatt (Bild↓)">▶</button><span class="al" style="margin-left:14px">Baugruppe</span><select id="asmV"><option value="iso">Iso</option><option value="vorne">Vorne</option><option value="oben">Oben</option><option value="rechts">Rechts</option></select><button id="lyShow" title="Ausgeblendete Maße wieder zeigen">Ausgeblendete zeigen</button><button id="lyReset" title="Verschobene Ansichten und Maße zurücksetzen">Layout zurücksetzen</button><span id="annHint"></span></div><div id="dlgBody"></div></div>
 <div id="ctx" hidden></div>
@@ -234,6 +234,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { STLExporter } from 'three/addons/exporters/STLExporter.js';
 import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Evaluator, Brush, SUBTRACTION, ADDITION } from 'three-bvh-csg';
 import { computeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
 
@@ -261,14 +262,17 @@ const PROF={
  ipe:{n:'IPE',k:'IPE',p:'h x b x tw x tf',l:['80x46x3.8x5.2','100x55x4.1x5.7','120x64x4.4x6.3','140x73x4.7x6.9','160x82x5x7.4','180x91x5.3x8','200x100x5.6x8.5']},
  hea:{n:'HEA',k:'HEA',p:'h x b x tw x tf',l:['96x100x5x8','114x120x5x8','133x140x5.5x8.5','152x160x6x9','171x180x6x9.5','190x200x6.5x10']}
 };
-const circ=(cx,cy,r,n)=>{n=n||Math.max(24,Math.min(72,Math.round(r*2)));const o=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2;o.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}return o};
+/* Unterteilung nach Größe: Abweichung zum echten Kreis höchstens 0,05 mm (Schritt 2,5°…7,5°) */
+const segAng=r=>{const t=Math.min(0.5,0.05/Math.max(r,1e-6));return Math.max(2.5*Math.PI/180,Math.min(7.5*Math.PI/180,2*Math.acos(1-t)))};
+const circN=r=>Math.max(24,Math.ceil(2*Math.PI/segAng(r)));
+const circ=(cx,cy,r,n)=>{n=n||circN(r);const o=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2;o.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}return o};
 const rect=(w,h)=>[[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]];
 function rrect(w,h,r){if(r<=0.01)return rect(w,h);r=Math.min(r,w/2-0.01,h/2-0.01);const o=[],c=[[w/2-r,h/2-r,0],[-w/2+r,h/2-r,90],[-w/2+r,-h/2+r,180],[w/2-r,-h/2+r,270]];for(const[x,y,a0]of c)for(let i=0;i<=4;i++){const a=(a0+i*22.5)*Math.PI/180;o.push([x+r*Math.cos(a),y+r*Math.sin(a)])}return o}
 function centerLoops(L){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const l of L)for(const[x,y]of l){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}const cx=(x0+x1)/2,cy=(y0+y1)/2;return L.map(l=>l.map(([x,y])=>[x-cx,y-cy]))}
 function profLoops(t,d){
  const q=d;switch(t){
- case'rr':return[circ(0,0,q[0]/2,48),circ(0,0,q[0]/2-q[1],48)];
- case'rs':return[circ(0,0,q[0]/2,48)];
+ case'rr':return[circ(0,0,q[0]/2),circ(0,0,q[0]/2-q[1])];
+ case'rs':return[circ(0,0,q[0]/2)];
  case'vr':return[rrect(q[0],q[0],2*q[1]),rrect(q[0]-2*q[1],q[0]-2*q[1],q[1])];
  case're':return[rrect(q[0],q[1],2*q[2]),rrect(q[0]-2*q[2],q[1]-2*q[2],q[2])];
  case'vs':return[rect(q[0],q[0])];
@@ -304,12 +308,12 @@ function arc3(a,m,b){
  const ux=((ax*ax+ay*ay)*(by-cy)+(bx*bx+by*by)*(cy-ay)+(cx*cx+cy*cy)*(ay-by))/d,uy=((ax*ax+ay*ay)*(cx-bx)+(bx*bx+by*by)*(ax-cx)+(cx*cx+cy*cy)*(bx-ax))/d;
  const r=Math.hypot(ax-ux,ay-uy),t0=Math.atan2(ay-uy,ax-ux),tm=Math.atan2(by-uy,bx-ux),t1=Math.atan2(cy-uy,cx-ux);
  const norm=t=>{while(t<0)t+=Math.PI*2;return t%(Math.PI*2)};let sw=norm(t1-t0);if(norm(tm-t0)>sw)sw=sw-Math.PI*2;
- const n=Math.max(6,Math.ceil(Math.abs(sw)/(Math.PI/24)));const o=[];for(let i=0;i<=n;i++){const t=t0+sw*i/n;o.push([ux+r*Math.cos(t),uy+r*Math.sin(t)])}o[0]=a.slice();o[n]=b.slice();return o}
+ const n=Math.max(4,Math.ceil(Math.abs(sw)/segAng(r)));const o=[];for(let i=0;i<=n;i++){const t=t0+sw*i/n;o.push([ux+r*Math.cos(t),uy+r*Math.sin(t)])}o[0]=a.slice();o[n]=b.slice();return o}
 const same=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])<1e-3;
 function itemPolys(it){
  if(it.t==='poly')return[{pts:it.pts,closed:it.closed}];
  if(it.t==='rect'){const[a,b]=[it.a,it.b];return[{pts:[[a[0],a[1]],[b[0],a[1]],[b[0],b[1]],[a[0],b[1]]],closed:true}]}
- if(it.t==='circle')return[{pts:circ(it.c[0],it.c[1],it.r,48),closed:true}];
+ if(it.t==='circle')return[{pts:circ(it.c[0],it.c[1],it.r),closed:true}];
  if(it.t==='arc')return[{pts:arc3(it.a,it.m,it.b),closed:false}];
  if(it.t==='loops')return it.loops.map(l=>({pts:l,closed:true}));
  if(it.t==='ell')return[{pts:ellPts(it),closed:true}];
@@ -491,28 +495,29 @@ const KE={sel:[],hov:null};const keGroup=new THREE.Group();keGroup.renderOrder=9
 const keSelMat=new THREE.LineBasicMaterial({color:0xe8590c,depthTest:false,transparent:true}),keHovMat=new THREE.LineBasicMaterial({color:0x2563eb,depthTest:false,transparent:true}),kePtMat=new THREE.PointsMaterial({color:0xe8590c,size:9,sizeAttenuation:false,depthTest:false,transparent:true});
 function keOuter(p){return classify(p.loops).filter(c=>c.depth===0).map(c=>{let P=c.pts.slice();if(P.length>2&&Math.hypot(P[0][0]-P.at(-1)[0],P[0][1]-P.at(-1)[1])<1e-6)P.pop();if(area(P)<0)P.reverse();return P})}
 function keCorner(p,c){for(const P of keOuter(p))for(let i=0;i<P.length;i++)if(Math.hypot(P[i][0]-c[0],P[i][1]-c[1])<0.1){const n=P.length;return{a:P[(i-1+n)%n],b:P[i],c:P[(i+1)%n]}}return null}
+function keSharp(k){const u=[k.b[0]-k.a[0],k.b[1]-k.a[1]],v=[k.c[0]-k.b[0],k.c[1]-k.b[1]];return(u[0]*v[0]+u[1]*v[1])/((Math.hypot(...u)*Math.hypot(...v))||1)<Math.cos(25*Math.PI/180)}
 function keConvex(k){return(k.b[0]-k.a[0])*(k.c[1]-k.b[1])-(k.b[1]-k.a[1])*(k.c[0]-k.b[0])>1e-9}
-const keKey=k=>k.pid+':'+k.typ+':'+(k.typ==='L'?k.c.join(','):k.end+':'+k.a.join(',')+':'+k.b.join(','));
-function keLabel(o){return(o.t==='fase'?'Fase '+fmt(o.d)+(o.d2&&Math.abs(o.d2-o.d)>1e-6?'×'+fmt(o.d2):'')+(o.ang?' ('+o.ang+'°)':''):'Radius R'+fmt(o.d))+(o.typ==='L'?' · Längskante':' · Kante '+(o.end==='max'?'Ende':'Anfang'))}
-function keSelTxt(k){const p=partById(k.pid);return(p?p.name:'?')+' · '+(k.typ==='L'?(k.corner?'Ecke → Längskante':'Längskante'):'Stirnkante '+(k.end==='max'?'Ende':'Anfang'))}
+const keKey=k=>k.pid+':'+k.typ+':'+(k.typ==='L'?k.c.join(','):k.end+':'+(k.chain?'ch'+k.chain.length+':'+k.chain.map(q=>q.join(',')).sort()[0]:k.a.join(',')+':'+k.b.join(',')));
+function keLabel(o){return(o.t==='fase'?'Fase '+fmt(o.d)+(o.d2&&Math.abs(o.d2-o.d)>1e-6?'×'+fmt(o.d2):'')+(o.ang?' ('+o.ang+'°)':''):'Radius R'+fmt(o.d))+(o.typ==='L'?' · Längskante':' · '+(o.chain?(o.closed?'rundum':'Kette')+(o.inner?' innen':''):'Kante')+' '+(o.end==='max'?'Ende':'Anfang'))}
+function keSelTxt(k){const p=partById(k.pid);return(p?p.name:'?')+' · '+(k.typ==='L'?(k.corner?'Ecke → Längskante':'Längskante'):(k.chain?(k.closed?'Stirnkante rundum':'Stirnkante (Kette)')+(k.inner?' innen':''):'Stirnkante')+' '+(k.end==='max'?'Ende':'Anfang'))}
 function kePickAt(e){const r=canvas.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,t=new THREE.Vector3(),sp=v=>{t.copy(v).project(camera);return[(t.x+1)/2*r.width,(1-t.y)/2*r.height]};
  let be=null,bd=9;for(const m of partsGroup.children){if(!m.isMesh||!m.visible)continue;const p=partById(m.userData.id);if(!p)continue;const g=m.geometry,eg=g.userData.edges||(g.userData.edges=dispEdges(g)),pos=eg.attributes.position,A=new THREE.Vector3(),B=new THREE.Vector3();
   for(let i=0;i<pos.count;i+=2){A.fromBufferAttribute(pos,i);B.fromBufferAttribute(pos,i+1);const d=segDist([mx,my],sp(A),sp(B));if(d<bd){bd=d;be={p,a:A.clone(),b:B.clone()}}}}
  if(!be)return null;const p=be.p;if(p.rev)return{bad:'Drehteile: bitte im Querschnitt verrunden',p};
  const inv=pM(p.plane).invert(),A=be.a.clone().applyMatrix4(inv),B=be.b.clone().applyMatrix4(inv),D=B.clone().sub(A),L=D.length(),outs=keOuter(p);
- if(Math.hypot(D.x,D.y)<1e-3*L+1e-4){const k=keCorner(p,[A.x,A.y]);if(!k)return{bad:'Innenkante – nur Außenkanten möglich',p,w:[be.a,be.b]};if(!keConvex(k))return{bad:'Innenecke – hier lässt sich nicht runden',p,w:[be.a,be.b]};return{pid:p.id,typ:'L',c:[r2(k.b[0]),r2(k.b[1])]}}
+ if(Math.hypot(D.x,D.y)<1e-3*L+1e-4){const k=keCorner(p,[A.x,A.y]);if(!k)return{bad:'Innenkante – nur Außenkanten möglich',p,w:[be.a,be.b]};if(!keSharp(k))return{bad:'Runde Fläche – hier gibt es keine Kante',p,w:[be.a,be.b]};if(!keConvex(k))return{bad:'Innenecke – hier lässt sich nicht runden',p,w:[be.a,be.b]};return{pid:p.id,typ:'L',c:[r2(k.b[0]),r2(k.b[1])]}}
  const end=Math.abs(A.z-p.z0)<0.05&&Math.abs(B.z-p.z0)<0.05?'min':Math.abs(A.z-p.z1)<0.05&&Math.abs(B.z-p.z1)<0.05?'max':null;
  if(!end)return{bad:'Nur Kanten an geraden Enden (ohne Gehrung) oder entlang des Teils',p,w:[be.a,be.b]};
  const zE=end==='max'?p.z1:p.z0;
- for(const P of outs)for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],ex=b[0]-a[0],ey=b[1]-a[1],l=Math.hypot(ex,ey);if(l<1e-6)continue;
+ for(const LP of keLoopsAll(p)){let P=LP.P;if(LP.outer&&area(P)<0)P=P.slice().reverse();for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],ex=b[0]-a[0],ey=b[1]-a[1],l=Math.hypot(ex,ey);if(l<1e-6)continue;
   const off=q=>Math.abs((q[0]-a[0])*ey-(q[1]-a[1])*ex)/l,tt=q=>((q[0]-a[0])*ex+(q[1]-a[1])*ey)/l;
   if(off([A.x,A.y])<0.05&&off([B.x,B.y])<0.05&&tt([A.x,A.y])>-0.05&&tt([A.x,A.y])<l+0.05&&tt([B.x,B.y])>-0.05&&tt([B.x,B.y])<l+0.05){
-   for(const[qi,q]of[[i,a],[(i+1)%P.length,b]]){const w=sp(toW(p.plane,q[0],q[1],zE));if(Math.hypot(w[0]-mx,w[1]-my)<11){const k=keCorner(p,q);if(k&&keConvex(k))return{pid:p.id,typ:'L',c:[r2(q[0]),r2(q[1])],corner:1}}}
+   if(LP.outer)for(const[qi,q]of[[i,a],[(i+1)%P.length,b]]){const w=sp(toW(p.plane,q[0],q[1],zE));if(Math.hypot(w[0]-mx,w[1]-my)<11){const k=keCorner(p,q);if(k&&keConvex(k)&&keSharp(k))return{pid:p.id,typ:'L',c:[r2(q[0]),r2(q[1])],corner:1}}}
    const n=P.length,pa=P[(i-1+n)%n],pb=P[(i+2)%n],ang=(u,v)=>Math.acos(Math.max(-1,Math.min(1,(u[0]*v[0]+u[1]*v[1])/(Math.hypot(...u)*Math.hypot(...v)||1))))*180/Math.PI;
-   if(l<4&&ang([a[0]-pa[0],a[1]-pa[1]],[ex,ey])<20&&ang([ex,ey],[pb[0]-b[0],pb[1]-b[1]])<20)return{bad:'Runde Kante – rundum über Rechtsklick auf die Stirnfläche → „Stirnkante fasen/verrunden“',p,w:[be.a,be.b]};
-   return{pid:p.id,typ:'E',end,a:[r2(a[0]),r2(a[1])],b:[r2(b[0]),r2(b[1])]}}}
- return{bad:'Kante an einer Innenkontur – nur Außenkanten möglich',p,w:[be.a,be.b]}}
-function keW(k){const p=partById(k.pid);if(!p)return null;if(k.typ==='L')return[toW(p.plane,k.c[0],k.c[1],p.z0),toW(p.plane,k.c[0],k.c[1],p.z1)];const z=k.end==='max'?p.z1:p.z0;return[toW(p.plane,k.a[0],k.a[1],z),toW(p.plane,k.b[0],k.b[1],z)]}
+   const ch=keChainOf(P,i);if(LP.outer&&!ch.closed&&ch.pts.length===2)return{pid:p.id,typ:'E',end,a:[r2(a[0]),r2(a[1])],b:[r2(b[0]),r2(b[1])]};
+   const cp=ch.pts.map(q=>[r2(q[0]),r2(q[1])]);return{pid:p.id,typ:'E',end,chain:cp,closed:ch.closed,a:cp[0],b:cp.at(-1),inner:!LP.outer}}}}
+ return{bad:'Diese Kante liegt nicht an einem geraden Ende',p,w:[be.a,be.b]}}
+function keW(k){const p=partById(k.pid);if(!p)return null;if(k.typ==='L')return[toW(p.plane,k.c[0],k.c[1],p.z0),toW(p.plane,k.c[0],k.c[1],p.z1)];const z=k.end==='max'?p.z1:p.z0;if(k.chain){const w=k.chain.map(q=>toW(p.plane,q[0],q[1],z));if(k.closed)w.push(w[0].clone());return w}return[toW(p.plane,k.a[0],k.a[1],z),toW(p.plane,k.b[0],k.b[1],z)]}
 function keDraw(){clearGroup(keGroup);const add=(w,mat)=>{if(!w)return;const g=new THREE.BufferGeometry().setFromPoints(w);const l=new THREE.Line(g,mat);l.renderOrder=995;keGroup.add(l);const pg=new THREE.BufferGeometry().setFromPoints(w);const pp=new THREE.Points(pg,mat===keHovMat?new THREE.PointsMaterial({color:0x2563eb,size:7,sizeAttenuation:false,depthTest:false,transparent:true}):kePtMat);pp.renderOrder=996;keGroup.add(pp)};
  for(const k of KE.sel)add(keW(k),keSelMat);if(KE.hov&&!KE.hov.bad&&!KE.sel.some(x=>keKey(x)===keKey(KE.hov)))add(keW(KE.hov),keHovMat);need()}
 function startKante(pre){if(mode!=='select')endMode();if(mode!=='select')return toast('Erst den aktuellen Befehl beenden');if(!S.parts.length)return toast('Noch keine Teile');mode='kante';KE.sel=pre?[pre]:[];KE.hov=null;selId=null;selX=[];setControls();rebuild();renderLeft();keDraw();hint(keHint());updateButtons()}
@@ -530,14 +535,34 @@ function keParse(t,v){const n=String(v).replace(/,/g,'.').split(/[;\s]+/).filter
 function keAsk(t,edit){const o0=edit?edit.p.ops[edit.idx]:null,def=o0&&o0.t===t?(t==='fase'?fmt(o0.d)+(o0.ang?';'+o0.ang:o0.d2&&Math.abs(o0.d2-o0.d)>1e-6?'x'+fmt(o0.d2):''):fmt(o0.d)):'2';
  askVal(t==='fase'?'Fase mm (2 · 2;30 · 2x4) – Enter':'Radius mm – Enter',def,v=>{const q=keParse(t,v);if(!q)return toast('Ungültiger Wert');pushUndo();
   if(edit){const o=edit.p.ops[edit.idx];delete o.d2;delete o.ang;Object.assign(o,q);cache.clear();rebuild();renderLeft();return toast(keLabel(o))}
-  let n=0,bad=0;for(const k of KE.sel){const p=partById(k.pid);if(!p)continue;const op={k:'kante',typ:k.typ,...q};if(k.typ==='L')op.c=k.c.slice();else{op.end=k.end;op.a=k.a.slice();op.b=k.b.slice()}
+  let n=0,bad=0;for(const k of KE.sel){const p=partById(k.pid);if(!p)continue;const op={k:'kante',typ:k.typ,...q};if(k.typ==='L')op.c=k.c.slice();else{op.end=k.end;op.a=k.a.slice();op.b=k.b.slice();if(k.chain){op.chain=k.chain.map(c=>c.slice());op.closed=!!k.closed;if(k.inner)op.inner=1}}
    if(!keCutters(p,op).length){bad++;continue}(p.ops=p.ops||[]).push(op);n++}
   const nm=t==='fase'?'Fase':'Radius';keEnd();toast(n?`${nm} an ${n} Kante${n===1?'':'n'} erstellt${bad?` – ${bad} zu groß für die Kante`:''}`:`${nm} zu groß für die gewählte${KE.sel.length>1?'n':''} Kante${bad>1?'n':''}`)})}
 function kePrism(pts,basis){/* pts 2D (s,w) → Extrusion entlang Z, dann basis */const sh=new THREE.Shape(pts.map(q=>new THREE.Vector2(q[0],q[1])));return sh}
 function keExtrude(pts,depth,M){let P=pts.slice();let a=0;for(let i=0;i<P.length;i++){const q=P[i],r=P[(i+1)%P.length];a+=q[0]*r[1]-r[0]*q[1]}if(a<0)P.reverse();
  const g=new THREE.ExtrudeGeometry(new THREE.Shape(P.map(q=>new THREE.Vector2(q[0],q[1]))),{depth,bevelEnabled:false,steps:1,curveSegments:1});g.deleteAttribute('uv');g.applyMatrix4(M);const r=g.index?g.toNonIndexed():g;r.userData.ss={t:'kx',pts:P,depth,M:M.elements.slice()};return r}
 function keArc(C,r,f1,f2,n){const o=[];for(let i=0;i<=n;i++){const f=f1+(f2-f1)*i/n;o.push([C[0]+r*Math.cos(f),C[1]+r*Math.sin(f)])}return o}
-function keCutters(p,o){if(!p||p.rev)return[];const M=pM(p.plane);try{
+/* ---------- Fase/Radius an runden Stirnkanten: Kette bis zum nächsten Knick (1.65) ---------- */
+function keLoopsAll(p){return classify(p.loops).map(c=>{let P=c.pts.slice();if(P.length>2&&Math.hypot(P[0][0]-P.at(-1)[0],P[0][1]-P.at(-1)[1])<1e-6)P.pop();return{P,outer:c.depth%2===0}})}
+function keChainOf(P,i){const n=P.length,dir=(a,b)=>{const x=b[0]-a[0],y=b[1]-a[1],l=Math.hypot(x,y)||1;return[x/l,y/l]},
+ smooth=j=>{const a=dir(P[(j-1+n)%n],P[j]),b=dir(P[j],P[(j+1)%n]);return a[0]*b[0]+a[1]*b[1]>Math.cos(25*Math.PI/180)};
+ let s=i,e=i+1,c=0;while(c<n&&smooth(((s%n)+n)%n)){s--;c++}if(c>=n)return{pts:P.slice(),closed:true};c=0;while(c<n&&smooth(e%n)){e++;c++}
+ const o=[];for(let k=s;k<=e;k++)o.push(P[((k%n)+n)%n]);return{pts:o,closed:false}}
+function keInMat(p,q){let c=0;for(const l of p.loops){let ins=false;for(let i=0,j=l.length-1;i<l.length;j=i++){const A=l[i],B=l[j];if((A[1]>q[1])!==(B[1]>q[1])&&q[0]<(B[0]-A[0])*(q[1]-A[1])/(B[1]-A[1])+A[0])ins=!ins}if(ins)c++}return c%2===1}
+function keChainCutter(p,o){const M=pM(p.plane),C=o.chain.map(q=>q.slice()),cl=!!o.closed,sg=o.end==='max'?1:-1,zE=o.end==='max'?p.z1:p.z0,d=o.d,h=o.t==='fase'?(o.d2||o.d):o.d;
+ if(C.length<2||!(d>0)||h>=(p.z1-p.z0))return[];
+ const nrm=v=>{const l=Math.hypot(v[0],v[1])||1;return[v[0]/l,v[1]/l]},n=C.length;
+ /* Materialseite */const t0=nrm([C[1][0]-C[0][0],C[1][1]-C[0][1]]),mid=[(C[0][0]+C[1][0])/2,(C[0][1]+C[1][1])/2],side=keInMat(p,[mid[0]-t0[1]*0.05,mid[1]+t0[0]*0.05])?1:-1;
+ const P=C.slice(),T=[];for(let i=0;i<n;i++){const a=cl?P[(i-1+n)%n]:P[Math.max(0,i-1)],b=cl?P[(i+1)%n]:P[Math.min(n-1,i+1)];T.push(nrm([b[0]-a[0],b[1]-a[1]]))}
+ if(!cl){const ex=0.4;P.unshift([P[0][0]-T[0][0]*ex,P[0][1]-T[0][1]*ex]);T.unshift(T[0]);P.push([P.at(-1)[0]+T.at(-1)[0]*ex,P.at(-1)[1]+T.at(-1)[1]*ex]);T.push(T.at(-1))}
+ const m=1,tpl=o.t==='fase'?[[-m,-m],[d*1.2,-0.2*h],[-0.2*d,h*1.2]]:[[-m,-m],[d,-m]].concat(keArc([d,d],d,-Math.PI/2,-Math.PI,12)).concat([[-m,d]]);
+ const S=P.map((q,i)=>{const w=[-T[i][1]*side,T[i][0]*side];return tpl.map(([s,hh])=>[q[0]+w[0]*s,q[1]+w[1]*s,zE-sg*hh])}),k=tpl.length,pos=[],tri=(a,b,c)=>pos.push(...a,...b,...c);
+ const N=S.length,last=cl?N:N-1;for(let i=0;i<last;i++){const A=S[i],B=S[(i+1)%N];for(let j=0;j<k;j++){const j2=(j+1)%k;tri(A[j],A[j2],B[j2]);tri(A[j],B[j2],B[j])}}
+ if(!cl){const idx=THREE.ShapeUtils.triangulateShape(tpl.map(q=>new THREE.Vector2(q[0],q[1])),[]);for(const t of idx){tri(S[0][t[0]],S[0][t[2]],S[0][t[1]]);tri(S[N-1][t[0]],S[N-1][t[1]],S[N-1][t[2]])}}
+ let vol=0;for(let i=0;i<pos.length;i+=9){const a=new THREE.Vector3(pos[i],pos[i+1],pos[i+2]),b=new THREE.Vector3(pos[i+3],pos[i+4],pos[i+5]),c=new THREE.Vector3(pos[i+6],pos[i+7],pos[i+8]);vol+=a.dot(b.cross(c))}
+ if(vol<0)for(let i=0;i<pos.length;i+=9)for(let q=0;q<3;q++){const t=pos[i+3+q];pos[i+3+q]=pos[i+6+q];pos[i+6+q]=t}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.applyMatrix4(M);g.computeVertexNormals();return[g]}
+function keCutters(p,o){if(!p||p.rev)return[];if(o.chain&&o.typ==='E')return keChainCutter(p,o);const M=pM(p.plane);try{
  if(o.typ==='L'){const k=keCorner(p,o.c);if(!k||!keConvex(k))return[];const b=k.b,nrm=v=>{const l=Math.hypot(v[0],v[1]);return[v[0]/l,v[1]/l]},u1=nrm([k.a[0]-b[0],k.a[1]-b[1]]),u2=nrm([k.c[0]-b[0],k.c[1]-b[1]]),l1=Math.hypot(k.a[0]-b[0],k.a[1]-b[1]),l2=Math.hypot(k.c[0]-b[0],k.c[1]-b[1]);
   const th=Math.acos(Math.max(-1,Math.min(1,u1[0]*u2[0]+u1[1]*u2[1]))),bis=nrm([u1[0]+u2[0],u1[1]+u2[1]]),O=[b[0]-bis[0]*2,b[1]-bis[1]*2];let pts;
   if(o.t==='fase'){const d1=o.d,d2=o.d2||o.d;if(d1>=l1-1e-6||d2>=l2-1e-6)return[];pts=[O,[b[0]+u1[0]*d1,b[1]+u1[1]*d1],[b[0]+u2[0]*d2,b[1]+u2[1]*d2]]}
@@ -707,6 +732,14 @@ function partKey(p){const deps=(p.ops||[]).filter(o=>o.k==='sub').map(o=>{const 
 function partGeom(p){const k=partKey(p);if(cache.has(k))return cache.get(k);const g0=baseGeom(p);if(!g0)return null;const ops=opsFor(p);APPLY_P=p;const g=ops.length?applyOps(g0,ops,true):g0;cache.set(k,g);return g}
 function partAxis(p){const L=classify(p.loops).filter(l=>l.depth===0);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const l of L)for(const[x,y]of l.pts){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}
  return{c:toW(p.plane,(x0+x1)/2,(y0+y1)/2,0),n:V(p.plane.n).normalize(),size:Math.max(x1-x0,y1-y0),w:x1-x0,h:y1-y0}}
+/* Rundungen glatt schattieren (Knick unter 30° gilt als rund) */
+function smoothNormals(g){if(g.userData.cr)return;g.userData.cr=1;try{const c=toCreasedNormals(g,30*Math.PI/180);if(c.attributes.position.count===g.attributes.position.count&&!g.index)g.setAttribute('normal',c.getAttribute('normal'))}catch(e){console.warn(e)}}
+/* Ältere Teile mit grob unterteilten Rundungen aus der gespeicherten Skizze neu aufbauen */
+function retessAll(){for(const p of S.parts){if(p.tq===2)continue;p.tq=2;try{if(!p.sk||!p.sk.items||!p.sk.items.some(t=>t.t==='circle'||t.t==='arc'))continue;let L=sketchLoops(p.sk.items);const cls=classify(L);
+  if(p.sk.wall>0){const add=[];for(let i=0;i<cls.length;i++){const l=cls[i];if(l.depth%2===0&&!cls.some(k=>k.parent===i))add.push(offsetIn(l.pts,p.sk.wall).map(q=>[r2(q[0]),r2(q[1])]))}L=L.concat(add)}
+  if(L.length!==p.loops.length)continue;const bb=P=>{let a=[1e9,1e9,-1e9,-1e9];for(const q of P){a[0]=Math.min(a[0],q[0]);a[1]=Math.min(a[1],q[1]);a[2]=Math.max(a[2],q[0]);a[3]=Math.max(a[3],q[1])}return a};
+  const ok=L.every(l=>{const A=Math.abs(area(l)),b=bb(l);return p.loops.some(o=>{const B=Math.abs(area(o)),c=bb(o);return Math.abs(A-B)<=0.02*Math.max(A,B)+0.01&&b.every((v,i)=>Math.abs(v-c[i])<0.3)})});
+  if(ok&&L.some(l=>l.length>(p.loops.find(o=>Math.abs(Math.abs(area(o))-Math.abs(area(l)))<=0.02*Math.abs(area(l))+0.01)||[]).length))p.loops=L.map(l=>l.map(q=>[q[0],q[1]]))}catch(e){console.warn(e)}}}
 function dispEdges(g){const el=g.userData.elist||(g.userData.elist=edgeList(g)),c=Math.cos(28*Math.PI/180),o=[];for(const e of el)if(e.n1.dot(e.n2)<c)o.push(e.a.x,e.a.y,e.a.z,e.b.x,e.b.y,e.b.z);const eg=new THREE.BufferGeometry();eg.setAttribute('position',new THREE.Float32BufferAttribute(o,3));return eg}
 function featureEdges(g,deg){
  const pos=g.attributes.position,ix=g.index,n=ix?ix.count:pos.count,cos=Math.cos(deg*Math.PI/180);
@@ -721,11 +754,11 @@ const edgeMat=new THREE.LineBasicMaterial({color:0x1d2329}),selEdgeMat=new THREE
 function stampAll(){S.tc=S.tc||0;let mx=S.tc;const seenP=new Set(),seenO=new Set();for(const p of S.parts){if(p.ts)mx=Math.max(mx,p.ts);for(const o of p.ops||[])if(o.ts)mx=Math.max(mx,o.ts)}S.tc=mx;
  for(const p of S.parts){if(!p.ts||seenP.has(p.ts))p.ts=++S.tc;seenP.add(p.ts);for(const o of p.ops||[]){if(!o.ts||seenO.has(o.ts)||o.ts<p.ts)o.ts=++S.tc;seenO.add(o.ts)}}}
 function rebuild(keepView){
- csgErr=false;try{extSyncAll()}catch(_){}try{mirAutoSync()}catch(_){}try{refsSync()}catch(e){console.warn(e)}try{stampAll()}catch(_){}if(!(mode==='face'||mode==='tubepick'||mode==='hole'))showFaceHL(null);try{resolveHoleRels()}catch(err){console.warn(err)}
+ csgErr=false;try{retessAll()}catch(_){}try{extSyncAll()}catch(_){}try{mirAutoSync()}catch(_){}try{refsSync()}catch(e){console.warn(e)}try{stampAll()}catch(_){}if(!(mode==='face'||mode==='tubepick'||mode==='hole'))showFaceHL(null);try{resolveHoleRels()}catch(err){console.warn(err)}
  for(const c of [...partsGroup.children]){partsGroup.remove(c);if(c.isMesh)c.material.dispose()}
  if(cache.size>400)cache.clear();
  for(const p of S.parts){
-  const g=partGeom(p);if(!g)continue;
+  const g=partGeom(p);if(!g)continue;smoothNormals(g);
   const sel=isSel(p.id)||p.id===TR.a,hov=p.id===hoverId;
   const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:p.color,roughness:.55,metalness:.15,polygonOffset:true,polygonOffsetFactor:1+(p.id%6)*.35,polygonOffsetUnits:1+(p.id%6)*1.5,emissive:sel?0xffffff:hov?0x555555:0x000000,emissiveIntensity:sel?.22:.35,transparent:mode==='sketch'&&DISP.fade>0,opacity:mode==='sketch'?1-DISP.fade/100*.88:1,depthWrite:!(mode==='sketch'&&DISP.fade>0)}));
   m.userData.id=p.id;m.visible=p.visible!==false;partsGroup.add(m);
@@ -911,6 +944,7 @@ function onMove(e){
  if(e.buttons)return;
  if(mode==='measure'){msMove(e);return}
  if(mode==='kante'){keMove(e);return}
+ if(mode==='fcut'&&FC.pick){setMouse(e);showFaceHL(pickPart());showDim('Zielfläche anklicken',e.clientX,e.clientY);return}
  if(mode==='mirror'){const h=pickPart();showFaceHL(h);showDim(h?'Spiegelfläche · '+(partById(h.object.userData.id)?.name||''):null,e.clientX,e.clientY);return}
  if(mode==='face'||mode==='tubepick'||(mode==='hole'&&!HO.pend)){const h=pickPart();showFaceHL(h);if(mode!=='hole'){const p=h&&partById(h.object.userData.id);showDim(p?'Fläche · '+p.name:null,e.clientX,e.clientY)}}else showFaceHL(null);
  if(mode==='hole'){holeHover(e);return}
@@ -950,6 +984,7 @@ function onClick(e){
  if(mode==='pat'){patClick();return}
  if(mode==='measure'){msClick();return}
  if(mode==='kante'){keClick(e);return}
+ if(mode==='fcut'&&FC.pick){setMouse(e);fcPickFace();return}
  if(mode==='mirror'){mrClick();return}
  if(mode==='tubepick'){if(h)cutPickClick(h);return}
  if(mode==='hole'){holeClick();return}
@@ -1038,7 +1073,7 @@ function confirmExtrude(){const rev=EX.kind==='rev';
  if(rev&&!revOk(EX.loops,EX.axis))return toast('Die Kontur muss ganz auf einer Seite der Drehachse liegen');
  if(EX.op==='cut'&&rev)return toast('Drehen geht nur als neues Teil oder zum Anfügen');
  pushUndo();const sk={items:clone(SK.items),dims:clone(SK.dims||[]),cons:clone(SK.cons||[])};
- if(EX.op==='cut'){const t=partById(EX.target);if(!t)return toast('Zielteil wählen');t.ops=t.ops||[];t.ops.push({k:'cut',loops:EX.loops,plane:SK.plane,z0,z1});toast('Ausschnitt in '+t.name)}
+ if(EX.op==='cut'){const t=partById(EX.target);if(!t)return toast('Zielteil wählen');t.ops=t.ops||[];const cop={k:'cut',loops:EX.loops,plane:SK.plane,z0,z1,sk,dmode:'val'};if(EDIT&&EDIT.pid===t.id)replaceOrPush(t,cop);else t.ops.push(cop);toast('Ausschnitt in '+t.name)}
  else if(EX.op==='add'){const t=partById(EX.target);if(!t)return toast('Zielteil wählen');const op=rev?{k:'rev',loops:EX.loops,plane:SK.plane,axis:EX.axis,sk,...(EX.ang>0&&EX.ang<359.999?{ang:EX.ang,adir:EX.adir}:{})}:{k:'add',loops:EX.loops,plane:SK.plane,z0,z1,sk};const ed=!!(EDIT&&EDIT.pid===t.id);replaceOrPush(t,op);cache.clear();selId=t.id;selX=[];toast((ed?'Geändert: ':'Angefügt an ')+t.name)}
  else{const id=S.nextId++;const np={id,name:EX.name||('Teil '+id),color:PALETTE[(id-1)%PALETTE.length],visible:true,profil:EX.profil,loops:EX.loops,sk:{...sk,wall:SK.wall},ops:[]};
   if(!rev&&EX.ext!=='len'){np.ext={k:EX.ext,dir:EX.dir,fit:!!EX.fit,off:EX.off||0,pid:EX.ext==='face'?(EX.face&&EX.face.pid):EX.ext==='next'?EX.pid:null,face:EX.ext==='face'?EX.face:null};
@@ -1582,7 +1617,7 @@ function wcPanel(){const op=wcOp(),inf=wcInfo(op);return`<h2>Rohrausschnitt</h2>
 function bindWc(){document.querySelectorAll('[data-wcb]').forEach(b=>b.onclick=()=>{WC.both=b.dataset.wcb==='1';renderLeft();wcPreview()});const o=$('wcOk');if(o)o.onclick=wcConfirm;const k=$('wcBack');if(k)k.onclick=backToSketch}
 
 /* ---------- Ausschnitt in ebener Fläche (senkrecht zur Fläche) ---------- */
-const FC={dmode:'wall',dval:2};
+const FC={dmode:'wall',dval:2,sign:-1,face:null,pick:false};
 const fedgeMat=new THREE.LineBasicMaterial({color:0x0f9b8e});
 function startCutPick(){if(mode==='sketch'||mode==='extrude')return toast('Erst die Skizze abschließen');if(mode==='hole')holeEnd();if(!S.parts.length)return toast('Noch keine Teile');
  mode='tubepick';selId=null;selX=[];TR.a=null;setControls();rebuild();hint('Ausschnitt: Fläche anklicken – Rundrohre öffnen die Abwicklung.  ·  Esc bricht ab');updateButtons()}
@@ -1591,7 +1626,7 @@ function cutPickClick(h){
  if(ri&&Math.abs(n.dot(ax))<0.99)return startWrapSketch(p);
  const fr=faceFrame(p,h),pl={o:fr.o,x:fr.x,y:fr.y,n:fr.n},fe=faceEdgesUV(p,pl),ref=[];
  for(const f of fe){ref.push(f.a,f.b,[(f.a[0]+f.b[0])/2,(f.a[1]+f.b[1])/2])}
- startSketch(pl,'Ausschnitt in '+p.name,p.id,ref,null);SK.cutFace={partId:p.id,kind:fr.kind};SK.fedges=fe;SK.erefs=[];drawSketch();renderLeft();
+ startSketch(pl,'Ausschnitt in '+p.name,p.id,ref,null);FC.sign=-1;FC.face=null;FC.pick=false;SK.cutFace={partId:p.id,kind:fr.kind};SK.fedges=fe;SK.erefs=[];drawSketch();renderLeft();
  hint('Ausschnitt: Kontur zeichnen. „Lage von Kante“ setzt Abstände zu den Flächenkanten. Enter = Ausschnitt.')}
 function nearFaceEdge(uv){if(!SK.fedges)return null;const tol=10*wpp();let best=null,bd=tol;for(const f of SK.fedges){const d=segDist(uv,f.a,f.b);if(d<bd){bd=d;best=f}}return best}
 function itemsPts(){const o=[];for(const it of SK.items)for(const p of itemPolys(it))o.push(...p.pts);return o}
@@ -1608,25 +1643,31 @@ function startFlatCut(){
  FC.loops=loops;mode='fcut';setControls();clearGroup(gridGroup);rebuild();drawSketch();fcPreview();renderLeft();hint('Ausschnitt: Tiefe wählen, Enter übernimmt. Esc zurück zur Skizze.');updateButtons()}
 function fcDepth(){
  const p=partById(SK.partId),g=partGeom(p),pl=SK.plane;if(FC.dmode==='val')return Math.max(0.1,FC.dval);
+ const D=V(pl.n).normalize().multiplyScalar(FC.sign>0?1:-1);
+ if(FC.dmode==='face'){if(!FC.face)return Math.max(0.1,FC.dval);const N=V(FC.face.N).normalize(),H=V(FC.face.H),dn=D.dot(N);if(Math.abs(dn)<1e-6)return Math.max(0.1,FC.dval);let mn=Infinity;for(const l of classify(FC.loops).filter(l=>l.depth===0))for(const[u,v]of l.pts){const t=H.clone().sub(toW(pl,u,v,0)).dot(N)/dn;if(t>0.01)mn=Math.min(mn,t)}return isFinite(mn)?r2(mn):Math.max(0.1,FC.dval)}
  const L=classify(FC.loops).filter(l=>l.depth===0);let st=null;
  for(const l of L){let cx=0,cy=0;for(const q of l.pts){cx+=q[0];cy+=q[1]}cx/=l.pts.length;cy/=l.pts.length;if(pip([cx,cy],l.pts)){st=[cx,cy];break}}
  if(!st&&L[0]){const a=L[0].pts[0],b=L[0].pts[1];st=[(a[0]+b[0])/2,(a[1]+b[1])/2]}
- const N=V(pl.n).normalize(),m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({side:THREE.DoubleSide})),o=toW(pl,st[0],st[1],0.5);
- const hs=new THREE.Raycaster(o,N.clone().negate()).intersectObject(m).map(h=>h.distance).sort((a,b)=>a-b);
+ const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({side:THREE.DoubleSide})),o=toW(pl,st[0],st[1],0).addScaledVector(D,-0.5);
+ const hs=new THREE.Raycaster(o,D.clone()).intersectObject(m).map(h=>h.distance).sort((a,b)=>a-b);
  g.computeBoundingBox();const diag=g.boundingBox.getSize(new THREE.Vector3()).length();
  if(FC.dmode==='wall'){const ins=hs.filter(d=>d>0.6);if(ins.length)return r2(ins[0]-0.5+0.5)}
  if(hs.length)return r2(hs.at(-1)-0.5+1);return r2(diag+5)}
-const fcOp=()=>({k:'cut',sk:{items:clone(SK.items),dims:clone(SK.dims||[]),cons:clone(SK.cons||[])},loops:FC.loops,plane:SK.plane,z0:-fcDepth(),z1:1,erefs:SK.erefs&&SK.erefs.length?SK.erefs.map(e=>({...e})):undefined,dmode:FC.dmode});
+const fcOp=()=>({k:'cut',sk:{items:clone(SK.items),dims:clone(SK.dims||[]),cons:clone(SK.cons||[])},loops:FC.loops,plane:SK.plane,...(()=>{const d=fcDepth();return FC.sign>0?{z0:-1,z1:d}:{z0:-d,z1:1}})(),...(FC.dmode==='face'&&FC.face?{face:{...FC.face}}:{}),erefs:SK.erefs&&SK.erefs.length?SK.erefs.map(e=>({...e})):undefined,dmode:FC.dmode});
 function fcPreview(){clearGroup(prevGroup);if(mode!=='fcut')return;const op=fcOp(),g=extrudeGeom(op.loops,op.plane,op.z0,op.z1);if(g){const m=new THREE.Mesh(g,holeMat);m.renderOrder=990;m.raycast=()=>{};prevGroup.add(m)}need()}
-function fcConfirm(){const p=partById(SK.partId);if(!p)return;if(EDIT){const eo=p.ops[EDIT.idx];if(eo)delete eo._edit}const ed=!!EDIT;pushUndo();const op=fcOp();replaceOrPush(p,op);EXP.add(p.id);toast((ed?'Geändert: ':'')+cutInfo(op).label+(ed?'':' in '+p.name));clearGroup(prevGroup);selId=p.id;endSketch()}
+function fcDepthSafe(){try{return fcDepth()}catch(_){return FC.dval}}
+function fcConfirm(){if(FC.dmode==='face'&&!FC.face)return toast('Erst die Zielfläche anklicken');const p=partById(SK.partId);if(!p)return;const op=fcOp();if(EDIT){const eo=p.ops[EDIT.idx];if(eo)delete eo._edit}const ed=!!EDIT;pushUndo();replaceOrPush(p,op);EXP.add(p.id);toast((ed?'Geändert: ':'')+cutInfo(op).label+(ed?'':' in '+p.name));clearGroup(prevGroup);selId=p.id;endSketch()}
 function cutInfo(op){let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9;for(const l of classify(op.loops).filter(l=>l.depth===0))for(const[u,v]of l.pts){u0=Math.min(u0,u);u1=Math.max(u1,u);v0=Math.min(v0,v);v1=Math.max(v1,v)}
  const dep=-op.z0;return{u0,u1,v0,v1,label:`Ausschnitt ${fz(u1-u0)}×${fz(v1-v0)}${op.dmode==='val'?' T='+fz(dep):''}`}}
 function fcPanel(){const op=fcOp(),inf=cutInfo(op),opt=(a,c)=>a.map(([v,t])=>`<button data-fcd="${v}" class="${c===v?'on':''}">${t}</button>`).join('');
- return`<h2>Ausschnitt</h2><p class="note">Senkrecht zur Fläche geschnitten.</p><label>Tiefe</label><div class="btns">${opt([['wall','eine Wand'],['all','durch alles'],['val','Wert']],FC.dmode)}</div>
+ return`<h2>Ausschnitt</h2><p class="note">Senkrecht zur Fläche geschnitten.</p><label>Tiefe</label><div class="btns" style="display:grid;grid-template-columns:1fr 1fr;gap:6px">${opt([['val','Wert'],['wall','eine Wand'],['face','bis Fläche'],['all','durch alles']],FC.dmode)}</div>
  ${FC.dmode==='val'?`<label for="fcV">Tiefe mm</label><input id="fcV" type="number" min="0.1" step="0.5" value="${FC.dval}">`:''}
+ ${FC.dmode==='face'?`<div class="btns"><button id="fcPick" class="${FC.pick?'on':''}">${FC.face?'Andere Fläche wählen':'Fläche anklicken …'}</button></div>${FC.pick?'<p class="note">Zielfläche im Modell anklicken – der Ausschnitt geht genau bis dorthin.</p>':''}`:''}
+ <div class="btns"><button id="fcFlip" title="Schnittrichtung umkehren">⇅ Richtung umkehren</button></div>
  <p class="note">Größe ${fmt(inf.u1-inf.u0)} × ${fmt(inf.v1-inf.v0)} mm · Tiefe ${fmt(-op.z0)} mm${SK.erefs&&SK.erefs.length?` · ${SK.erefs.length} Kantenbezug`:''}</p>
  <div class="btns"><button id="fcOk" class="pri">Übernehmen</button><button id="fcBack">Zurück zur Skizze</button></div>`}
-function bindFc(){document.querySelectorAll('[data-fcd]').forEach(b=>b.onclick=()=>{FC.dmode=b.dataset.fcd;renderLeft();fcPreview()});const v=$('fcV');if(v)v.onchange=()=>{FC.dval=Number(v.value)||1;renderLeft();fcPreview()};const o=$('fcOk');if(o)o.onclick=fcConfirm;const k=$('fcBack');if(k)k.onclick=backToSketch}
+function fcPickFace(){const h=pickPart();if(!h)return toast('Keine Fläche getroffen');const N=h.face.normal.clone().transformDirection(h.object.matrixWorld);FC.face={pid:h.object.userData.id,H:sV(h.point),N:sV(N)};FC.pick=false;showFaceHL(null);renderLeft();fcPreview();hint('Ausschnitt bis Fläche: Enter übernimmt.')}
+function bindFc(){document.querySelectorAll('[data-fcd]').forEach(b=>b.onclick=()=>{FC.dmode=b.dataset.fcd;if(FC.dmode==='face'&&!FC.face)FC.pick=true;if(FC.dmode==='val')FC.dval=r2(fcDepthSafe());renderLeft();fcPreview()});{const pk=$('fcPick');if(pk)pk.onclick=()=>{FC.pick=true;renderLeft();hint('Zielfläche anklicken.')}}{const fl=$('fcFlip');if(fl)fl.onclick=()=>{FC.sign=-FC.sign;renderLeft();fcPreview()}}const v=$('fcV');if(v)v.onchange=()=>{FC.dval=Number(v.value)||1;renderLeft();fcPreview()};const o=$('fcOk');if(o)o.onclick=fcConfirm;const k=$('fcBack');if(k)k.onclick=backToSketch}
 
 /* ---------- Feature-Baum ---------- */
 const EXP=new Set(),FEAT={pid:null,idx:null};let EDIT=null;
@@ -1644,7 +1685,7 @@ function drawFeatHL(){clearGroup(hlGroup);if(mode!=='select'&&FEAT.idx!=null&&!E
  for(const g of opCutters(o)){const m=new THREE.Mesh(g,fm);m.renderOrder=992;m.raycast=()=>{};hlGroup.add(m);const ls=new THREE.LineSegments(new THREE.EdgesGeometry(g,30),lm);ls.renderOrder=993;ls.raycast=()=>{};hlGroup.add(ls)}need()}
 function clearEditFlags(){for(const p of S.parts)for(const o of p.ops||[])delete o._edit}
 function replaceOrPush(p,op){p.ops=p.ops||[];if(EDIT&&EDIT.pid===p.id&&p.ops[EDIT.idx]){if(p.ops[EDIT.idx].ts&&!op.ts)op.ts=p.ops[EDIT.idx].ts;p.ops[EDIT.idx]=op;FEAT.pid=p.id;FEAT.idx=EDIT.idx}else p.ops.push(op);EDIT=null}
-function beginEdit(pid,idx){
+function beginEdit(pid,idx,opts){
  if(mode!=='select')endMode();if(mode!=='select')return;
  const p=partById(pid),o=p&&p.ops[idx];if(!o)return;clearEditFlags();if(o.k==='edge')return edgeAsk(p,o.end,o.t,idx);if(o.k==='kante')return keAsk(o.t,{p,idx});if(o.k==='pat')return startPattern({mode:'feat',pid,idx});
  if(!opEditable(o)){selId=pid;selX=[];rebuildLight();renderLeft();return toast('Diese Bearbeitung lässt sich nur löschen oder unterdrücken')}
@@ -1658,9 +1699,10 @@ function beginEdit(pid,idx){
  const items=o.sk?clone(o.sk.items):loopsToItems(o.loops),dims=o.sk?clone(o.sk.dims||[]):[],cons=o.sk?clone(o.sk.cons||[]):[];
  if(o.k==='add'||o.k==='rev'){startSketch(clone(o.plane),(o.k==='rev'?'Drehkörper an ':'Anfügen an ')+p.name,p.id,[],null);SK.addEdit={pid:p.id,k:o.k,axis:o.axis||'x',z0:o.z0||0,z1:o.z1||0};SK.items=items;SK.dims=dims;SK.cons=cons;drawSketch();renderLeft();hint('Bearbeiten: Kontur ändern, Enter weiter.  ·  „Skizze verwerfen“ bricht ab');return}
  if(o.k==='wcut'){WC.both=!!o.both;startWrapSketch(p);SK.items=items;SK.dims=dims;SK.cons=cons;drawSketch();renderLeft();hint('Rohrausschnitt bearbeiten: Kontur ändern, Enter weiter.  ·  „Skizze verwerfen“ bricht ab');return}
- FC.dmode=o.dmode||'val';FC.dval=r2(Math.max(Math.abs(o.z0),Math.abs(o.z1)));
+ FC.dmode=o.dmode||'val';FC.sign=(o.z1>Math.abs(o.z0)+1e-6)?1:-1;FC.dval=r2(FC.sign>0?o.z1:-o.z0);FC.face=o.face?{...o.face}:null;FC.pick=false;FC.quick=!!(opts&&opts.depth);
  const pl={o:o.plane.o,x:o.plane.x,y:o.plane.y,n:o.plane.n},fe=faceEdgesUV(p,pl),ref=[];for(const f of fe)ref.push(f.a,f.b,[(f.a[0]+f.b[0])/2,(f.a[1]+f.b[1])/2]);
  startSketch(pl,'Ausschnitt in '+p.name,p.id,ref,null);SK.cutFace={partId:p.id,kind:'side'};SK.fedges=fe;SK.erefs=(o.erefs||[]).map(e=>({...e}));SK.items=items;SK.dims=dims;SK.cons=cons;drawSketch();renderLeft();
+ if(opts&&opts.depth){startFlatCut();return}
  hint('Ausschnitt bearbeiten: Kontur ändern, Enter weiter.  ·  „Skizze verwerfen“ bricht ab')}
 function cancelEdit(){if(!EDIT)return;EDIT=null;clearEditFlags();cache.clear()}
 function featAt(h){const p=partById(h.object.userData.id);if(!p)return null;let best=null,bv=1e18;
@@ -1680,7 +1722,7 @@ function opXferTwins(pid,i){const p=partById(pid),o=p&&p.ops[i];if(!o)return;con
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fgl]');if(!b)return;e.stopPropagation();const[pid,i]=b.dataset.fgl.split(':').map(Number);opXferTwins(pid,i)},true);
 function treeHTML(p){
  const ops=p.ops||[];let h=`<div class="ft"><span class="fl">Profil &amp; Länge</span><small>${fmt(p._len||0)} mm</small><button data-fed="${p.id}:-1" title="Querschnitt bearbeiten">✎</button></div>`;
- ops.forEach((o,i)=>{const on=FEAT.pid===p.id&&FEAT.idx===i;h+=`<div class="ft${on?' on':''}${o.off?' off':''}" data-fsel="${p.id}:${i}"><input type="checkbox" data-foff="${p.id}:${i}" ${o.off?'':'checked'} title="Aktiv / unterdrückt"><span class="fl">${esc(opLabel(o))}</span>${o.k==='hole'&&!(o.rel&&o.rel.c)?`<button data-fcont="${p.id}:${i}" title="In Nachbarteile weiterbohren">⇶</button>`:''}${glTwins(p).length&&XFER_K.has(o.k)?`<button data-fgl="${p.id}:${i}" title="Auf ${glTwins(p).length} Gleichteil${glTwins(p).length===1?'':'e'} übertragen">⇉</button>`:''}${opEditable(o)?`<button data-fed="${p.id}:${i}" title="Bearbeiten">✎</button>`:''}<button data-fdel="${p.id}:${i}" title="Löschen">×</button></div>`});
+ ops.forEach((o,i)=>{const on=FEAT.pid===p.id&&FEAT.idx===i;h+=`<div class="ft${on?' on':''}${o.off?' off':''}" data-fsel="${p.id}:${i}"><input type="checkbox" data-foff="${p.id}:${i}" ${o.off?'':'checked'} title="Aktiv / unterdrückt"><span class="fl">${esc(opLabel(o))}</span>${o.k==='cut'?`<button data-fdep="${p.id}:${i}" title="Tiefe ändern (Wert, eine Wand, bis Fläche, durch alles)">T</button>`:''}${o.k==='hole'&&!(o.rel&&o.rel.c)?`<button data-fcont="${p.id}:${i}" title="In Nachbarteile weiterbohren">⇶</button>`:''}${glTwins(p).length&&XFER_K.has(o.k)?`<button data-fgl="${p.id}:${i}" title="Auf ${glTwins(p).length} Gleichteil${glTwins(p).length===1?'':'e'} übertragen">⇉</button>`:''}${opEditable(o)?`<button data-fed="${p.id}:${i}" title="Bearbeiten">✎</button>`:''}<button data-fdel="${p.id}:${i}" title="Löschen">×</button></div>`});
  if(!ops.length)h+=`<p class="note" style="margin:2px 0 6px 30px">Keine Bearbeitungen.</p>`;return h}
 function bindTree(R){
  const sp=s=>s.split(':').map(Number);
@@ -1689,6 +1731,7 @@ function bindTree(R){
  R.querySelectorAll('[data-fsel]').forEach(el=>el.addEventListener('dblclick',e=>{if(e.target.closest('button,input'))return;const[pid,i]=sp(el.dataset.fsel);beginEdit(pid,i)}));
  R.querySelectorAll('[data-foff]').forEach(c=>c.onchange=()=>{const[pid,i]=sp(c.dataset.foff);const o=partById(pid).ops[i];pushUndo();if(c.checked)delete o.off;else o.off=true;rebuild();drawFeatHL()});
  R.querySelectorAll('[data-fcont]').forEach(b=>b.onclick=()=>{const[pid,i]=sp(b.dataset.fcont);holeContinue(pid,i)});
+ R.querySelectorAll('[data-fdep]').forEach(b=>b.onclick=e=>{e.stopPropagation();const[pid,i]=sp(b.dataset.fdep);if(mode!=='select')return toast('Erst den aktuellen Befehl beenden');beginEdit(pid,i,{depth:true})});
  R.querySelectorAll('[data-fed]').forEach(b=>b.onclick=()=>{const[pid,i]=sp(b.dataset.fed);if(i<0){profEdit(pid);return}beginEdit(pid,i)});
  R.querySelectorAll('[data-fdel]').forEach(b=>b.onclick=()=>{const[pid,i]=sp(b.dataset.fdel);const p=partById(pid);pushUndo();p.ops.splice(i,1);if(FEAT.pid===pid){FEAT.pid=null;FEAT.idx=null}rebuild();drawFeatHL();toast('Bearbeitung gelöscht')})}
 
@@ -1905,7 +1948,35 @@ function autoConc(){if(SK.autoRel===false)return 0;let n=0;const cs=SK.items.fil
 const skUndoSt=[];function pushSkUndo(){SK.lastEdit=true;skUndoSt.push(clone({items:SK.items,dims:SK.dims,cons:SK.cons||[]}));if(skUndoSt.length>40)skUndoSt.shift()}
 function skDelSel(){if(SK.selCon!=null&&SK.cons[SK.selCon]){pushSkUndo();SK.cons.splice(SK.selCon,1);SK.selCon=null;solveSketch();drawSketch();renderLeft();return true}if(SK.selDim!=null){pushSkUndo();SK.dims.splice(SK.selDim,1);SK.selDim=null;drawSketch();renderLeft();return true}const its=selItems();if(its.length){deleteItems(its);return true}return false}
 /* Querschnitt eines fertigen Teils */
-function loopsToItems(loops){return classify(loops).map(l=>{const n=l.pts.length;if(n>=16){let cx=0,cy=0;for(const q of l.pts){cx+=q[0];cy+=q[1]}cx/=n;cy/=n;const rs=l.pts.map(q=>Math.hypot(q[0]-cx,q[1]-cy)),mx=Math.max(...rs),mn=Math.min(...rs);if(mx-mn<mx*0.02)return{t:'circle',c:[r2(cx),r2(cy)],r:r2(rs.reduce((a,b)=>a+b,0)/n)}}return{t:'poly',pts:l.pts.map(q=>[r2(q[0]),r2(q[1])]),closed:true}})}
+/* Polygon → Linien, Bögen, Kreise erkennen (damit beim Bearbeiten keine Facetten entstehen) */
+function ccDet(a,b,c){const d=2*(a[0]*(b[1]-c[1])+b[0]*(c[1]-a[1])+c[0]*(a[1]-b[1]));if(Math.abs(d)<1e-12)return null;const A=a[0]*a[0]+a[1]*a[1],B=b[0]*b[0]+b[1]*b[1],C=c[0]*c[0]+c[1]*c[1];
+ const x=(A*(b[1]-c[1])+B*(c[1]-a[1])+C*(a[1]-b[1]))/d,y=(A*(c[0]-b[0])+B*(a[0]-c[0])+C*(b[0]-a[0]))/d;return[x,y,Math.hypot(a[0]-x,a[1]-y)]}
+function segsDetect(P0){const P=[];for(const q of P0){const l=P[P.length-1];if(!l||Math.hypot(q[0]-l[0],q[1]-l[1])>1e-7)P.push(q)}
+ while(P.length>2&&Math.hypot(P[0][0]-P[P.length-1][0],P[0][1]-P[P.length-1][1])<1e-7)P.pop();const n=P.length;if(n<3)return null;
+ const L=[],T=[];for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n];L.push(Math.hypot(b[0]-a[0],b[1]-a[1]))}
+ for(let i=0;i<n;i++){const a=P[(i-1+n)%n],b=P[i],c=P[(i+1)%n],u=[b[0]-a[0],b[1]-a[1]],v=[c[0]-b[0],c[1]-b[1]];T.push(Math.atan2(u[0]*v[1]-u[1]*v[0],u[0]*v[0]+u[1]*v[1]))}
+ const arcV=i=>{const t=T[i],l0=L[(i-1+n)%n],l1=L[i];return Math.abs(t)>0.003&&Math.abs(t)<0.46&&Math.abs(l0-l1)<0.03*Math.max(l0,l1)+1e-6};
+ const sim=(i,j)=>Math.sign(T[i])===Math.sign(T[j])&&Math.abs(T[i]-T[j])<0.12*Math.abs(T[j])+1e-4;
+ if(n>=8){let ok=true;for(let i=0;i<n;i++)if(!arcV(i)||!sim(i,0)){ok=false;break}
+  if(ok){const c=ccDet(P[0],P[Math.floor(n/3)],P[Math.floor(2*n/3)]);if(c&&P.every(q=>Math.abs(Math.hypot(q[0]-c[0],q[1]-c[1])-c[2])<Math.max(2e-3,c[2]*2e-4))){return[{k:'c',c:[c[0],c[1]],r:c[2]}]}}}
+ /* Startpunkt: Ecke, die nicht mitten in einem Bogen liegt */
+ let s=-1;for(let i=0;i<n;i++){const p=(i-1+n)%n;if(!arcV(i)||!arcV(p)||!sim(i,p)){s=i;break}}if(s<0)s=0;
+ const out=[];let k=0;
+ while(k<n){const i0=(s+k)%n;let m=1;let ref=-1;
+  while(k+m<n){const v=(s+k+m)%n;if(!arcV(v))break;if(ref<0)ref=v;else if(!sim(v,ref))break;m++}
+  let used=false;
+  if(m>=3){const a=P[i0],b=P[(i0+m)%n],mid=P[(i0+Math.floor(m/2))%n],c=ccDet(a,mid,b);
+   if(c){let good=true;for(let j=0;j<=m;j++){const q=P[(i0+j)%n];if(Math.abs(Math.hypot(q[0]-c[0],q[1]-c[1])-c[2])>Math.max(2e-3,c[2]*2e-4)){good=false;break}}
+    if(good){let md=mid;if(m%2===1){/* Bogenmitte exakt */const f1=Math.atan2(a[1]-c[1],a[0]-c[0]);let df=Math.atan2(b[1]-c[1],b[0]-c[0])-f1;const sg=Math.sign(T[ref]);while(sg>0&&df<=0)df+=2*Math.PI;while(sg<0&&df>=0)df-=2*Math.PI;md=[c[0]+c[2]*Math.cos(f1+df/2),c[1]+c[2]*Math.sin(f1+df/2)]}
+     out.push({k:'a',a,m:md,b});used=true}}}
+  if(!used){for(let j=0;j<m;j++){const q=(i0+j)%n;out.push({k:'l',a:P[q],b:P[(q+1)%n]})}}
+  k+=m}
+ return out}
+function loopsToItems(loops){const out=[];for(const l of classify(loops)){let sg=null;try{sg=segsDetect(l.pts)}catch(_){}
+ if(sg&&sg.length===1&&sg[0].k==='c'){out.push({t:'circle',c:[r2(sg[0].c[0]),r2(sg[0].c[1])],r:r2(sg[0].r)});continue}
+ if(sg&&sg.some(s=>s.k==='a')){const R=q=>[r2(q[0]),r2(q[1])];for(const s of sg)out.push(s.k==='l'?{t:'poly',pts:[R(s.a),R(s.b)],closed:false}:{t:'arc',a:R(s.a),m:R(s.m),b:R(s.b)});continue}
+ out.push(...loopsToItems0([l.pts]))}return out}
+function loopsToItems0(loops){return classify(loops).map(l=>{const n=l.pts.length;if(n>=16){let cx=0,cy=0;for(const q of l.pts){cx+=q[0];cy+=q[1]}cx/=n;cy/=n;const rs=l.pts.map(q=>Math.hypot(q[0]-cx,q[1]-cy)),mx=Math.max(...rs),mn=Math.min(...rs);if(mx-mn<mx*0.02)return{t:'circle',c:[r2(cx),r2(cy)],r:r2(rs.reduce((a,b)=>a+b,0)/n)}}return{t:'poly',pts:l.pts.map(q=>[r2(q[0]),r2(q[1])]),closed:true}})}
 function profEdit(pid){if(mode!=='select')endMode();if(mode!=='select')return;const p=partById(pid);if(!p)return;
  startSketch(clone(p.rev?p.rev.pl:p.plane),(p.rev?'Drehprofil ':'Querschnitt ')+p.name,null,[],null);SK.profEdit=pid;SK.items=p.sk?clone(p.sk.items):loopsToItems(p.loops);SK.dims=p.sk?clone(p.sk.dims||[]):[];SK.cons=p.sk?clone(p.sk.cons||[]):[];SK.wall=p.sk?p.sk.wall||0:0;
  drawSketch();renderLeft();hint('Querschnitt bearbeiten: ziehen (S), bemaßen (D), Enter übernimmt. „Skizze verwerfen“ bricht ab.')}
@@ -4129,7 +4200,7 @@ function mrEnd(){clearGroup(prevGroup);showFaceHL(null);mode='select';setControl
 const mrParts=()=>(MR.ids.length?MR.ids.map(partById).filter(Boolean):S.parts.filter(p=>p.visible!==false));
 function mrXf(P0=MR.P0,N=MR.N){const mp=a=>{const v=V(a);return A(v.addScaledVector(N,-2*v.clone().sub(P0).dot(N))).map(r2)},md=a=>{const v=V(a);return A(v.addScaledVector(N,-2*v.dot(N)))},mpl=f=>({...f,o:mp(f.o),x:md(f.x),y:md(f.y).map(c=>-c),n:md(f.n)}),fl=L=>L.map(l=>l.map(q=>[q[0],-q[1]]).reverse());return{mp,md,mpl,fl}}
 function mrOp(o,X,skip,ext){const q=JSON.parse(JSON.stringify(o));delete q.uid;delete q.ts;delete q.rel;delete q._edit;
- if(q.k==='kante'){if(ext){if(q.typ==='L')return null;q.end=q.end==='max'?'min':'max';return q}if(q.typ==='L')q.c=[q.c[0],-q.c[1]];else{q.a=[q.a[0],-q.a[1]];q.b=[q.b[0],-q.b[1]]}return q}
+ if(q.k==='kante'){if(ext){if(q.typ==='L')return null;q.end=q.end==='max'?'min':'max';return q}if(q.typ==='L')q.c=[q.c[0],-q.c[1]];else{q.a=[q.a[0],-q.a[1]];q.b=[q.b[0],-q.b[1]];if(q.chain)q.chain=q.chain.map(c=>[c[0],-c[1]])}return q}
  if(q.k==='plane'){q.p=X.mp(q.p);q.n=X.md(q.n);return q}
  if(q.k==='hole'){q.plane=X.mpl(q.plane);q.pts=q.pts.map(p=>[p[0],-p[1]]);delete q.refs;return q}
  if(q.k==='cut'||q.k==='add'||q.k==='rev'){q.plane=X.mpl(q.plane);q.loops=X.fl(q.loops);delete q.sk;if(q.axis&&typeof q.axis==='object'){if(q.axis.a)q.axis.a=[q.axis.a[0],-q.axis.a[1]];if(q.axis.b)q.axis.b=[q.axis.b[0],-q.axis.b[1]]}return q}
@@ -4164,6 +4235,10 @@ function mrBind(){document.querySelectorAll('[data-mrp]').forEach(b=>b.onclick=(
 let _ribSk=null;function updMenuState(){try{RIB.ctx&&RIB.ctx()}catch(_){}{const sk=mode==='sketch';if(sk!==_ribSk){if(_ribSk!==null&&RIB.show)RIB.show(sk?'Zeichnen':(RIB.last3d||'Skizze'));_ribSk=sk}}document.querySelectorAll('#menu .m').forEach(m=>m.querySelector('.mt').classList.toggle('has',!!m.querySelector('.mp button.on')));
  const on=document.querySelector('#drawTools .mp button.on span');$('curTool').textContent=mode==='sketch'&&on?'Werkzeug: '+on.textContent:''}
 /* ---------- Toolbar ---------- */
+/* Kopfzeile darf nie aus dem Bild rutschen (z. B. wenn ein Eingabefeld den Fokus bekommt und der Browser die Seite verschiebt) */
+{const hdr=document.querySelector('header'),fix=()=>{if(scrollX||scrollY)scrollTo(0,0);const se=document.scrollingElement;if(se&&(se.scrollTop||se.scrollLeft)){se.scrollTop=0;se.scrollLeft=0}if(document.body.scrollTop)document.body.scrollTop=0};
+ document.addEventListener('scroll',e=>{const t=e.target;if(t===document||t===document.documentElement||t===document.body){fix();return}if(t&&t.contains&&hdr&&t.contains(hdr)&&t.scrollTop){t.scrollTop=0}},true);
+ addEventListener('resize',fix);document.addEventListener('focusin',()=>requestAnimationFrame(fix));setInterval(fix,1500)}
 document.querySelector('header').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;b.blur();
  if(b.dataset.tool)return setTool(b.dataset.tool);
